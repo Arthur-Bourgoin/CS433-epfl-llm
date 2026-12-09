@@ -1,0 +1,71 @@
+{
+  "replicas_reporting": 6,
+  "requested_nodes": 12,
+  "requested_gpus": 96,
+  "documents_scored": 211456,
+  "sum_replica_rates": 34.64209592883874,
+  "projected_hours_737838_documents": 5.916356805345017,
+  "note": "Sum of per-replica measured rates; excludes startup and queue time.",
+  "replicas": [
+    {
+      "partition": 0,
+      "status": "stopped",
+      "documents_scored": 39424,
+      "kept": 522,
+      "new_documents": 39424,
+      "scoring_seconds": 6104.99704343098,
+      "documents_per_second": 6.457660785015531,
+      "data_flops": 3679251712000000000
+    },
+    {
+      "partition": 1,
+      "status": "stopped",
+      "documents_scored": 32704,
+      "kept": 541,
+      "new_documents": 32704,
+      "scoring_seconds": 6031.665489733015,
+      "documents_per_second": 5.422051348117384,
+      "data_flops": 3054654976000000000
+    },
+    {
+      "partition": 2,
+      "status": "stopped",
+      "documents_scored": 32896,
+      "kept": 504,
+      "new_documents": 32896,
+      "scoring_seconds": 6049.6658661350375,
+      "documents_per_second": 5.437655686762141,
+      "data_flops": 3070251520000000000
+    },
+    {
+      "partition": 3,
+      "status": "stopped",
+      "documents_scored": 33152,
+      "kept": 497,
+      "new_documents": 33152,
+      "scoring_seconds": 6024.109298502997,
+      "documents_per_second": 5.503220203564092,
+      "data_flops": 3095956096000000000
+    },
+    {
+      "partition": 4,
+      "status": "stopped",
+      "documents_scored": 33664,
+      "kept": 575,
+      "new_documents": 33664,
+      "scoring_seconds": 6210.950816681,
+      "documents_per_second": 5.420104102191124,
+      "data_flops": 3140165248000000000
+    },
+    {
+      "partition": 5,
+      "status": "stopped",
+      "documents_scored": 39616,
+      "kept": 610,
+      "new_documents": 39616,
+      "scoring_seconds": 6188.642556851,
+      "documents_per_second": 6.401403803188468,
+      "data_flops": 3704321728000000000
+    }
+  ]
+}

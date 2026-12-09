@@ -1,0 +1,10 @@
+{
+  "comment": "Intersection of the five best filter families, selected by mean validation score; not yet trained as a combination.",
+  "pretrain": {
+    "fineweb_best_five": {
+      "registry": "fineweb",
+      "num_shards": 4,
+      "filter": "my_filters:best_five_combined"
+    }
+  }
+}

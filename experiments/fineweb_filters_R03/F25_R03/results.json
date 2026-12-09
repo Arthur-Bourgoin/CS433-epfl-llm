@@ -1,0 +1,440 @@
+{
+  "experiment_id": "F25_R03",
+  "status": "completed",
+  "provenance": {
+    "git_commit": "ecc63d724873b11124c57db25ebab0fa465d1d0c",
+    "git_branch": "rayane_filtering",
+    "git_dirty": true,
+    "source_sha256": "ab442ae9e38a3a02686239c9302590592611b360abaf93ba5161f7c3c2dda5be",
+    "python": "3.12.13 (main, Mar 24 2026, 22:49:22) [Clang 22.1.1 ]",
+    "config": {
+      "experiment_id": "F25_R03",
+      "seed": 42,
+      "architecture": {
+        "depth": 12,
+        "width": 768,
+        "aspect_ratio": 64,
+        "head_dim": 128,
+        "context_length": 1024,
+        "window_pattern": "L"
+      },
+      "data_config": "configs/data/fineweb_filter_candidates.json",
+      "pretraining": {
+        "mixture": {
+          "fineweb_maxlen_09216": 1.0
+        },
+        "iterations": 7246,
+        "batch_tokens": 524288,
+        "device_batch_size": 16,
+        "optimization": {
+          "embedding_lr": 0.3,
+          "unembedding_lr": 0.008,
+          "matrix_lr": 0.02,
+          "scalar_lr": 0.5,
+          "weight_decay": 0.28,
+          "warmup_steps": 40,
+          "warmdown_ratio": 0.65,
+          "final_lr_frac": 0.05
+        },
+        "eval_every": 1000,
+        "eval_tokens": 524288,
+        "save_every": 1000,
+        "batch_size": 512,
+        "planned_tokens": 3798990848,
+        "planned_flops": 2939855997084106752
+      },
+      "sft": {
+        "mixture": {
+          "gsm8k": 4,
+          "mbpp": 8,
+          "tinygsm": 1,
+          "smoltalk": 1
+        },
+        "repeat_to_iterations": true,
+        "iterations": 148,
+        "target_budget_fraction": 0.02,
+        "batch_tokens": 524288,
+        "device_batch_size": 16,
+        "load_optimizer": 1,
+        "optimization": {
+          "init_lr_frac": 0.8,
+          "warmup_ratio": 0.0,
+          "warmdown_ratio": 0.5,
+          "final_lr_frac": 0.0
+        },
+        "eval_every": 200,
+        "eval_tokens": 524288,
+        "save_every": 200,
+        "batch_size": 512,
+        "planned_tokens": 77594624,
+        "planned_flops": 60046741314994176
+      },
+      "rl": {
+        "enabled": false
+      },
+      "evaluation": {
+        "suite": "data/val",
+        "batch_size": 256,
+        "loss_sources": {
+          "fineweb": "fineweb",
+          "finemath": "finemath_validation",
+          "codeparrot": "codeparrot_validation"
+        },
+        "loss_tokens_per_source": 524288,
+        "loss_device_batch_size": 4
+      },
+      "runtime": {
+        "partition": "champollion",
+        "num_gpus": 8,
+        "time_limit": "04:00:00",
+        "eligible_partitions": [
+          "champollion",
+          "jakku"
+        ],
+        "excluded_nodes": [
+          "g100n042"
+        ]
+      },
+      "model_tag": "rayane_filter_fineweb_maxlen_09216_R03",
+      "filter": {
+        "source": "fineweb_maxlen_09216",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_9216",
+        "threshold": 9216,
+        "reference": "B07"
+      },
+      "replicate": 3,
+      "original_experiment_id": "F25",
+      "planned_compute": {
+        "total_flops": 2999902738399100928,
+        "flops_per_token": 773851824,
+        "matrix_params": 110100936,
+        "total_params": 286261730
+      }
+    },
+    "snapshot": "/nfs/alili/cs433-rayane-filtering-R03-source.tar.gz"
+  },
+  "replicate": 3,
+  "filter": {
+    "source": "fineweb_maxlen_09216",
+    "type": "max_length_tokens",
+    "function": "length_max_tokens_9216",
+    "threshold": 9216,
+    "reference": "B07"
+  },
+  "data_manifests": {
+    "fineweb_maxlen_09216": {
+      "name": "fineweb_maxlen_09216",
+      "kind": "pretrain",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4,
+        "filter": "my_filters:length_max_tokens_9216"
+      },
+      "inputs": [
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/0.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/1.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/2.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/3.parquet",
+          "sha256": null
+        }
+      ],
+      "counts": {
+        "raw": 4188430,
+        "empty": 0,
+        "filtered": 13514,
+        "duplicates": 4055,
+        "contaminated": 0,
+        "train": 4168861,
+        "val": 2000
+      },
+      "train_chars": 11845778110,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 0,
+        "examples": []
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train/part_00000.parquet",
+          "bytes": 354381225,
+          "content_sha256": "2d839ac7303aa94d9da3dc48cfdf559fde3ad5f343db65c23a56d0de56d9cdf0"
+        },
+        {
+          "file": "train/part_00001.parquet",
+          "bytes": 353993402,
+          "content_sha256": "f5869e012e13d7d100a719678021f6f3171b51b1bca76f0d87882bf0c8b3a632"
+        },
+        {
+          "file": "train/part_00002.parquet",
+          "bytes": 354943193,
+          "content_sha256": "c8a78cc76944eeb4bbc5fddacde8f1e87805245c68175189dc6b225b4b59f6e3"
+        },
+        {
+          "file": "train/part_00003.parquet",
+          "bytes": 355186952,
+          "content_sha256": "cdc2346587e2505f17e4a9b104868e7c707b82608a553b74a3eb6d8e6b1ab891"
+        },
+        {
+          "file": "train/part_00004.parquet",
+          "bytes": 356367866,
+          "content_sha256": "710334f19ed65c372ef5c7f942597eae07f30cd9cb1ca0368d2249979f967791"
+        },
+        {
+          "file": "train/part_00005.parquet",
+          "bytes": 353628077,
+          "content_sha256": "4864a2c58a87431fc0b69b73c2155d1a2b7d01e3a290b40030593032e40e1e3c"
+        },
+        {
+          "file": "train/part_00006.parquet",
+          "bytes": 353540261,
+          "content_sha256": "990e4e1f57962d457cf91065c283bf322541861af53d3d9d464ecacb34e47046"
+        },
+        {
+          "file": "train/part_00007.parquet",
+          "bytes": 353098590,
+          "content_sha256": "629a76f9a3f17d24e79c0458937c14f008118d43ed91d053a28200526b1a06ed"
+        },
+        {
+          "file": "train/part_00008.parquet",
+          "bytes": 354839890,
+          "content_sha256": "9cb34a95a0f2263c642cba17f47c9ea2464243183cff1a690cd820c6c040f4b3"
+        },
+        {
+          "file": "train/part_00009.parquet",
+          "bytes": 356223366,
+          "content_sha256": "61fdbc609377070e9b106fc8149b915847829b300c031e653935c8925f4e4175"
+        },
+        {
+          "file": "train/part_00010.parquet",
+          "bytes": 355128245,
+          "content_sha256": "cb2bf95dfc16d54656e7b4d023541e48ea7e40accbe51230568d2ef7cd3cc602"
+        },
+        {
+          "file": "train/part_00011.parquet",
+          "bytes": 354216088,
+          "content_sha256": "8748fadf9fa6187271a4d9152d75c5a5b7a4a75e14a1358c4754ac4f116cf2ac"
+        },
+        {
+          "file": "train/part_00012.parquet",
+          "bytes": 354964601,
+          "content_sha256": "4040685417f5ac6a5b1592f15238a4d03fa528d54db2b51f90fa059599e968af"
+        },
+        {
+          "file": "train/part_00013.parquet",
+          "bytes": 355029398,
+          "content_sha256": "653aac9906c1a2d8e53b5f9970412747f55bcbb1716f8a459240fccc31804a0b"
+        },
+        {
+          "file": "train/part_00014.parquet",
+          "bytes": 355660029,
+          "content_sha256": "18d8c3f353e970f78b051da87dc374e69a610e812da534f9be65941c1e992ce1"
+        },
+        {
+          "file": "train/part_00015.parquet",
+          "bytes": 355158985,
+          "content_sha256": "0dc9291d45ba5e1df483d826cafd3db356c05ce790f075eb04c58ea2cb10e148"
+        },
+        {
+          "file": "train/part_00016.parquet",
+          "bytes": 355281853,
+          "content_sha256": "5085cbd5d4ed8f3f3a53bf15ef4a0eeade2f3c306fb84547f3d14195ea04bd61"
+        },
+        {
+          "file": "train/part_00017.parquet",
+          "bytes": 357265696,
+          "content_sha256": "cca63c36cfe701807a1fc90505cae4484fccd1451e5e73843ec66862281cdd14"
+        },
+        {
+          "file": "train/part_00018.parquet",
+          "bytes": 355112371,
+          "content_sha256": "3aa463583be44162afa81ed075add84088e3a19fa77a19a8d82226acf239d041"
+        },
+        {
+          "file": "train/part_00019.parquet",
+          "bytes": 355809262,
+          "content_sha256": "1db6339c1c3e27f99191d16727d1fcb199008be00d91a3cb045cec7925607720"
+        },
+        {
+          "file": "train/part_00020.parquet",
+          "bytes": 299654048,
+          "content_sha256": "ea767d88102c8fe29f23422c21230a01bd0050d333f1f00098b5635d2ed2cca1"
+        },
+        {
+          "file": "val/part_00000.parquet",
+          "bytes": 3460317,
+          "content_sha256": "61561c9af2a4d0f2174210b9535857e0946dbce199616748fa907b8a7ac1780e"
+        }
+      ],
+      "fingerprint": "4a795e9c0f35db51f3013e902d5058af181b128798b0c2657a2fb4027a6fa08d",
+      "built_at": "2026-12-06T21:51:30+00:00"
+    }
+  },
+  "planned_compute": {
+    "total_flops": 2999902738399100928,
+    "flops_per_token": 773851824,
+    "matrix_params": 110100936,
+    "total_params": 286261730
+  },
+  "runtime": {
+    "num_gpus": 8,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "partition": "champollion",
+    "gpu_inventory": "NVIDIA A100-SXM4-80GB, GPU-af0ad5e1-45e7-a86e-bb9f-b825286f311d, 81920 MiB\nNVIDIA A100-SXM4-80GB, GPU-2fdb1b46-c454-0402-a71a-3d34b1c555d1, 81920 MiB\nNVIDIA A100-SXM4-80GB, GPU-842fefd9-113f-6a68-edae-9b133e7f99fe, 81920 MiB\nNVIDIA A100-SXM4-80GB, GPU-85bfacbb-a054-98c3-b6b0-5458f17e2725, 81920 MiB\nNVIDIA A100-SXM4-80GB, GPU-6222c301-380a-89e9-fcfe-ce3bf6e14995, 81920 MiB\nNVIDIA A100-SXM4-80GB, GPU-6540ba1c-0899-a6a5-5fd1-d8400a035212, 81920 MiB\nNVIDIA A100-SXM4-80GB, GPU-c2ccca67-f171-1b2f-f227-9df06b74a472, 81920 MiB\nNVIDIA A100-SXM4-80GB, GPU-ca08f464-b799-c485-29f0-51ad156764ee, 81920 MiB",
+    "job_id": "216853",
+    "host": "g100n054",
+    "started_at": "2026-12-07T16:32:57.244048+00:00",
+    "wall_seconds": 3041.6451331489952,
+    "gpu_hours": 6.759211406997768,
+    "finished_at": "2026-12-07T17:23:38.890712+00:00"
+  },
+  "current_stage": "domain_losses",
+  "compute": {
+    "pretraining_flops": 2.939855997084107e+18,
+    "sft_flops": 6.004674131499418e+16,
+    "rl_flops": 0.0,
+    "total_flops": 2.999902738399101e+18,
+    "pretraining_tokens": 3798990848,
+    "sft_tokens": 77594624
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "b0feb98836934e51aa842c8b6ac356c9",
+        "stage": "base_train",
+        "flops": 2.939855997084107e+18,
+        "finished_at": "2026-12-07T17:20:35+00:00",
+        "run": "dummy",
+        "model_tag": "rayane_filter_fineweb_maxlen_09216_R03",
+        "step": 7246,
+        "tokens": 3798990848,
+        "mixture": {
+          "fineweb_maxlen_09216": 1.0
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb_maxlen_09216": "4a795e9c0f35db51f3013e902d5058af181b128798b0c2657a2fb4027a6fa08d"
+          }
+        }
+      },
+      {
+        "uid": "9d617c9db5444df68c0db9941cc18383",
+        "stage": "sft",
+        "flops": 6.004674131499418e+16,
+        "finished_at": "2026-12-07T17:22:29+00:00",
+        "run": "dummy",
+        "model_tag": "rayane_filter_fineweb_maxlen_09216_R03",
+        "step": 148,
+        "tokens": 77594624,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "parent": "base:rayane_filter_fineweb_maxlen_09216_R03:7246",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a",
+            "smoltalk": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.999902738399101e+18
+  },
+  "data_fingerprints": {
+    "pretrain": {
+      "fineweb_maxlen_09216": "4a795e9c0f35db51f3013e902d5058af181b128798b0c2657a2fb4027a6fa08d"
+    },
+    "sft": {
+      "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+      "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+      "tinygsm": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a",
+      "smoltalk": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb"
+    }
+  },
+  "checkpoint": "/nfs/alili/cs433-nanochat/chatsft_checkpoints/rayane_filter_fineweb_maxlen_09216_R03/model_000148.pt",
+  "benchmarks": {
+    "mbpp_easy": 0.02197802197802198,
+    "python_math": 0.305,
+    "arithmetic": 0.01,
+    "gsm8k_easy": 0.061224489795918366,
+    "overall": 0.09955062794348507
+  },
+  "budget_report": {
+    "budget_flops": 3e+18,
+    "pretrain_flops": 2.939855997084107e+18,
+    "sft_flops": 6.004674131499418e+16,
+    "rl_flops": 0.0,
+    "total_flops": 2.999902738399101e+18,
+    "fraction_of_budget": 0.9999675794663669,
+    "within_budget": true,
+    "data_flops": 0.0
+  },
+  "validation_loss": {
+    "fineweb": 3.0517966616898775,
+    "finemath": 2.989072846248746,
+    "codeparrot": 2.4136734157800674
+  },
+  "validation_loss_metric": "cross_entropy_nats_per_token",
+  "validation_loss_by_stage": {
+    "pretraining": {
+      "fineweb": {
+        "cross_entropy": 3.0517966616898775,
+        "tokens": 524288,
+        "source": "fineweb"
+      },
+      "finemath": {
+        "cross_entropy": 2.989072846248746,
+        "tokens": 524288,
+        "source": "finemath_validation"
+      },
+      "codeparrot": {
+        "cross_entropy": 2.4136734157800674,
+        "tokens": 524288,
+        "source": "codeparrot_validation"
+      }
+    },
+    "sft": {
+      "fineweb": {
+        "cross_entropy": 4.156654968857765,
+        "tokens": 524288,
+        "source": "fineweb"
+      },
+      "finemath": {
+        "cross_entropy": 2.8792146323248744,
+        "tokens": 524288,
+        "source": "finemath_validation"
+      },
+      "codeparrot": {
+        "cross_entropy": 2.161441434174776,
+        "tokens": 524288,
+        "source": "codeparrot_validation"
+      }
+    }
+  }
+}

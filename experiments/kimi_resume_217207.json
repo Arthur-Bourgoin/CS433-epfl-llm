@@ -1,0 +1,13 @@
+{
+  "array_job_id": "217207",
+  "partition": "champollion",
+  "replicas": 6,
+  "nodes_per_replica": 2,
+  "gpus_per_node": 8,
+  "time_limit": "03:30:00",
+  "prefilter": {"min_tokens": 704, "max_tokens": 2048, "language_score_min": 0.93, "alphabetic_fraction_min": 0.9, "repeated_5gram_fraction_max": 0.08},
+  "resume_database_pattern": "/nfs/alili/cs433-nanochat/selection/kimi-704-2048-part-{0..5}.sqlite",
+  "previous_scored_documents": 211456,
+  "previous_kept_documents": 3249,
+  "note": "Submitted before preparing the report; not a completed result. Each job reserves 600 seconds for draining requests and checkpointing."
+}

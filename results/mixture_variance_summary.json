@@ -1,0 +1,65 @@
+{
+  "seed": 42,
+  "expected_runs": 15,
+  "completed_runs": 15,
+  "note": "Same-seed execution variability, not independent-seed uncertainty.",
+  "statuses": {
+    "V01": "completed",
+    "V02": "completed",
+    "V03": "completed",
+    "V04": "completed",
+    "V05": "completed",
+    "V06": "completed",
+    "V07": "completed",
+    "V08": "completed",
+    "V09": "completed",
+    "V10": "completed",
+    "V11": "completed",
+    "V12": "completed",
+    "V13": "completed",
+    "V14": "completed",
+    "V15": "completed"
+  },
+  "metrics": [
+    {
+      "metric": "overall",
+      "n": 15,
+      "mean": 0.12695517181231467,
+      "std": 0.008845049683477485,
+      "min": 0.11444924123495552,
+      "max": 0.14359236002093145
+    },
+    {
+      "metric": "arithmetic",
+      "n": 15,
+      "mean": 0.026333333333333334,
+      "std": 0.0058145957563293955,
+      "min": 0.015,
+      "max": 0.035
+    },
+    {
+      "metric": "gsm8k_easy",
+      "n": 15,
+      "mean": 0.07845804988662132,
+      "std": 0.018694962974831936,
+      "min": 0.047619047619047616,
+      "max": 0.11564625850340136
+    },
+    {
+      "metric": "python_math",
+      "n": 15,
+      "mean": 0.36566666666666664,
+      "std": 0.032506409624359724,
+      "min": 0.305,
+      "max": 0.42
+    },
+    {
+      "metric": "mbpp_easy",
+      "n": 15,
+      "mean": 0.03736263736263736,
+      "std": 0.01702410262069194,
+      "min": 0.0,
+      "max": 0.06593406593406594
+    }
+  ]
+}

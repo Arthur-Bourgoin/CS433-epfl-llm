@@ -1,0 +1,4271 @@
+{
+  "note": "Same-seed repeats; not independent-seed uncertainty estimates.",
+  "filters": {
+    "fineweb_lang_085": {
+      "filter": {
+        "source": "fineweb_lang_085",
+        "type": "language",
+        "function": "language_score_085",
+        "threshold": 0.85,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F01",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.245,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.0826026949241235
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F01_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.305,
+            "arithmetic": 0.0,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.1021526687598116
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F01_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.325,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.11564625850340136,
+            "overall": 0.1141588173731031
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_lang_085",
+        "filter_type": "language",
+        "threshold": 0.85,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F01,F01_R02,F01_R03",
+        "seed": 42,
+        "overall_mean": 0.09963806035234607,
+        "overall_std": 0.015927638167221175,
+        "arithmetic_mean": 0.008333333333333333,
+        "arithmetic_std": 0.010408329997330663,
+        "gsm8k_easy_mean": 0.0839002267573696,
+        "gsm8k_easy_std": 0.030675168386550305,
+        "python_math_mean": 0.2916666666666667,
+        "python_math_std": 0.04163331998932266,
+        "mbpp_easy_mean": 0.014652014652014654,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_lang_087": {
+      "filter": {
+        "source": "fineweb_lang_087",
+        "type": "language",
+        "function": "language_score_087",
+        "threshold": 0.87,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.305,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.02040816326530612,
+            "overall": 0.09084379905808476
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F02_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.375,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.11475405546834119
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F02_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.275,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.08565476190476191
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_lang_087",
+        "filter_type": "language",
+        "threshold": 0.87,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F02,F02_R02,F02_R03",
+        "seed": 42,
+        "overall_mean": 0.09708420547706262,
+        "overall_std": 0.015520928634600337,
+        "arithmetic_mean": 0.01,
+        "arithmetic_std": 0.008660254037844387,
+        "gsm8k_easy_mean": 0.045351473922902494,
+        "gsm8k_easy_std": 0.02389037132166154,
+        "python_math_mean": 0.31833333333333336,
+        "python_math_std": 0.05131601439446883,
+        "mbpp_easy_mean": 0.014652014652014652,
+        "mbpp_easy_std": 0.0167859915566148
+      }
+    },
+    "fineweb_lang_089": {
+      "filter": {
+        "source": "fineweb_lang_089",
+        "type": "language",
+        "function": "language_score_089",
+        "threshold": 0.89,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.285,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.09075680272108844
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F03_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.285,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.08950680272108844
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F03_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.285,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.027210884353741496,
+            "overall": 0.08729722658294085
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_lang_089",
+        "filter_type": "language",
+        "threshold": 0.89,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F03,F03_R02,F03_R03",
+        "seed": 42,
+        "overall_mean": 0.08918694400837257,
+        "overall_std": 0.0017518273205385344,
+        "arithmetic_mean": 0.01,
+        "arithmetic_std": 0.005,
+        "gsm8k_easy_mean": 0.054421768707483,
+        "gsm8k_easy_std": 0.02356531710978065,
+        "python_math_mean": 0.285,
+        "python_math_std": 0.0,
+        "mbpp_easy_mean": 0.007326007326007327,
+        "mbpp_easy_std": 0.012689016905266502
+      }
+    },
+    "fineweb_lang_091": {
+      "filter": {
+        "source": "fineweb_lang_091",
+        "type": "language",
+        "function": "language_score_091",
+        "threshold": 0.91,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F04",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.265,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.0861492673992674
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F04_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.305,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.10354788069073784
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F04_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.04395604395604396,
+            "python_math": 0.27,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.034013605442176874,
+            "overall": 0.09074241234955521
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_lang_091",
+        "filter_type": "language",
+        "threshold": 0.91,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F04,F04_R02,F04_R03",
+        "seed": 42,
+        "overall_mean": 0.09347985347985348,
+        "overall_std": 0.009016547236770816,
+        "arithmetic_mean": 0.013333333333333332,
+        "arithmetic_std": 0.0028867513459481286,
+        "gsm8k_easy_mean": 0.047619047619047616,
+        "gsm8k_easy_std": 0.013605442176870746,
+        "python_math_mean": 0.28,
+        "python_math_std": 0.021794494717703356,
+        "mbpp_easy_mean": 0.03296703296703297,
+        "mbpp_easy_std": 0.01098901098901099
+      }
+    },
+    "fineweb_lang_093": {
+      "filter": {
+        "source": "fineweb_lang_093",
+        "type": "language",
+        "function": "language_score_093",
+        "threshold": 0.93,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F05",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.33,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.11385334903192046
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F05_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.315,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.09805337519623235
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F05_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.29,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.10274856096284668
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_lang_093",
+        "filter_type": "language",
+        "threshold": 0.93,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F05,F05_R02,F05_R03",
+        "seed": 42,
+        "overall_mean": 0.1048850950636665,
+        "overall_std": 0.008113776973461969,
+        "arithmetic_mean": 0.013333333333333332,
+        "arithmetic_std": 0.007637626158259733,
+        "gsm8k_easy_mean": 0.07256235827664399,
+        "gsm8k_easy_std": 0.014160993193647161,
+        "python_math_mean": 0.31166666666666665,
+        "python_math_std": 0.020207259421636918,
+        "mbpp_easy_mean": 0.02197802197802198,
+        "mbpp_easy_std": 0.01098901098901099
+      }
+    },
+    "fineweb_lang_095": {
+      "filter": {
+        "source": "fineweb_lang_095",
+        "type": "language",
+        "function": "language_score_095",
+        "threshold": 0.95,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F06",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.33,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.10600405546834119
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F06_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.27,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.08885269492412351
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F06_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.355,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.10020408163265306
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_lang_095",
+        "filter_type": "language",
+        "threshold": 0.95,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F06,F06_R02,F06_R03",
+        "seed": 42,
+        "overall_mean": 0.09835361067503925,
+        "overall_std": 0.008724131716289354,
+        "arithmetic_mean": 0.013333333333333332,
+        "arithmetic_std": 0.007637626158259733,
+        "gsm8k_easy_mean": 0.05442176870748299,
+        "gsm8k_easy_std": 0.013605442176870753,
+        "python_math_mean": 0.31833333333333336,
+        "python_math_std": 0.043684474740270506,
+        "mbpp_easy_mean": 0.007326007326007327,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_lang_097": {
+      "filter": {
+        "source": "fineweb_lang_097",
+        "type": "language",
+        "function": "language_score_097",
+        "threshold": 0.97,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F07",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.275,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.08995748299319728
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F07_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.23,
+            "arithmetic": 0.03,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.08305337519623233
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F07_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.235,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.07995748299319727
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_lang_097",
+        "filter_type": "language",
+        "threshold": 0.97,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F07,F07_R02,F07_R03",
+        "seed": 42,
+        "overall_mean": 0.08432278039420896,
+        "overall_std": 0.005119427914082549,
+        "arithmetic_mean": 0.016666666666666666,
+        "arithmetic_std": 0.011547005383792514,
+        "gsm8k_easy_mean": 0.07029478458049887,
+        "gsm8k_easy_std": 0.007855105703260215,
+        "python_math_mean": 0.24666666666666667,
+        "python_math_std": 0.02466441431158125,
+        "mbpp_easy_mean": 0.0036630036630036634,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_lang_099": {
+      "filter": {
+        "source": "fineweb_lang_099",
+        "type": "language",
+        "function": "language_score_099",
+        "threshold": 0.99,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F08",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.025,
+            "arithmetic": 0.035,
+            "gsm8k_easy": 0.027210884353741496,
+            "overall": 0.021802721088435374
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F08_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.0,
+            "arithmetic": 0.035,
+            "gsm8k_easy": 0.02040816326530612,
+            "overall": 0.01385204081632653
+          },
+          "partition": "a6500"
+        },
+        {
+          "id": "F08_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.02,
+            "arithmetic": 0.08,
+            "gsm8k_easy": 0.034013605442176874,
+            "overall": 0.033503401360544215
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_lang_099",
+        "filter_type": "language",
+        "threshold": 0.99,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F08,F08_R02,F08_R03",
+        "seed": 42,
+        "overall_mean": 0.023052721088435372,
+        "overall_std": 0.009885133676876044,
+        "arithmetic_mean": 0.05,
+        "arithmetic_std": 0.02598076211353316,
+        "gsm8k_easy_mean": 0.027210884353741496,
+        "gsm8k_easy_std": 0.0068027210884353765,
+        "python_math_mean": 0.015000000000000001,
+        "python_math_std": 0.013228756555322954,
+        "mbpp_easy_mean": 0.0,
+        "mbpp_easy_std": 0.0
+      }
+    },
+    "fineweb_minlen_0256": {
+      "filter": {
+        "source": "fineweb_minlen_0256",
+        "type": "min_length_tokens",
+        "function": "length_min_tokens_256",
+        "threshold": 256,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F09",
+          "seed": 42,
+          "status": "failed",
+          "benchmarks": {},
+          "partition": "jakku"
+        },
+        {
+          "id": "F09_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.335,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.11340266875981161
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F09_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.34,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.10889652014652015
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_minlen_0256",
+        "filter_type": "min_length_tokens",
+        "threshold": 256,
+        "completed_runs": 2,
+        "expected_runs": 3,
+        "run_ids": "F09_R02,F09_R03",
+        "seed": 42,
+        "overall_mean": 0.11114959445316588,
+        "overall_std": 0.0031863282414927494,
+        "arithmetic_mean": 0.015,
+        "arithmetic_std": 0.0,
+        "gsm8k_easy_mean": 0.06462585034013604,
+        "gsm8k_easy_std": 0.02405125106076692,
+        "python_math_mean": 0.3375,
+        "python_math_std": 0.0035355339059327407,
+        "mbpp_easy_mean": 0.027472527472527472,
+        "mbpp_easy_std": 0.007770404188863159
+      }
+    },
+    "fineweb_minlen_0320": {
+      "filter": {
+        "source": "fineweb_minlen_0320",
+        "type": "min_length_tokens",
+        "function": "length_min_tokens_320",
+        "threshold": 320,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F10",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.04395604395604396,
+            "python_math": 0.315,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.09523809523809523,
+            "overall": 0.1160485347985348
+          },
+          "partition": "jakku"
+        },
+        {
+          "id": "F10_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.295,
+            "arithmetic": 0.0,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.09520473574045002
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F10_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.375,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.1138526949241235
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_minlen_0320",
+        "filter_type": "min_length_tokens",
+        "threshold": 320,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F10,F10_R02,F10_R03",
+        "seed": 42,
+        "overall_mean": 0.10836865515436944,
+        "overall_std": 0.011453034922702242,
+        "arithmetic_mean": 0.008333333333333333,
+        "arithmetic_std": 0.007637626158259733,
+        "gsm8k_easy_mean": 0.07482993197278912,
+        "gsm8k_easy_std": 0.02040816326530612,
+        "python_math_mean": 0.3283333333333333,
+        "python_math_std": 0.04163331998932266,
+        "mbpp_easy_mean": 0.02197802197802198,
+        "mbpp_easy_std": 0.01903352535789975
+      }
+    },
+    "fineweb_minlen_0384": {
+      "filter": {
+        "source": "fineweb_minlen_0384",
+        "type": "min_length_tokens",
+        "function": "length_min_tokens_384",
+        "threshold": 384,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F11",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.295,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.11564625850340136,
+            "overall": 0.1104088173731031
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F11_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.26,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.11564625850340136,
+            "overall": 0.10065607012035584
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F11_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.295,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.10235609628466771
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_minlen_0384",
+        "filter_type": "min_length_tokens",
+        "threshold": 384,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F11,F11_R02,F11_R03",
+        "seed": 42,
+        "overall_mean": 0.10447366125937554,
+        "overall_std": 0.0052098062162209404,
+        "arithmetic_mean": 0.013333333333333332,
+        "arithmetic_std": 0.007637626158259733,
+        "gsm8k_easy_mean": 0.10657596371882086,
+        "gsm8k_easy_std": 0.01571021140652043,
+        "python_math_mean": 0.2833333333333333,
+        "python_math_std": 0.020207259421636887,
+        "mbpp_easy_mean": 0.014652014652014654,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_minlen_0448": {
+      "filter": {
+        "source": "fineweb_minlen_0448",
+        "type": "min_length_tokens",
+        "function": "length_min_tokens_448",
+        "threshold": 448,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F12",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.33,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.10884353741496598,
+            "overall": 0.11495813710099426
+          },
+          "partition": "jakku"
+        },
+        {
+          "id": "F12_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.3,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.09835884353741496
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F12_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.285,
+            "arithmetic": 0.0,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.09885334903192045
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_minlen_0448",
+        "filter_type": "min_length_tokens",
+        "threshold": 448,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F12,F12_R02,F12_R03",
+        "seed": 42,
+        "overall_mean": 0.10405677655677656,
+        "overall_std": 0.009444092344280305,
+        "arithmetic_mean": 0.005,
+        "arithmetic_std": 0.005,
+        "gsm8k_easy_mean": 0.09523809523809523,
+        "gsm8k_easy_std": 0.011782658554890319,
+        "python_math_mean": 0.305,
+        "python_math_std": 0.02291287847477922,
+        "mbpp_easy_mean": 0.01098901098901099,
+        "mbpp_easy_std": 0.01098901098901099
+      }
+    },
+    "fineweb_minlen_0512": {
+      "filter": {
+        "source": "fineweb_minlen_0512",
+        "type": "min_length_tokens",
+        "function": "length_min_tokens_512",
+        "threshold": 512,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F13",
+          "seed": 42,
+          "status": "running",
+          "benchmarks": {},
+          "partition": "jakku"
+        },
+        {
+          "id": "F13_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.335,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.10854788069073784
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F13_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.285,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.09565541601255886
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_minlen_0512",
+        "filter_type": "min_length_tokens",
+        "threshold": 512,
+        "completed_runs": 2,
+        "expected_runs": 3,
+        "run_ids": "F13_R02,F13_R03",
+        "seed": 42,
+        "overall_mean": 0.10210164835164835,
+        "overall_std": 0.009116349200148395,
+        "arithmetic_mean": 0.005,
+        "arithmetic_std": 0.0,
+        "gsm8k_easy_mean": 0.07142857142857142,
+        "gsm8k_easy_std": 0.01443075063646015,
+        "python_math_mean": 0.31,
+        "python_math_std": 0.03535533905932741,
+        "mbpp_easy_mean": 0.02197802197802198,
+        "mbpp_easy_std": 0.015540808377726319
+      }
+    },
+    "fineweb_minlen_0576": {
+      "filter": {
+        "source": "fineweb_minlen_0576",
+        "type": "min_length_tokens",
+        "function": "length_min_tokens_576",
+        "threshold": 576,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F14",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.34,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.11190541601255888
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F14_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.265,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.09523809523809523,
+            "overall": 0.09130952380952381
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F14_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.32,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.09590201465201466
+          },
+          "partition": "jakku"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_minlen_0576",
+        "filter_type": "min_length_tokens",
+        "threshold": 576,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F14,F14_R02,F14_R03",
+        "seed": 42,
+        "overall_mean": 0.09970565149136579,
+        "overall_std": 0.01081195790844618,
+        "arithmetic_mean": 0.008333333333333333,
+        "arithmetic_std": 0.005773502691896257,
+        "gsm8k_easy_mean": 0.07482993197278912,
+        "gsm8k_easy_std": 0.02452755969703394,
+        "python_math_mean": 0.30833333333333335,
+        "python_math_std": 0.03883726732577015,
+        "mbpp_easy_mean": 0.007326007326007327,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_minlen_0640": {
+      "filter": {
+        "source": "fineweb_minlen_0640",
+        "type": "min_length_tokens",
+        "function": "length_min_tokens_640",
+        "threshold": 640,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F15",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.24,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.08350405546834119
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F15_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.34,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.10575680272108845
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F15_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.32,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.10944924123495552
+          },
+          "partition": "jakku"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_minlen_0640",
+        "filter_type": "min_length_tokens",
+        "threshold": 640,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F15,F15_R02,F15_R03",
+        "seed": 42,
+        "overall_mean": 0.09957003314146172,
+        "overall_std": 0.01403549979479098,
+        "arithmetic_mean": 0.013333333333333332,
+        "arithmetic_std": 0.0028867513459481286,
+        "gsm8k_easy_mean": 0.07029478458049887,
+        "gsm8k_easy_std": 0.003927552851630103,
+        "python_math_mean": 0.3,
+        "python_math_std": 0.05291502622129183,
+        "mbpp_easy_mean": 0.014652014652014652,
+        "mbpp_easy_std": 0.0167859915566148
+      }
+    },
+    "fineweb_minlen_0704": {
+      "filter": {
+        "source": "fineweb_minlen_0704",
+        "type": "min_length_tokens",
+        "function": "length_min_tokens_704",
+        "threshold": 704,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F16",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.37,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.12194924123495551
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F16_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.3,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.09090201465201465
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F16_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.345,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.1051026949241235
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_minlen_0704",
+        "filter_type": "min_length_tokens",
+        "threshold": 704,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F16,F16_R02,F16_R03",
+        "seed": 42,
+        "overall_mean": 0.10598465027036455,
+        "overall_std": 0.015542392143672408,
+        "arithmetic_mean": 0.008333333333333333,
+        "arithmetic_std": 0.002886751345948129,
+        "gsm8k_easy_mean": 0.05895691609977324,
+        "gsm8k_easy_std": 0.014160993193647163,
+        "python_math_mean": 0.3383333333333333,
+        "python_math_std": 0.03547299442298794,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.0126890169052665
+      }
+    },
+    "fineweb_minlen_0768": {
+      "filter": {
+        "source": "fineweb_minlen_0768",
+        "type": "min_length_tokens",
+        "function": "length_min_tokens_768",
+        "threshold": 768,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F17",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.25,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.12244897959183673,
+            "overall": 0.09686224489795918
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F17_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.32,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.10884353741496598,
+            "overall": 0.11120813710099425
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F17_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.325,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.10415816326530612
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_minlen_0768",
+        "filter_type": "min_length_tokens",
+        "threshold": 768,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F17,F17_R02,F17_R03",
+        "seed": 42,
+        "overall_mean": 0.10407618175475318,
+        "overall_std": 0.007173297463602777,
+        "arithmetic_mean": 0.01,
+        "arithmetic_std": 0.005,
+        "gsm8k_easy_mean": 0.10430839002267574,
+        "gsm8k_easy_std": 0.020782656212951656,
+        "python_math_mean": 0.29833333333333334,
+        "python_math_std": 0.04193248541803042,
+        "mbpp_easy_mean": 0.0036630036630036634,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_maxlen_02048": {
+      "filter": {
+        "source": "fineweb_maxlen_02048",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_2048",
+        "threshold": 2048,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F18",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.3,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.09489926739926739
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F18_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.29,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.10000130821559391
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F18_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.315,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.10520473574045003
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_02048",
+        "filter_type": "max_length_tokens",
+        "threshold": 2048,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F18,F18_R02,F18_R03",
+        "seed": 42,
+        "overall_mean": 0.10003510378510377,
+        "overall_std": 0.005152817291362878,
+        "arithmetic_mean": 0.016666666666666666,
+        "arithmetic_std": 0.005773502691896258,
+        "gsm8k_easy_mean": 0.06349206349206349,
+        "gsm8k_easy_std": 0.014160993193647164,
+        "python_math_mean": 0.30166666666666664,
+        "python_math_std": 0.012583057392117927,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_maxlen_03072": {
+      "filter": {
+        "source": "fineweb_maxlen_03072",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_3072",
+        "threshold": 3072,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F19",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.27,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.09524856096284667
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F19_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.285,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.034013605442176874,
+            "overall": 0.08375065410779696
+          },
+          "partition": "jakku"
+        },
+        {
+          "id": "F19_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.325,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.034013605442176874,
+            "overall": 0.09350340136054422
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_03072",
+        "filter_type": "max_length_tokens",
+        "threshold": 3072,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F19,F19_R02,F19_R03",
+        "seed": 42,
+        "overall_mean": 0.09083420547706261,
+        "overall_std": 0.006196282797786601,
+        "arithmetic_mean": 0.01,
+        "arithmetic_std": 0.005,
+        "gsm8k_easy_mean": 0.0453514739229025,
+        "gsm8k_easy_std": 0.019637764258150538,
+        "python_math_mean": 0.29333333333333333,
+        "python_math_std": 0.028431203515386638,
+        "mbpp_easy_mean": 0.014652014652014652,
+        "mbpp_easy_std": 0.0167859915566148
+      }
+    },
+    "fineweb_maxlen_04096": {
+      "filter": {
+        "source": "fineweb_maxlen_04096",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_4096",
+        "threshold": 4096,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F20",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.325,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.10069858712715855
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F20_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.3,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.10059720041862899
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F20_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.255,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.08370748299319727
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_04096",
+        "filter_type": "max_length_tokens",
+        "threshold": 4096,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F20,F20_R02,F20_R03",
+        "seed": 42,
+        "overall_mean": 0.0950010901796616,
+        "overall_std": 0.0097806820967551,
+        "arithmetic_mean": 0.011666666666666665,
+        "arithmetic_std": 0.005773502691896257,
+        "gsm8k_easy_mean": 0.056689342403628114,
+        "gsm8k_easy_std": 0.017119805975670636,
+        "python_math_mean": 0.29333333333333333,
+        "python_math_std": 0.03547299442298794,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.0167859915566148
+      }
+    },
+    "fineweb_maxlen_05120": {
+      "filter": {
+        "source": "fineweb_maxlen_05120",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_5120",
+        "threshold": 5120,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F21",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.3,
+            "arithmetic": 0.025,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.09930337519623234
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F21_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.305,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.10635334903192045
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F21_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.255,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.08750130821559393
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_05120",
+        "filter_type": "max_length_tokens",
+        "threshold": 5120,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F21,F21_R02,F21_R03",
+        "seed": 42,
+        "overall_mean": 0.09771934414791557,
+        "overall_std": 0.009525320283677285,
+        "arithmetic_mean": 0.013333333333333334,
+        "arithmetic_std": 0.010408329997330665,
+        "gsm8k_easy_mean": 0.07256235827664399,
+        "gsm8k_easy_std": 0.014160993193647161,
+        "python_math_mean": 0.2866666666666667,
+        "python_math_std": 0.0275378527364305,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_maxlen_06144": {
+      "filter": {
+        "source": "fineweb_maxlen_06144",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_6144",
+        "threshold": 6144,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F22",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.355,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.11245748299319727
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F22_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.32,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.09523809523809523,
+            "overall": 0.11030677655677656
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F22_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.315,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.10315541601255887
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_06144",
+        "filter_type": "max_length_tokens",
+        "threshold": 6144,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F22,F22_R02,F22_R03",
+        "seed": 42,
+        "overall_mean": 0.10863989185417756,
+        "overall_std": 0.004869906671270992,
+        "arithmetic_mean": 0.013333333333333332,
+        "arithmetic_std": 0.007637626158259733,
+        "gsm8k_easy_mean": 0.0839002267573696,
+        "gsm8k_easy_std": 0.010391328106475826,
+        "python_math_mean": 0.33,
+        "python_math_std": 0.021794494717703356,
+        "mbpp_easy_mean": 0.007326007326007327,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_maxlen_07168": {
+      "filter": {
+        "source": "fineweb_maxlen_07168",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_7168",
+        "threshold": 7168,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F23",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.27,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.08444858712715855
+          },
+          "partition": "jakku"
+        },
+        {
+          "id": "F23_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.285,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.09180337519623233
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F23_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.24,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.08034994767137624
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_07168",
+        "filter_type": "max_length_tokens",
+        "threshold": 7168,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F23,F23_R02,F23_R03",
+        "seed": 42,
+        "overall_mean": 0.0855339699982557,
+        "overall_std": 0.0058033432174425205,
+        "arithmetic_mean": 0.006666666666666667,
+        "arithmetic_std": 0.002886751345948129,
+        "gsm8k_easy_mean": 0.05215419501133787,
+        "gsm8k_easy_std": 0.010391328106475828,
+        "python_math_mean": 0.265,
+        "python_math_std": 0.022912878474779196,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_maxlen_08192": {
+      "filter": {
+        "source": "fineweb_maxlen_08192",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_8192",
+        "threshold": 8192,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F24",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.255,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.09000130821559393
+          },
+          "partition": "jakku"
+        },
+        {
+          "id": "F24_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.345,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.1051026949241235
+          },
+          "partition": "jakku"
+        },
+        {
+          "id": "F24_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.325,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.10860609628466772
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_08192",
+        "filter_type": "max_length_tokens",
+        "threshold": 8192,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F24,F24_R02,F24_R03",
+        "seed": 42,
+        "overall_mean": 0.10123669980812838,
+        "overall_std": 0.009886555186285116,
+        "arithmetic_mean": 0.011666666666666667,
+        "arithmetic_std": 0.0028867513459481286,
+        "gsm8k_easy_mean": 0.07029478458049887,
+        "gsm8k_easy_std": 0.017119805975670636,
+        "python_math_mean": 0.30833333333333335,
+        "python_math_std": 0.04725815626252607,
+        "mbpp_easy_mean": 0.014652014652014654,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_maxlen_09216": {
+      "filter": {
+        "source": "fineweb_maxlen_09216",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_9216",
+        "threshold": 9216,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F25",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.27,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.08995748299319728
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F25_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.285,
+            "arithmetic": 0.025,
+            "gsm8k_easy": 0.09523809523809523,
+            "overall": 0.10405677655677656
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F25_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.305,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.09955062794348507
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_09216",
+        "filter_type": "max_length_tokens",
+        "threshold": 9216,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F25,F25_R02,F25_R03",
+        "seed": 42,
+        "overall_mean": 0.09785496249781964,
+        "overall_std": 0.0072009708182796325,
+        "arithmetic_mean": 0.016666666666666666,
+        "arithmetic_std": 0.007637626158259734,
+        "gsm8k_easy_mean": 0.07709750566893424,
+        "gsm8k_easy_std": 0.017119805975670633,
+        "python_math_mean": 0.2866666666666667,
+        "python_math_std": 0.017559422921421222,
+        "mbpp_easy_mean": 0.01098901098901099,
+        "mbpp_easy_std": 0.01098901098901099
+      }
+    },
+    "fineweb_maxlen_10240": {
+      "filter": {
+        "source": "fineweb_maxlen_10240",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_10240",
+        "threshold": 10240,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F26",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.305,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.10649856096284668
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F26_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.205,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.06395408163265306
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F26_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.3,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.09940541601255887
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_10240",
+        "filter_type": "max_length_tokens",
+        "threshold": 10240,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F26,F26_R02,F26_R03",
+        "seed": 42,
+        "overall_mean": 0.0899526862026862,
+        "overall_std": 0.022793063769777844,
+        "arithmetic_mean": 0.011666666666666667,
+        "arithmetic_std": 0.007637626158259733,
+        "gsm8k_easy_mean": 0.06349206349206349,
+        "gsm8k_easy_std": 0.020782656212951656,
+        "python_math_mean": 0.27,
+        "python_math_std": 0.05634713834792323,
+        "mbpp_easy_mean": 0.014652014652014652,
+        "mbpp_easy_std": 0.0167859915566148
+      }
+    },
+    "fineweb_maxlen_11264": {
+      "filter": {
+        "source": "fineweb_maxlen_11264",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_11264",
+        "threshold": 11264,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F27",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.24,
+            "arithmetic": 0.025,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.07920133437990581
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F27_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.31,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.1116006017791732
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F27_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.33,
+            "arithmetic": 0.025,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.11295198848770277
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_11264",
+        "filter_type": "max_length_tokens",
+        "threshold": 11264,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F27,F27_R02,F27_R03",
+        "seed": 42,
+        "overall_mean": 0.10125130821559393,
+        "overall_std": 0.019107788232155375,
+        "arithmetic_mean": 0.021666666666666667,
+        "arithmetic_std": 0.005773502691896259,
+        "gsm8k_easy_mean": 0.06802721088435373,
+        "gsm8k_easy_std": 0.024527559697033942,
+        "python_math_mean": 0.29333333333333333,
+        "python_math_std": 0.047258156262526094,
+        "mbpp_easy_mean": 0.02197802197802198,
+        "mbpp_easy_std": 0.01098901098901099
+      }
+    },
+    "fineweb_maxlen_12288": {
+      "filter": {
+        "source": "fineweb_maxlen_12288",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_12288",
+        "threshold": 12288,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F28",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.335,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.10955062794348508
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F28_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.265,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.08680337519623235
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F28_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.29,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.1009026687598116
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_12288",
+        "filter_type": "max_length_tokens",
+        "threshold": 12288,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F28,F28_R02,F28_R03",
+        "seed": 42,
+        "overall_mean": 0.09908555729984302,
+        "overall_std": 0.011481977069752016,
+        "arithmetic_mean": 0.013333333333333334,
+        "arithmetic_std": 0.005773502691896258,
+        "gsm8k_easy_mean": 0.06802721088435373,
+        "gsm8k_easy_std": 0.011782658554890319,
+        "python_math_mean": 0.2966666666666667,
+        "python_math_std": 0.035472994422987944,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_maxlen_13312": {
+      "filter": {
+        "source": "fineweb_maxlen_13312",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_13312",
+        "threshold": 13312,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F29",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.26,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.08430337519623235
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F29_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.24,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.11564625850340136,
+            "overall": 0.09266156462585035
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F29_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.31,
+            "arithmetic": 0.025,
+            "gsm8k_easy": 0.027210884353741496,
+            "overall": 0.09329997383568812
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_13312",
+        "filter_type": "max_length_tokens",
+        "threshold": 13312,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F29,F29_R02,F29_R03",
+        "seed": 42,
+        "overall_mean": 0.09008830455259027,
+        "overall_std": 0.005020054513980919,
+        "arithmetic_mean": 0.015,
+        "arithmetic_std": 0.01,
+        "gsm8k_easy_mean": 0.06802721088435375,
+        "gsm8k_easy_std": 0.04460842533538776,
+        "python_math_mean": 0.27,
+        "python_math_std": 0.0360555127546399,
+        "mbpp_easy_mean": 0.007326007326007327,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_maxlen_14336": {
+      "filter": {
+        "source": "fineweb_maxlen_14336",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_14336",
+        "threshold": 14336,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F30",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.335,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.10680337519623234
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F30_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.355,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.1088526949241235
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F30_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.27,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.09125130821559393
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_14336",
+        "filter_type": "max_length_tokens",
+        "threshold": 14336,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F30,F30_R02,F30_R03",
+        "seed": 42,
+        "overall_mean": 0.10230245944531659,
+        "overall_std": 0.009625273266948394,
+        "arithmetic_mean": 0.013333333333333332,
+        "arithmetic_std": 0.007637626158259733,
+        "gsm8k_easy_mean": 0.061224489795918366,
+        "gsm8k_easy_std": 0.006802721088435378,
+        "python_math_mean": 0.32,
+        "python_math_std": 0.04444097208657793,
+        "mbpp_easy_mean": 0.014652014652014654,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_maxlen_15360": {
+      "filter": {
+        "source": "fineweb_maxlen_15360",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_15360",
+        "threshold": 15360,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F31",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.295,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.09600405546834118
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F31_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.04395604395604396,
+            "python_math": 0.295,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.10254513343799057
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F31_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.34,
+            "arithmetic": 0.025,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.11375130821559393
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_15360",
+        "filter_type": "max_length_tokens",
+        "threshold": 15360,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F31,F31_R02,F31_R03",
+        "seed": 42,
+        "overall_mean": 0.10410016570730855,
+        "overall_std": 0.008975234762260136,
+        "arithmetic_mean": 0.015000000000000001,
+        "arithmetic_std": 0.008660254037844387,
+        "gsm8k_easy_mean": 0.06575963718820863,
+        "gsm8k_easy_std": 0.003927552851630112,
+        "python_math_mean": 0.31,
+        "python_math_std": 0.025980762113533184,
+        "mbpp_easy_mean": 0.025641025641025644,
+        "mbpp_easy_std": 0.0167859915566148
+      }
+    },
+    "fineweb_maxlen_16384": {
+      "filter": {
+        "source": "fineweb_maxlen_16384",
+        "type": "max_length_tokens",
+        "function": "length_max_tokens_16384",
+        "threshold": 16384,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F32",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.285,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.1009026687598116
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F32_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.305,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.10270473574045003
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F32_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.265,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.09545198848770277
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_maxlen_16384",
+        "filter_type": "max_length_tokens",
+        "threshold": 16384,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F32,F32_R02,F32_R03",
+        "seed": 42,
+        "overall_mean": 0.09968646432932146,
+        "overall_std": 0.003776234975556487,
+        "arithmetic_mean": 0.018333333333333333,
+        "arithmetic_std": 0.0028867513459481294,
+        "gsm8k_easy_mean": 0.07709750566893424,
+        "gsm8k_easy_std": 0.003927552851630103,
+        "python_math_mean": 0.285,
+        "python_math_std": 0.01999999999999999,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_repeat_001": {
+      "filter": {
+        "source": "fineweb_repeat_001",
+        "type": "repetition",
+        "function": "repetition_max_001",
+        "threshold": 0.01,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F33",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.29,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.08985544217687075
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F33_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.315,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.0986492673992674
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F33_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.24,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.08034994767137624
+          },
+          "partition": "jakku"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_repeat_001",
+        "filter_type": "repetition",
+        "threshold": 0.01,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F33,F33_R02,F33_R03",
+        "seed": 42,
+        "overall_mean": 0.0896182190825048,
+        "overall_std": 0.009151966003175058,
+        "arithmetic_mean": 0.01,
+        "arithmetic_std": 0.005,
+        "gsm8k_easy_mean": 0.05215419501133787,
+        "gsm8k_easy_std": 0.0039275528516301075,
+        "python_math_mean": 0.2816666666666667,
+        "python_math_std": 0.03818813079129867,
+        "mbpp_easy_mean": 0.014652014652014654,
+        "mbpp_easy_std": 0.012689016905266502
+      }
+    },
+    "fineweb_repeat_002": {
+      "filter": {
+        "source": "fineweb_repeat_002",
+        "type": "repetition",
+        "function": "repetition_max_002",
+        "threshold": 0.02,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F34",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.285,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.09565541601255886
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F34_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.275,
+            "arithmetic": 0.025,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.09305337519623236
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F34_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.32,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.10034994767137624
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_repeat_002",
+        "filter_type": "repetition",
+        "threshold": 0.02,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F34,F34_R02,F34_R03",
+        "seed": 42,
+        "overall_mean": 0.09635291296005583,
+        "overall_std": 0.0036979547002474918,
+        "arithmetic_mean": 0.011666666666666667,
+        "arithmetic_std": 0.011547005383792516,
+        "gsm8k_easy_mean": 0.06575963718820861,
+        "gsm8k_easy_std": 0.01416099319364716,
+        "python_math_mean": 0.29333333333333333,
+        "python_math_std": 0.02362907813126304,
+        "mbpp_easy_mean": 0.014652014652014654,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_repeat_003": {
+      "filter": {
+        "source": "fineweb_repeat_003",
+        "type": "repetition",
+        "function": "repetition_max_003",
+        "threshold": 0.03,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F35",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.29,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.10104788069073783
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F35_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.33,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.10135269492412351
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F35_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.275,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.09375130821559394
+          },
+          "partition": "jakku"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_repeat_003",
+        "filter_type": "repetition",
+        "threshold": 0.03,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F35,F35_R02,F35_R03",
+        "seed": 42,
+        "overall_mean": 0.09871729461015176,
+        "overall_std": 0.004303370026202566,
+        "arithmetic_mean": 0.013333333333333334,
+        "arithmetic_std": 0.005773502691896258,
+        "gsm8k_easy_mean": 0.061224489795918366,
+        "gsm8k_easy_std": 0.006802721088435378,
+        "python_math_mean": 0.29833333333333334,
+        "python_math_std": 0.028431203515386638,
+        "mbpp_easy_mean": 0.02197802197802198,
+        "mbpp_easy_std": 0.01098901098901099
+      }
+    },
+    "fineweb_repeat_004": {
+      "filter": {
+        "source": "fineweb_repeat_004",
+        "type": "repetition",
+        "function": "repetition_max_004",
+        "threshold": 0.04,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F36",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.33,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.10985609628466772
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F36_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.28,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.10884353741496598,
+            "overall": 0.10221088435374151
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F36_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.3,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.09510269492412349
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_repeat_004",
+        "filter_type": "repetition",
+        "threshold": 0.04,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F36,F36_R02,F36_R03",
+        "seed": 42,
+        "overall_mean": 0.10238989185417757,
+        "overall_std": 0.007378329464739046,
+        "arithmetic_mean": 0.015,
+        "arithmetic_std": 0.005,
+        "gsm8k_easy_mean": 0.0839002267573696,
+        "gsm8k_easy_std": 0.02749286996141075,
+        "python_math_mean": 0.30333333333333334,
+        "python_math_std": 0.02516611478423583,
+        "mbpp_easy_mean": 0.007326007326007327,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_repeat_005": {
+      "filter": {
+        "source": "fineweb_repeat_005",
+        "type": "repetition",
+        "function": "repetition_max_005",
+        "threshold": 0.05,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F37",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.24,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.08795198848770276
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F37_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.31,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.09930337519623234
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F37_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.285,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.034013605442176874,
+            "overall": 0.08625065410779696
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_repeat_005",
+        "filter_type": "repetition",
+        "threshold": 0.05,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F37,F37_R02,F37_R03",
+        "seed": 42,
+        "overall_mean": 0.09116867259724402,
+        "overall_std": 0.0070960323032348725,
+        "arithmetic_mean": 0.015,
+        "arithmetic_std": 0.0,
+        "gsm8k_easy_mean": 0.05668934240362812,
+        "gsm8k_easy_std": 0.020782656212951653,
+        "python_math_mean": 0.2783333333333333,
+        "python_math_std": 0.03547299442298794,
+        "mbpp_easy_mean": 0.014652014652014654,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_repeat_006": {
+      "filter": {
+        "source": "fineweb_repeat_006",
+        "type": "repetition",
+        "function": "repetition_max_006",
+        "threshold": 0.06,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F38",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.305,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.0965561224489796
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F38_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.28,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.08995748299319728
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F38_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.295,
+            "arithmetic": 0.035,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.10225405546834118
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_repeat_006",
+        "filter_type": "repetition",
+        "threshold": 0.06,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F38,F38_R02,F38_R03",
+        "seed": 42,
+        "overall_mean": 0.09625588697017269,
+        "overall_std": 0.0061537817369620345,
+        "arithmetic_mean": 0.02,
+        "arithmetic_std": 0.015000000000000001,
+        "gsm8k_easy_mean": 0.06802721088435375,
+        "gsm8k_easy_std": 0.006802721088435375,
+        "python_math_mean": 0.29333333333333333,
+        "python_math_std": 0.012583057392117897,
+        "mbpp_easy_mean": 0.0036630036630036634,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_repeat_007": {
+      "filter": {
+        "source": "fineweb_repeat_007",
+        "type": "repetition",
+        "function": "repetition_max_007",
+        "threshold": 0.07,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F39",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.24,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.07825680272108844
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F39_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.33,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.10895473574045003
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F39_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.395,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.12565541601255886
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_repeat_007",
+        "filter_type": "repetition",
+        "threshold": 0.07,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F39,F39_R02,F39_R03",
+        "seed": 42,
+        "overall_mean": 0.10428898482469912,
+        "overall_std": 0.024041299033006974,
+        "arithmetic_mean": 0.013333333333333332,
+        "arithmetic_std": 0.007637626158259733,
+        "gsm8k_easy_mean": 0.07482993197278912,
+        "gsm8k_easy_std": 0.006802721088435368,
+        "python_math_mean": 0.32166666666666666,
+        "python_math_std": 0.07783529619223746,
+        "mbpp_easy_mean": 0.007326007326007327,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_repeat_008": {
+      "filter": {
+        "source": "fineweb_repeat_008",
+        "type": "repetition",
+        "function": "repetition_max_008",
+        "threshold": 0.08,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F40",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.415,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.09523809523809523,
+            "overall": 0.1300595238095238
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F40_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.305,
+            "arithmetic": 0.0,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.09940541601255887
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F40_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.25,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.08665816326530612
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_repeat_008",
+        "filter_type": "repetition",
+        "threshold": 0.08,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F40,F40_R02,F40_R03",
+        "seed": 42,
+        "overall_mean": 0.10537436769579626,
+        "overall_std": 0.022307864362594427,
+        "arithmetic_mean": 0.008333333333333333,
+        "arithmetic_std": 0.007637626158259733,
+        "gsm8k_easy_mean": 0.08616780045351473,
+        "gsm8k_easy_std": 0.007855105703260215,
+        "python_math_mean": 0.3233333333333333,
+        "python_math_std": 0.08401388774085705,
+        "mbpp_easy_mean": 0.0036630036630036634,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_repeat_009": {
+      "filter": {
+        "source": "fineweb_repeat_009",
+        "type": "repetition",
+        "function": "repetition_max_009",
+        "threshold": 0.09,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F41",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.26,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.0836492673992674
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F41_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.34,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.10889652014652015
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F41_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.245,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.0823992673992674
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_repeat_009",
+        "filter_type": "repetition",
+        "threshold": 0.09,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F41,F41_R02,F41_R03",
+        "seed": 42,
+        "overall_mean": 0.09164835164835165,
+        "overall_std": 0.014950421813644902,
+        "arithmetic_mean": 0.011666666666666665,
+        "arithmetic_std": 0.005773502691896257,
+        "gsm8k_easy_mean": 0.047619047619047616,
+        "gsm8k_easy_std": 0.0,
+        "python_math_mean": 0.2816666666666667,
+        "python_math_std": 0.05107184482014855,
+        "mbpp_easy_mean": 0.025641025641025644,
+        "mbpp_easy_std": 0.00634450845263325
+      }
+    },
+    "fineweb_repeat_010": {
+      "filter": {
+        "source": "fineweb_repeat_010",
+        "type": "repetition",
+        "function": "repetition_max_010",
+        "threshold": 0.1,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F42",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.32,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.09270408163265306
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F42_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.32,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.105597200418629
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F42_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.295,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.11564625850340136,
+            "overall": 0.11065607012035583
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_repeat_010",
+        "filter_type": "repetition",
+        "threshold": 0.1,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F42,F42_R02,F42_R03",
+        "seed": 42,
+        "overall_mean": 0.10298578405721263,
+        "overall_std": 0.009256516311504993,
+        "arithmetic_mean": 0.011666666666666667,
+        "arithmetic_std": 0.0028867513459481286,
+        "gsm8k_easy_mean": 0.07029478458049887,
+        "gsm8k_easy_std": 0.03986030800736269,
+        "python_math_mean": 0.31166666666666665,
+        "python_math_std": 0.014433756729740658,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.0167859915566148
+      }
+    },
+    "fineweb_alpha_090": {
+      "filter": {
+        "source": "fineweb_alpha_090",
+        "type": "alphabetic_fraction",
+        "function": "alphabetic_fraction_090",
+        "threshold": 0.9,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F43",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.33,
+            "arithmetic": 0.0,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.10330062794348509
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F43_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.305,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.10420198848770276
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F43_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.35,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.1088526949241235
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_alpha_090",
+        "filter_type": "alphabetic_fraction",
+        "threshold": 0.9,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F43,F43_R02,F43_R03",
+        "seed": 42,
+        "overall_mean": 0.10545177045177045,
+        "overall_std": 0.002979568451580782,
+        "arithmetic_mean": 0.011666666666666667,
+        "arithmetic_std": 0.010408329997330663,
+        "gsm8k_easy_mean": 0.06349206349206349,
+        "gsm8k_easy_std": 0.010391328106475828,
+        "python_math_mean": 0.3283333333333333,
+        "python_math_std": 0.022546248764114464,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_alpha_091": {
+      "filter": {
+        "source": "fineweb_alpha_091",
+        "type": "alphabetic_fraction",
+        "function": "alphabetic_fraction_091",
+        "threshold": 0.91,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F44",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.33,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.1038526949241235
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F44_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.235,
+            "arithmetic": 0.0,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.08020473574045002
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F44_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.31,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.10020473574045002
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_alpha_091",
+        "filter_type": "alphabetic_fraction",
+        "threshold": 0.91,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F44,F44_R02,F44_R03",
+        "seed": 42,
+        "overall_mean": 0.09475405546834118,
+        "overall_std": 0.01273141508080461,
+        "arithmetic_mean": 0.008333333333333333,
+        "arithmetic_std": 0.010408329997330663,
+        "gsm8k_easy_mean": 0.06802721088435373,
+        "gsm8k_easy_std": 0.011782658554890323,
+        "python_math_mean": 0.2916666666666667,
+        "python_math_std": 0.050083264004389075,
+        "mbpp_easy_mean": 0.01098901098901099,
+        "mbpp_easy_std": 0.0
+      }
+    },
+    "fineweb_alpha_092": {
+      "filter": {
+        "source": "fineweb_alpha_092",
+        "type": "alphabetic_fraction",
+        "function": "alphabetic_fraction_092",
+        "threshold": 0.92,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F45",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.35,
+            "arithmetic": 0.025,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.11114926739926739
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F45_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.315,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.10585884353741497
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F45_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.26,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.08700680272108843
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_alpha_092",
+        "filter_type": "alphabetic_fraction",
+        "threshold": 0.92,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F45,F45_R02,F45_R03",
+        "seed": 42,
+        "overall_mean": 0.10133830455259027,
+        "overall_std": 0.012690197189928518,
+        "arithmetic_mean": 0.021666666666666667,
+        "arithmetic_std": 0.0028867513459481294,
+        "gsm8k_easy_mean": 0.06802721088435375,
+        "gsm8k_easy_std": 0.020408163265306124,
+        "python_math_mean": 0.30833333333333335,
+        "python_math_std": 0.04536885862938732,
+        "mbpp_easy_mean": 0.007326007326007327,
+        "mbpp_easy_std": 0.012689016905266502
+      }
+    },
+    "fineweb_alpha_093": {
+      "filter": {
+        "source": "fineweb_alpha_093",
+        "type": "alphabetic_fraction",
+        "function": "alphabetic_fraction_093",
+        "threshold": 0.93,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F46",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.29,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.0867013343799058
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F46_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.275,
+            "arithmetic": 0.025,
+            "gsm8k_easy": 0.02040816326530612,
+            "overall": 0.08284929356357928
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F46_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.26,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.09184720041862898
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_alpha_093",
+        "filter_type": "alphabetic_fraction",
+        "threshold": 0.93,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F46,F46_R02,F46_R03",
+        "seed": 42,
+        "overall_mean": 0.08713260945403803,
+        "overall_std": 0.004514430261418754,
+        "arithmetic_mean": 0.016666666666666666,
+        "arithmetic_std": 0.010408329997330663,
+        "gsm8k_easy_mean": 0.03854875283446712,
+        "gsm8k_easy_std": 0.017119805975670633,
+        "python_math_mean": 0.275,
+        "python_math_std": 0.014999999999999986,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.0126890169052665
+      }
+    },
+    "fineweb_alpha_094": {
+      "filter": {
+        "source": "fineweb_alpha_094",
+        "type": "alphabetic_fraction",
+        "function": "alphabetic_fraction_094",
+        "threshold": 0.94,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F47",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.27,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.08465201465201466
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F47_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.28,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.10024856096284668
+          },
+          "partition": "jakku"
+        },
+        {
+          "id": "F47_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.395,
+            "arithmetic": 0.0,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.11235544217687075
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_alpha_094",
+        "filter_type": "alphabetic_fraction",
+        "threshold": 0.94,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F47,F47_R02,F47_R03",
+        "seed": 42,
+        "overall_mean": 0.0990853392639107,
+        "overall_std": 0.013888296788911705,
+        "arithmetic_mean": 0.01,
+        "arithmetic_std": 0.01,
+        "gsm8k_easy_mean": 0.05668934240362812,
+        "gsm8k_easy_std": 0.010391328106475832,
+        "python_math_mean": 0.315,
+        "python_math_std": 0.06946221994724902,
+        "mbpp_easy_mean": 0.014652014652014652,
+        "mbpp_easy_std": 0.0167859915566148
+      }
+    },
+    "fineweb_alpha_095": {
+      "filter": {
+        "source": "fineweb_alpha_095",
+        "type": "alphabetic_fraction",
+        "function": "alphabetic_fraction_095",
+        "threshold": 0.95,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F48",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.265,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.09485609628466772
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F48_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.27,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.08465201465201466
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F48_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.29,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.09475405546834118
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_alpha_095",
+        "filter_type": "alphabetic_fraction",
+        "threshold": 0.95,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F48,F48_R02,F48_R03",
+        "seed": 42,
+        "overall_mean": 0.09142072213500785,
+        "overall_std": 0.005862094661876005,
+        "arithmetic_mean": 0.011666666666666667,
+        "arithmetic_std": 0.0028867513459481286,
+        "gsm8k_easy_mean": 0.06802721088435375,
+        "gsm8k_easy_std": 0.020408163265306124,
+        "python_math_mean": 0.275,
+        "python_math_std": 0.013228756555322933,
+        "mbpp_easy_mean": 0.01098901098901099,
+        "mbpp_easy_std": 0.0
+      }
+    },
+    "fineweb_alpha_096": {
+      "filter": {
+        "source": "fineweb_alpha_096",
+        "type": "alphabetic_fraction",
+        "function": "alphabetic_fraction_096",
+        "threshold": 0.96,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F49",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.25,
+            "arithmetic": 0.03,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.08465201465201466
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F49_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.205,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.10204081632653061,
+            "overall": 0.08725470957613815
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F49_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.225,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.0776026949241235
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_alpha_096",
+        "filter_type": "alphabetic_fraction",
+        "threshold": 0.96,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F49,F49_R02,F49_R03",
+        "seed": 42,
+        "overall_mean": 0.0831698063840921,
+        "overall_std": 0.004993801430053048,
+        "arithmetic_mean": 0.023333333333333334,
+        "arithmetic_std": 0.005773502691896257,
+        "gsm8k_easy_mean": 0.06802721088435373,
+        "gsm8k_easy_std": 0.029652373765582815,
+        "python_math_mean": 0.22666666666666666,
+        "python_math_std": 0.022546248764114478,
+        "mbpp_easy_mean": 0.014652014652014654,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_alpha_097": {
+      "filter": {
+        "source": "fineweb_alpha_097",
+        "type": "alphabetic_fraction",
+        "function": "alphabetic_fraction_097",
+        "threshold": 0.97,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F50",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.105,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.04485544217687075
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F50_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.195,
+            "arithmetic": 0.03,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.07325680272108843
+          },
+          "partition": "jakku"
+        },
+        {
+          "id": "F50_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.16,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.06475405546834118
+          },
+          "partition": "jakku"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_alpha_097",
+        "filter_type": "alphabetic_fraction",
+        "threshold": 0.97,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F50,F50_R02,F50_R03",
+        "seed": 42,
+        "overall_mean": 0.06095543345543345,
+        "overall_std": 0.014576744049628216,
+        "arithmetic_mean": 0.023333333333333334,
+        "arithmetic_std": 0.005773502691896257,
+        "gsm8k_easy_mean": 0.06349206349206349,
+        "gsm8k_easy_std": 0.007855105703260219,
+        "python_math_mean": 0.15333333333333332,
+        "python_math_std": 0.04536885862938734,
+        "mbpp_easy_mean": 0.0036630036630036634,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_alpha_098": {
+      "filter": {
+        "source": "fineweb_alpha_098",
+        "type": "alphabetic_fraction",
+        "function": "alphabetic_fraction_098",
+        "threshold": 0.98,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F51",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.045,
+            "arithmetic": 0.07,
+            "gsm8k_easy": 0.027210884353741496,
+            "overall": 0.038299973835688124
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F51_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.05,
+            "arithmetic": 0.065,
+            "gsm8k_easy": 0.027210884353741496,
+            "overall": 0.038299973835688124
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F51_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.04,
+            "arithmetic": 0.03,
+            "gsm8k_easy": 0.034013605442176874,
+            "overall": 0.026003401360544222
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_alpha_098",
+        "filter_type": "alphabetic_fraction",
+        "threshold": 0.98,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F51,F51_R02,F51_R03",
+        "seed": 42,
+        "overall_mean": 0.03420111634397349,
+        "overall_std": 0.007099429428634074,
+        "arithmetic_mean": 0.055,
+        "arithmetic_std": 0.02179449471770337,
+        "gsm8k_easy_mean": 0.02947845804988662,
+        "gsm8k_easy_std": 0.003927552851630109,
+        "python_math_mean": 0.045,
+        "python_math_std": 0.005000000000000001,
+        "mbpp_easy_mean": 0.007326007326007327,
+        "mbpp_easy_std": 0.006344508452633251
+      }
+    },
+    "fineweb_alpha_099": {
+      "filter": {
+        "source": "fineweb_alpha_099",
+        "type": "alphabetic_fraction",
+        "function": "alphabetic_fraction_099",
+        "threshold": 0.99,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F52",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.0,
+            "arithmetic": 0.0,
+            "gsm8k_easy": 0.006802721088435374,
+            "overall": 0.0017006802721088435
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F52_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.0,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.006802721088435374,
+            "overall": 0.004200680272108843
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F52_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.0,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.012704081632653061
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_alpha_099",
+        "filter_type": "alphabetic_fraction",
+        "threshold": 0.99,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F52,F52_R02,F52_R03",
+        "seed": 42,
+        "overall_mean": 0.006201814058956916,
+        "overall_std": 0.005768198392908766,
+        "arithmetic_mean": 0.006666666666666667,
+        "arithmetic_std": 0.005773502691896258,
+        "gsm8k_easy_mean": 0.018140589569160995,
+        "gsm8k_easy_std": 0.019637764258150534,
+        "python_math_mean": 0.0,
+        "python_math_std": 0.0,
+        "mbpp_easy_mean": 0.0,
+        "mbpp_easy_std": 0.0
+      }
+    },
+    "fineweb_symbols_001": {
+      "filter": {
+        "source": "fineweb_symbols_001",
+        "type": "symbol_fraction",
+        "function": "symbol_fraction_001",
+        "threshold": 0.01,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F53",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.0,
+            "arithmetic": 0.0,
+            "gsm8k_easy": 0.034013605442176874,
+            "overall": 0.008503401360544218
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F53_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.0,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.02040816326530612,
+            "overall": 0.0063520408163265304
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F53_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.0,
+            "arithmetic": 0.005,
+            "gsm8k_easy": 0.027210884353741496,
+            "overall": 0.008052721088435374
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_symbols_001",
+        "filter_type": "symbol_fraction",
+        "threshold": 0.01,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F53,F53_R02,F53_R03",
+        "seed": 42,
+        "overall_mean": 0.007636054421768707,
+        "overall_std": 0.0011345908430520184,
+        "arithmetic_mean": 0.0033333333333333335,
+        "arithmetic_std": 0.002886751345948129,
+        "gsm8k_easy_mean": 0.027210884353741496,
+        "gsm8k_easy_std": 0.0068027210884353765,
+        "python_math_mean": 0.0,
+        "python_math_std": 0.0,
+        "mbpp_easy_mean": 0.0,
+        "mbpp_easy_std": 0.0
+      }
+    },
+    "fineweb_symbols_002": {
+      "filter": {
+        "source": "fineweb_symbols_002",
+        "type": "symbol_fraction",
+        "function": "symbol_fraction_002",
+        "threshold": 0.02,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F54",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.09,
+            "arithmetic": 0.04,
+            "gsm8k_easy": 0.02040816326530612,
+            "overall": 0.03760204081632653
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F54_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.055,
+            "arithmetic": 0.045,
+            "gsm8k_easy": 0.02040816326530612,
+            "overall": 0.03010204081632653
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F54_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.05,
+            "arithmetic": 0.075,
+            "gsm8k_easy": 0.02040816326530612,
+            "overall": 0.03635204081632653
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_symbols_002",
+        "filter_type": "symbol_fraction",
+        "threshold": 0.02,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F54,F54_R02,F54_R03",
+        "seed": 42,
+        "overall_mean": 0.034685374149659866,
+        "overall_std": 0.004018187817080398,
+        "arithmetic_mean": 0.05333333333333333,
+        "arithmetic_std": 0.01892969448600091,
+        "gsm8k_easy_mean": 0.02040816326530612,
+        "gsm8k_easy_std": 0.0,
+        "python_math_mean": 0.065,
+        "python_math_std": 0.021794494717703367,
+        "mbpp_easy_mean": 0.0,
+        "mbpp_easy_std": 0.0
+      }
+    },
+    "fineweb_symbols_003": {
+      "filter": {
+        "source": "fineweb_symbols_003",
+        "type": "symbol_fraction",
+        "function": "symbol_fraction_003",
+        "threshold": 0.03,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F55",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.225,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.07444858712715856
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F55_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.275,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.08843537414965986,
+            "overall": 0.09585884353741497
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F55_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.22,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.09523809523809523,
+            "overall": 0.08405677655677656
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_symbols_003",
+        "filter_type": "symbol_fraction",
+        "threshold": 0.03,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F55,F55_R02,F55_R03",
+        "seed": 42,
+        "overall_mean": 0.08478806907378336,
+        "overall_std": 0.010723845459876046,
+        "arithmetic_mean": 0.013333333333333334,
+        "arithmetic_std": 0.005773502691896258,
+        "gsm8k_easy_mean": 0.07482993197278912,
+        "gsm8k_easy_std": 0.029652373765582815,
+        "python_math_mean": 0.24000000000000002,
+        "python_math_std": 0.03041381265149111,
+        "mbpp_easy_mean": 0.01098901098901099,
+        "mbpp_easy_std": 0.01098901098901099
+      }
+    },
+    "fineweb_symbols_004": {
+      "filter": {
+        "source": "fineweb_symbols_004",
+        "type": "symbol_fraction",
+        "function": "symbol_fraction_004",
+        "threshold": 0.04,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F56",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.29,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.10884353741496598,
+            "overall": 0.10895538984824699
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F56_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.32,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.10069858712715855
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F56_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.27,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.09159994767137625
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_symbols_004",
+        "filter_type": "symbol_fraction",
+        "threshold": 0.04,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F56,F56_R02,F56_R03",
+        "seed": 42,
+        "overall_mean": 0.10041797488226059,
+        "overall_std": 0.008681123240264819,
+        "arithmetic_mean": 0.018333333333333333,
+        "arithmetic_std": 0.0028867513459481294,
+        "gsm8k_easy_mean": 0.06802721088435373,
+        "gsm8k_easy_std": 0.03599661647706926,
+        "python_math_mean": 0.29333333333333333,
+        "python_math_std": 0.02516611478423583,
+        "mbpp_easy_mean": 0.02197802197802198,
+        "mbpp_easy_std": 0.0
+      }
+    },
+    "fineweb_symbols_005": {
+      "filter": {
+        "source": "fineweb_symbols_005",
+        "type": "symbol_fraction",
+        "function": "symbol_fraction_005",
+        "threshold": 0.05,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F57",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.225,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.08315541601255887
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F57_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.28,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.09625130821559394
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F57_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.265,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.08700680272108843
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_symbols_005",
+        "filter_type": "symbol_fraction",
+        "threshold": 0.05,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F57,F57_R02,F57_R03",
+        "seed": 42,
+        "overall_mean": 0.08880450898308041,
+        "overall_std": 0.0067304835637331875,
+        "arithmetic_mean": 0.015,
+        "arithmetic_std": 0.0,
+        "gsm8k_easy_mean": 0.07256235827664399,
+        "gsm8k_easy_std": 0.007855105703260206,
+        "python_math_mean": 0.2566666666666667,
+        "python_math_std": 0.028431203515386645,
+        "mbpp_easy_mean": 0.01098901098901099,
+        "mbpp_easy_std": 0.01098901098901099
+      }
+    },
+    "fineweb_symbols_006": {
+      "filter": {
+        "source": "fineweb_symbols_006",
+        "type": "symbol_fraction",
+        "function": "symbol_fraction_006",
+        "threshold": 0.06,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F58",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.295,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.09450680272108844
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F58_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.275,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.10204081632653061,
+            "overall": 0.10225470957613815
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F58_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.3,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.08163265306122448,
+            "overall": 0.10590266875981161
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_symbols_006",
+        "filter_type": "symbol_fraction",
+        "threshold": 0.06,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F58,F58_R02,F58_R03",
+        "seed": 42,
+        "overall_mean": 0.10088806035234607,
+        "overall_std": 0.005819556535407114,
+        "arithmetic_mean": 0.015,
+        "arithmetic_std": 0.005,
+        "gsm8k_easy_mean": 0.08390022675736962,
+        "gsm8k_easy_std": 0.017119805975670633,
+        "python_math_mean": 0.29,
+        "python_math_std": 0.013228756555322933,
+        "mbpp_easy_mean": 0.014652014652014654,
+        "mbpp_easy_std": 0.012689016905266502
+      }
+    },
+    "fineweb_symbols_007": {
+      "filter": {
+        "source": "fineweb_symbols_007",
+        "type": "symbol_fraction",
+        "function": "symbol_fraction_007",
+        "threshold": 0.07,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F59",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.0,
+            "python_math": 0.275,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.08610544217687074
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F59_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.295,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.10000130821559391
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F59_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.02197802197802198,
+            "python_math": 0.2,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.0723992673992674
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_symbols_007",
+        "filter_type": "symbol_fraction",
+        "threshold": 0.07,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F59,F59_R02,F59_R03",
+        "seed": 42,
+        "overall_mean": 0.08616867259724402,
+        "overall_std": 0.013801129043345843,
+        "arithmetic_mean": 0.016666666666666666,
+        "arithmetic_std": 0.0028867513459481294,
+        "gsm8k_easy_mean": 0.05668934240362812,
+        "gsm8k_easy_std": 0.010391328106475832,
+        "python_math_mean": 0.25666666666666665,
+        "python_math_std": 0.050083264004389054,
+        "mbpp_easy_mean": 0.014652014652014654,
+        "mbpp_easy_std": 0.012689016905266502
+      }
+    },
+    "fineweb_symbols_008": {
+      "filter": {
+        "source": "fineweb_symbols_008",
+        "type": "symbol_fraction",
+        "function": "symbol_fraction_008",
+        "threshold": 0.08,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F60",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.29,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.04081632653061224,
+            "overall": 0.08920133437990581
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F60_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.315,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.06802721088435375,
+            "overall": 0.10100405546834118
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F60_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.32,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.061224489795918366,
+            "overall": 0.10305337519623234
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_symbols_008",
+        "filter_type": "symbol_fraction",
+        "threshold": 0.08,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F60,F60_R02,F60_R03",
+        "seed": 42,
+        "overall_mean": 0.0977529216814931,
+        "overall_std": 0.007476440454473161,
+        "arithmetic_mean": 0.015,
+        "arithmetic_std": 0.005,
+        "gsm8k_easy_mean": 0.05668934240362812,
+        "gsm8k_easy_std": 0.014160993193647166,
+        "python_math_mean": 0.30833333333333335,
+        "python_math_std": 0.016072751268321604,
+        "mbpp_easy_mean": 0.01098901098901099,
+        "mbpp_easy_std": 0.0
+      }
+    },
+    "fineweb_symbols_009": {
+      "filter": {
+        "source": "fineweb_symbols_009",
+        "type": "symbol_fraction",
+        "function": "symbol_fraction_009",
+        "threshold": 0.09,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F61",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.3,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.09510269492412349
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F61_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.03296703296703297,
+            "python_math": 0.275,
+            "arithmetic": 0.02,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.09559720041862899
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F61_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.36,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.11395473574045002
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_symbols_009",
+        "filter_type": "symbol_fraction",
+        "threshold": 0.09,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F61,F61_R02,F61_R03",
+        "seed": 42,
+        "overall_mean": 0.10155154369440084,
+        "overall_std": 0.010744324716770592,
+        "arithmetic_mean": 0.015,
+        "arithmetic_std": 0.005,
+        "gsm8k_easy_mean": 0.061224489795918366,
+        "gsm8k_easy_std": 0.011782658554890323,
+        "python_math_mean": 0.31166666666666665,
+        "python_math_std": 0.043684474740270506,
+        "mbpp_easy_mean": 0.018315018315018316,
+        "mbpp_easy_std": 0.0126890169052665
+      }
+    },
+    "fineweb_symbols_010": {
+      "filter": {
+        "source": "fineweb_symbols_010",
+        "type": "symbol_fraction",
+        "function": "symbol_fraction_010",
+        "threshold": 0.1,
+        "reference": "B07"
+      },
+      "runs": [
+        {
+          "id": "F62",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.3,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.05442176870748299,
+            "overall": 0.0938526949241235
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F62_R02",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.29,
+            "arithmetic": 0.015,
+            "gsm8k_easy": 0.07482993197278912,
+            "overall": 0.09770473574045002
+          },
+          "partition": "champollion"
+        },
+        {
+          "id": "F62_R03",
+          "seed": 42,
+          "status": "completed",
+          "benchmarks": {
+            "mbpp_easy": 0.01098901098901099,
+            "python_math": 0.325,
+            "arithmetic": 0.01,
+            "gsm8k_easy": 0.047619047619047616,
+            "overall": 0.09840201465201466
+          },
+          "partition": "champollion"
+        }
+      ],
+      "summary": {
+        "source": "fineweb_symbols_010",
+        "filter_type": "symbol_fraction",
+        "threshold": 0.1,
+        "completed_runs": 3,
+        "expected_runs": 3,
+        "run_ids": "F62,F62_R02,F62_R03",
+        "seed": 42,
+        "overall_mean": 0.09665314843886273,
+        "overall_std": 0.0024501947649706664,
+        "arithmetic_mean": 0.011666666666666667,
+        "arithmetic_std": 0.0028867513459481286,
+        "gsm8k_easy_mean": 0.05895691609977324,
+        "gsm8k_easy_std": 0.014160993193647163,
+        "python_math_mean": 0.305,
+        "python_math_std": 0.018027756377319962,
+        "mbpp_easy_mean": 0.01098901098901099,
+        "mbpp_easy_std": 0.0
+      }
+    }
+  }
+}

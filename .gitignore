@@ -4,6 +4,7 @@ __pycache__/
 wandb/
 results/*
 !results/*.csv
+!results/*.json
 !results/*_summary.md
 !results/.gitkeep
 experiments/**/*.log

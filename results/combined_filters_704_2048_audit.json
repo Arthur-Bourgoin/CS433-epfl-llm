@@ -1,0 +1,213 @@
+{
+  "thresholds": {
+    "min_tokens": 704,
+    "max_tokens": 2048,
+    "language_score_min": 0.93,
+    "alphabetic_fraction_min": 0.9,
+    "repeated_5gram_fraction_max": 0.08
+  },
+  "note": "Raw records before official dedup/decontamination. token_count is FineWeb upstream tokenizer.",
+  "stages": {
+    "raw": {
+      "documents": 4188430,
+      "upstream_tokens": 2905174018,
+      "characters": 12817142444,
+      "documents_fraction": 1.0,
+      "upstream_tokens_fraction": 1.0,
+      "characters_fraction": 1.0
+    },
+    "min_length_704": {
+      "documents": 1183808,
+      "upstream_tokens": 1959488355,
+      "characters": 8631291999,
+      "documents_fraction": 0.28263764704197036,
+      "upstream_tokens_fraction": 0.6744822660740181,
+      "characters_fraction": 0.673417810304551
+    },
+    "max_length_2048": {
+      "documents": 983786,
+      "upstream_tokens": 1089695885,
+      "characters": 4840800446,
+      "documents_fraction": 0.23488180535427355,
+      "upstream_tokens_fraction": 0.3750879906843501,
+      "characters_fraction": 0.37768172329754285
+    },
+    "language_093": {
+      "documents": 751744,
+      "upstream_tokens": 835406911,
+      "characters": 3750023553,
+      "documents_fraction": 0.17948109434800152,
+      "upstream_tokens_fraction": 0.2875583031597937,
+      "characters_fraction": 0.2925787529774605
+    },
+    "alpha_090": {
+      "documents": 742761,
+      "upstream_tokens": 825348983,
+      "characters": 3711046724,
+      "documents_fraction": 0.17733637663754676,
+      "upstream_tokens_fraction": 0.2840962289646912,
+      "characters_fraction": 0.2895377608709675
+    },
+    "repetition_008": {
+      "documents": 737838,
+      "upstream_tokens": 819760427,
+      "characters": 3685742648,
+      "documents_fraction": 0.17616099588628675,
+      "upstream_tokens_fraction": 0.2821725727687545,
+      "characters_fraction": 0.2875635239370677
+    }
+  },
+  "shards": [
+    {
+      "file": "/nfs/alili/cs433-nanochat/raw/HuggingFaceFW--fineweb/sample-10BT/train/00000.parquet",
+      "counts": {
+        "raw": {
+          "documents": 1048581,
+          "upstream_tokens": 726306534,
+          "characters": 3204508391
+        },
+        "min_length_704": {
+          "documents": 296345,
+          "upstream_tokens": 489822177,
+          "characters": 2158064912
+        },
+        "max_length_2048": {
+          "documents": 246252,
+          "upstream_tokens": 272964952,
+          "characters": 1212341695
+        },
+        "language_093": {
+          "documents": 187945,
+          "upstream_tokens": 208916891,
+          "characters": 937510592
+        },
+        "alpha_090": {
+          "documents": 185839,
+          "upstream_tokens": 206553550,
+          "characters": 928369765
+        },
+        "repetition_008": {
+          "documents": 184622,
+          "upstream_tokens": 205176430,
+          "characters": 922118089
+        }
+      }
+    },
+    {
+      "file": "/nfs/alili/cs433-nanochat/raw/HuggingFaceFW--fineweb/sample-10BT/train/00001.parquet",
+      "counts": {
+        "raw": {
+          "documents": 1046615,
+          "upstream_tokens": 726324170,
+          "characters": 3202481177
+        },
+        "min_length_704": {
+          "documents": 295269,
+          "upstream_tokens": 489615628,
+          "characters": 2155247069
+        },
+        "max_length_2048": {
+          "documents": 245412,
+          "upstream_tokens": 272011908,
+          "characters": 1207664081
+        },
+        "language_093": {
+          "documents": 188055,
+          "upstream_tokens": 209147493,
+          "characters": 938538045
+        },
+        "alpha_090": {
+          "documents": 185764,
+          "upstream_tokens": 206577950,
+          "characters": 928572421
+        },
+        "repetition_008": {
+          "documents": 184599,
+          "upstream_tokens": 205248762,
+          "characters": 922550234
+        }
+      }
+    },
+    {
+      "file": "/nfs/alili/cs433-nanochat/raw/HuggingFaceFW--fineweb/sample-10BT/train/00002.parquet",
+      "counts": {
+        "raw": {
+          "documents": 1046629,
+          "upstream_tokens": 726431531,
+          "characters": 3205089677
+        },
+        "min_length_704": {
+          "documents": 295993,
+          "upstream_tokens": 490125129,
+          "characters": 2158692251
+        },
+        "max_length_2048": {
+          "documents": 246108,
+          "upstream_tokens": 272288063,
+          "characters": 1209978097
+        },
+        "language_093": {
+          "documents": 188452,
+          "upstream_tokens": 209228822,
+          "characters": 939308112
+        },
+        "alpha_090": {
+          "documents": 186167,
+          "upstream_tokens": 206683588,
+          "characters": 929450465
+        },
+        "repetition_008": {
+          "documents": 184918,
+          "upstream_tokens": 205267855,
+          "characters": 923057089
+        }
+      }
+    },
+    {
+      "file": "/nfs/alili/cs433-nanochat/raw/HuggingFaceFW--fineweb/sample-10BT/train/00003.parquet",
+      "counts": {
+        "raw": {
+          "documents": 1046605,
+          "upstream_tokens": 726111783,
+          "characters": 3205063199
+        },
+        "min_length_704": {
+          "documents": 296201,
+          "upstream_tokens": 489925421,
+          "characters": 2159287767
+        },
+        "max_length_2048": {
+          "documents": 246014,
+          "upstream_tokens": 272430962,
+          "characters": 1210816573
+        },
+        "language_093": {
+          "documents": 187292,
+          "upstream_tokens": 208113705,
+          "characters": 934666804
+        },
+        "alpha_090": {
+          "documents": 184991,
+          "upstream_tokens": 205533895,
+          "characters": 924654073
+        },
+        "repetition_008": {
+          "documents": 183699,
+          "upstream_tokens": 204067380,
+          "characters": 918017236
+        }
+      }
+    }
+  ],
+  "wall_seconds": 81.82907067099586,
+  "kimi_projection": {
+    "pilot_documents": 128,
+    "documents_per_second": 4.119188206674611,
+    "remaining_documents": 737838,
+    "seconds": 179122.18694072514,
+    "hours": 49.75616303909032,
+    "days": 2.0731734599620966,
+    "gpu_hours_16_gpus": 796.0986086254451,
+    "caveat": "Document-count extrapolation from first 128 unfiltered records; lengths and batching differ."
+  }
+}

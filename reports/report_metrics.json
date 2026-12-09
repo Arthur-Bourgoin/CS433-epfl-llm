@@ -1,0 +1,148 @@
+{
+  "generated_at_utc": "2026-12-09T15:41:58.821385+00:00",
+  "baseline": {
+    "n": 6,
+    "scores": [
+      11.545198848770276,
+      11.004513343799058,
+      9.840201465201465,
+      9.965266875981161,
+      10.705062794348509,
+      8.944858712715856
+    ],
+    "mean": 10.334183673469388,
+    "sample_std": 0.9342154800863043
+  },
+  "mixture_60_20_20": {
+    "n": 15,
+    "scores": [
+      11.444924123495552,
+      12.099031920460494,
+      12.559785452642597,
+      12.815607012035581,
+      11.809720041862898,
+      13.639717425431714,
+      12.465266875981161,
+      13.229853479853478,
+      14.359236002093144,
+      13.184785452642595,
+      12.19047619047619,
+      12.979788069073784,
+      14.049581371009943,
+      11.475470957613815,
+      12.129513343799058
+    ],
+    "mean": 12.695517181231468,
+    "sample_std": 0.8845049683477485
+  },
+  "filter_campaign_status": {
+    "fineweb_filters": {
+      "completed": 60,
+      "failed": 1,
+      "running": 1
+    },
+    "fineweb_filters_repeat": {
+      "completed": 62
+    },
+    "fineweb_filters_R03": {
+      "completed": 62
+    }
+  },
+  "filter_best_thresholds": [
+    {
+      "source": "fineweb_minlen_0256",
+      "type": "min_length_tokens",
+      "threshold": 256,
+      "scores": [
+        11.340266875981161,
+        10.889652014652015
+      ],
+      "mean": 11.114959445316588,
+      "sample_std": 0.31863282414927524
+    },
+    {
+      "source": "fineweb_maxlen_06144",
+      "type": "max_length_tokens",
+      "threshold": 6144,
+      "scores": [
+        11.245748299319727,
+        11.030677655677657,
+        10.315541601255887
+      ],
+      "mean": 10.863989185417758,
+      "sample_std": 0.48699066712709904
+    },
+    {
+      "source": "fineweb_alpha_090",
+      "type": "alphabetic_fraction",
+      "threshold": 0.9,
+      "scores": [
+        10.330062794348509,
+        10.420198848770276,
+        10.88526949241235
+      ],
+      "mean": 10.545177045177045,
+      "sample_std": 0.2979568451580783
+    },
+    {
+      "source": "fineweb_repeat_008",
+      "type": "repetition",
+      "threshold": 0.08,
+      "scores": [
+        13.00595238095238,
+        9.940541601255887,
+        8.665816326530612
+      ],
+      "mean": 10.537436769579626,
+      "sample_std": 2.230786436259443
+    },
+    {
+      "source": "fineweb_lang_093",
+      "type": "language",
+      "threshold": 0.93,
+      "scores": [
+        11.385334903192046,
+        9.805337519623235,
+        10.274856096284669
+      ],
+      "mean": 10.48850950636665,
+      "sample_std": 0.8113776973461968
+    },
+    {
+      "source": "fineweb_symbols_009",
+      "type": "symbol_fraction",
+      "threshold": 0.09,
+      "scores": [
+        9.510269492412348,
+        9.5597200418629,
+        11.395473574045003
+      ],
+      "mean": 10.155154369440083,
+      "sample_std": 1.0744324716770592
+    }
+  ],
+  "kimi_completed_scoring": {
+    "documents": 211456,
+    "kept": 3249,
+    "data_flops": 19744601280000000000
+  },
+  "active_followup": {
+    "array_job_id": "217207",
+    "partition": "champollion",
+    "replicas": 6,
+    "nodes_per_replica": 2,
+    "gpus_per_node": 8,
+    "time_limit": "03:30:00",
+    "prefilter": {
+      "min_tokens": 704,
+      "max_tokens": 2048,
+      "language_score_min": 0.93,
+      "alphabetic_fraction_min": 0.9,
+      "repeated_5gram_fraction_max": 0.08
+    },
+    "resume_database_pattern": "/nfs/alili/cs433-nanochat/selection/kimi-704-2048-part-{0..5}.sqlite",
+    "previous_scored_documents": 211456,
+    "previous_kept_documents": 3249,
+    "note": "Submitted before preparing the report; not a completed result. Each job reserves 600 seconds for draining requests and checkpointing."
+  }
+}

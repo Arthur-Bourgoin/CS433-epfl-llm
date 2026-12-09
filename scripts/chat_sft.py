@@ -53,6 +53,7 @@ parser.add_argument("--output-tag", type=str, default=None, help="tag of the out
 parser.add_argument("--load-optimizer", type=int, default=1, help="warm-start optimizer from pretrained checkpoint (0=no, 1=yes)")
 # Training horizon
 parser.add_argument("--num-iterations", type=int, default=-1, help="stop after this many steps (-1 = one full pass over the mixture; never more than one pass)")
+parser.add_argument("--repeat-to-iterations", action="store_true", help="repeat the same shuffled mixture until --num-iterations is reached (requires a positive horizon)")
 # Batch sizes (default: inherit from pretrained checkpoint)
 parser.add_argument("--max-seq-len", type=int, default=None, help="max context length (default: inherit from pretrain)")
 parser.add_argument("--device-batch-size", type=int, default=None, help="per-device batch size (default: inherit from pretrain)")
@@ -75,6 +76,8 @@ parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoin
 # Data mixture
 parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
 args = parser.parse_args()
+if args.repeat_to_iterations and args.num_iterations <= 0:
+    parser.error("--repeat-to-iterations requires --num-iterations > 0")
 user_config = vars(args).copy()
 # -----------------------------------------------------------------------------
 
@@ -279,7 +282,9 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
         # Stopping condition to respect num_iterations, if given
         it += 1
         # (each yield is one micro-batch; an optimization step consumes grad_accum_steps of them)
-        if 0 < args.num_iterations * grad_accum_steps <= it and split == "train":
+        # One batch is prefetched before training and again after each backward.
+        # Stop only when the *next* batch is beyond the requested horizon.
+        if 0 < args.num_iterations * grad_accum_steps < it and split == "train":
             last_step = True
 
         # Update progress tracking (based on consumed, not cursor, to account for buffering)
@@ -290,7 +295,7 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
             else:
                 approx_progress = consumed / dataset_size
             # Trigger last_step when we've consumed enough (instead of when cursor wraps)
-            if consumed >= dataset_size:
+            if consumed >= dataset_size and not args.repeat_to_iterations:
                 last_step = True
 
         # Build tensors
