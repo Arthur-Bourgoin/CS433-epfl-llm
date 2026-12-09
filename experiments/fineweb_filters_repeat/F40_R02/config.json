@@ -1,0 +1,93 @@
+{
+  "experiment_id": "F40_R02",
+  "seed": 42,
+  "architecture": {
+    "depth": 12,
+    "width": 768,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "context_length": 1024,
+    "window_pattern": "L"
+  },
+  "data_config": "configs/data/fineweb_filter_candidates.json",
+  "pretraining": {
+    "mixture": {
+      "fineweb_repeat_008": 1.0
+    },
+    "iterations": 7246,
+    "batch_tokens": 524288,
+    "device_batch_size": 16,
+    "optimization": {
+      "embedding_lr": 0.3,
+      "unembedding_lr": 0.008,
+      "matrix_lr": 0.02,
+      "scalar_lr": 0.5,
+      "weight_decay": 0.28,
+      "warmup_steps": 40,
+      "warmdown_ratio": 0.65,
+      "final_lr_frac": 0.05
+    },
+    "eval_every": 1000,
+    "eval_tokens": 524288,
+    "save_every": 1000
+  },
+  "sft": {
+    "mixture": {
+      "gsm8k": 4,
+      "mbpp": 8,
+      "tinygsm": 1,
+      "smoltalk": 1
+    },
+    "repeat_to_iterations": true,
+    "iterations": 148,
+    "target_budget_fraction": 0.02,
+    "batch_tokens": 524288,
+    "device_batch_size": 16,
+    "load_optimizer": 1,
+    "optimization": {
+      "init_lr_frac": 0.8,
+      "warmup_ratio": 0.0,
+      "warmdown_ratio": 0.5,
+      "final_lr_frac": 0.0
+    },
+    "eval_every": 200,
+    "eval_tokens": 524288,
+    "save_every": 200
+  },
+  "rl": {
+    "enabled": false
+  },
+  "evaluation": {
+    "suite": "data/val",
+    "batch_size": 256,
+    "loss_sources": {
+      "fineweb": "fineweb",
+      "finemath": "finemath_validation",
+      "codeparrot": "codeparrot_validation"
+    },
+    "loss_tokens_per_source": 524288,
+    "loss_device_batch_size": 4
+  },
+  "runtime": {
+    "partition": "champollion",
+    "num_gpus": 8,
+    "time_limit": "04:00:00",
+    "eligible_partitions": [
+      "champollion",
+      "jakku"
+    ],
+    "excluded_nodes": [
+      "g100n042"
+    ]
+  },
+  "model_tag": "rayane_filter_fineweb_repeat_008_R02",
+  "filter": {
+    "source": "fineweb_repeat_008",
+    "type": "repetition",
+    "function": "repetition_max_008",
+    "threshold": 0.08,
+    "reference": "B07"
+  },
+  "replicate": 2,
+  "original_experiment_id": "F40"
+}

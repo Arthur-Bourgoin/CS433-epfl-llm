@@ -1,0 +1,244 @@
+{
+  "experiment_id": "F13",
+  "status": "running",
+  "provenance": {
+    "git_commit": "ecc63d724873b11124c57db25ebab0fa465d1d0c",
+    "git_branch": "rayane_filtering",
+    "git_dirty": true,
+    "source_sha256": "ac910b197730f9a8c979018d703a50264925f4357edfcf07c8d5a98bc8102dc8",
+    "python": "3.12.13 (main, Mar 24 2026, 22:49:22) [Clang 22.1.1 ]",
+    "config": {
+      "experiment_id": "F13",
+      "seed": 42,
+      "architecture": {
+        "depth": 12,
+        "width": 768,
+        "aspect_ratio": 64,
+        "head_dim": 128,
+        "context_length": 1024,
+        "window_pattern": "L"
+      },
+      "data_config": "configs/data/fineweb_filter_candidates.json",
+      "pretraining": {
+        "mixture": {
+          "fineweb_minlen_0512": 1.0
+        },
+        "iterations": 7246,
+        "batch_tokens": 524288,
+        "device_batch_size": 16,
+        "optimization": {
+          "embedding_lr": 0.3,
+          "unembedding_lr": 0.008,
+          "matrix_lr": 0.02,
+          "scalar_lr": 0.5,
+          "weight_decay": 0.28,
+          "warmup_steps": 40,
+          "warmdown_ratio": 0.65,
+          "final_lr_frac": 0.05
+        },
+        "eval_every": 1000,
+        "eval_tokens": 524288,
+        "save_every": 1000,
+        "batch_size": 512,
+        "planned_tokens": 3798990848,
+        "planned_flops": 2939855997084106752
+      },
+      "sft": {
+        "mixture": {
+          "gsm8k": 4,
+          "mbpp": 8,
+          "tinygsm": 1,
+          "smoltalk": 1
+        },
+        "repeat_to_iterations": true,
+        "iterations": 148,
+        "target_budget_fraction": 0.02,
+        "batch_tokens": 524288,
+        "device_batch_size": 16,
+        "load_optimizer": 1,
+        "optimization": {
+          "init_lr_frac": 0.8,
+          "warmup_ratio": 0.0,
+          "warmdown_ratio": 0.5,
+          "final_lr_frac": 0.0
+        },
+        "eval_every": 200,
+        "eval_tokens": 524288,
+        "save_every": 200,
+        "batch_size": 512,
+        "planned_tokens": 77594624,
+        "planned_flops": 60046741314994176
+      },
+      "rl": {
+        "enabled": false
+      },
+      "evaluation": {
+        "suite": "data/val",
+        "batch_size": 256,
+        "loss_sources": {
+          "fineweb": "fineweb",
+          "finemath": "finemath_validation",
+          "codeparrot": "codeparrot_validation"
+        },
+        "loss_tokens_per_source": 524288,
+        "loss_device_batch_size": 4
+      },
+      "runtime": {
+        "partition": "champollion",
+        "num_gpus": 8,
+        "time_limit": "04:00:00"
+      },
+      "model_tag": "rayane_filter_fineweb_minlen_0512",
+      "filter": {
+        "source": "fineweb_minlen_0512",
+        "type": "min_length_tokens",
+        "function": "length_min_tokens_512",
+        "threshold": 512,
+        "reference": "B07"
+      },
+      "planned_compute": {
+        "total_flops": 2999902738399100928,
+        "flops_per_token": 773851824,
+        "matrix_params": 110100936,
+        "total_params": 286261730
+      }
+    },
+    "snapshot": "/nfs/alili/cs433-rayane-filtering-source.tar.gz"
+  },
+  "filter": {
+    "source": "fineweb_minlen_0512",
+    "type": "min_length_tokens",
+    "function": "length_min_tokens_512",
+    "threshold": 512,
+    "reference": "B07"
+  },
+  "data_manifests": {
+    "fineweb_minlen_0512": {
+      "name": "fineweb_minlen_0512",
+      "kind": "pretrain",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4,
+        "filter": "my_filters:length_min_tokens_512"
+      },
+      "inputs": [
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/0.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/1.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/2.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/3.parquet",
+          "sha256": null
+        }
+      ],
+      "counts": {
+        "raw": 4188430,
+        "empty": 0,
+        "filtered": 2487276,
+        "duplicates": 1634,
+        "contaminated": 0,
+        "train": 1697520,
+        "val": 2000
+      },
+      "train_chars": 9999753515,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 0,
+        "examples": []
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train/part_00000.parquet",
+          "bytes": 715493248,
+          "content_sha256": "dbae5f013656c05d4a189fba691a69fb7d6377f6fa7d305fc48d51739f1c902a"
+        },
+        {
+          "file": "train/part_00001.parquet",
+          "bytes": 719132388,
+          "content_sha256": "45e26ebb66ac4c3bbbb6c4776b4cb56d4bb51a4e44036a41c3fb8489e31d4ebd"
+        },
+        {
+          "file": "train/part_00002.parquet",
+          "bytes": 716555392,
+          "content_sha256": "b2e77063c7d52a7e00e99f96e408d22fe93bffbe8a1b9ee8bb1a44fd9496b557"
+        },
+        {
+          "file": "train/part_00003.parquet",
+          "bytes": 718346806,
+          "content_sha256": "65550548b875a6f278dc8d1a49248fc93aebc2bdc593cb0441bea097caae476d"
+        },
+        {
+          "file": "train/part_00004.parquet",
+          "bytes": 715497759,
+          "content_sha256": "cb3789b45dc0d0f028b00133086827abbf80030ecdf17b0d7b4c6bad5f14a03c"
+        },
+        {
+          "file": "train/part_00005.parquet",
+          "bytes": 718337032,
+          "content_sha256": "18c1d4c7200214fd4337e3d7dcae1964c0bc58ad3629c6652d97b76055b868f4"
+        },
+        {
+          "file": "train/part_00006.parquet",
+          "bytes": 716696737,
+          "content_sha256": "90fb76e6fcc291ee589ee0b5c8c174a8860c1ac1cd790156667a58a2ededa11f"
+        },
+        {
+          "file": "train/part_00007.parquet",
+          "bytes": 720094515,
+          "content_sha256": "5fbd06fc5a7d7af09a6885c3234b735d778a3069912e4ce2bd0dff9d17435cbb"
+        },
+        {
+          "file": "train/part_00008.parquet",
+          "bytes": 348435745,
+          "content_sha256": "ffd05911f9f32dda0615ccb03c680138c7543a094e57a35fb932c332da169d34"
+        },
+        {
+          "file": "val/part_00000.parquet",
+          "bytes": 7423335,
+          "content_sha256": "55eba419621d6cd445dc0346cc35b1415f26acbfdd76697b8ba3ba3de43bf040"
+        }
+      ],
+      "fingerprint": "16f9fdd55363656a70e5d747b674c2a198974892c4d516931ee2f557a5dc6f19",
+      "built_at": "2026-12-06T21:01:07+00:00"
+    }
+  },
+  "planned_compute": {
+    "total_flops": 2999902738399100928,
+    "flops_per_token": 773851824,
+    "matrix_params": 110100936,
+    "total_params": 286261730
+  },
+  "runtime": {
+    "num_gpus": 8,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "partition": "jakku",
+    "gpu_inventory": "NVIDIA H100 80GB HBM3, GPU-90c6aa23-d974-5400-2200-2056e88a4da9, 81559 MiB\nNVIDIA H100 80GB HBM3, GPU-41efb98a-508f-f3c9-6309-2f6b187f9e5d, 81559 MiB\nNVIDIA H100 80GB HBM3, GPU-29bf7495-0b14-992c-300c-05eb7c49400d, 81559 MiB\nNVIDIA H100 80GB HBM3, GPU-26c31648-a894-7d88-da5e-48b16cf2813b, 81559 MiB\nNVIDIA H100 80GB HBM3, GPU-5f23386d-9dcc-2ed1-c270-3cfa8dccfda4, 81559 MiB\nNVIDIA H100 80GB HBM3, GPU-ce7aa3c2-2d29-c270-555e-ef8b283e9680, 81559 MiB\nNVIDIA H100 80GB HBM3, GPU-69a2d875-7ef9-3664-eeec-4822c6a6a51d, 81559 MiB",
+    "job_id": "216571",
+    "host": "g100n042",
+    "started_at": "2026-12-06T21:31:22.619518+00:00"
+  },
+  "current_stage": "pretraining"
+}

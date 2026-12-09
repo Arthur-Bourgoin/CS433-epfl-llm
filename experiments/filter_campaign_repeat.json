@@ -1,0 +1,436 @@
+[
+  {
+    "experiment_id": "F01_R02",
+    "source": "fineweb_lang_085",
+    "config": "experiments/fineweb_filters_repeat/F01_R02/config.json",
+    "filter_type": "language",
+    "threshold": 0.85
+  },
+  {
+    "experiment_id": "F02_R02",
+    "source": "fineweb_lang_087",
+    "config": "experiments/fineweb_filters_repeat/F02_R02/config.json",
+    "filter_type": "language",
+    "threshold": 0.87
+  },
+  {
+    "experiment_id": "F03_R02",
+    "source": "fineweb_lang_089",
+    "config": "experiments/fineweb_filters_repeat/F03_R02/config.json",
+    "filter_type": "language",
+    "threshold": 0.89
+  },
+  {
+    "experiment_id": "F04_R02",
+    "source": "fineweb_lang_091",
+    "config": "experiments/fineweb_filters_repeat/F04_R02/config.json",
+    "filter_type": "language",
+    "threshold": 0.91
+  },
+  {
+    "experiment_id": "F05_R02",
+    "source": "fineweb_lang_093",
+    "config": "experiments/fineweb_filters_repeat/F05_R02/config.json",
+    "filter_type": "language",
+    "threshold": 0.93
+  },
+  {
+    "experiment_id": "F06_R02",
+    "source": "fineweb_lang_095",
+    "config": "experiments/fineweb_filters_repeat/F06_R02/config.json",
+    "filter_type": "language",
+    "threshold": 0.95
+  },
+  {
+    "experiment_id": "F07_R02",
+    "source": "fineweb_lang_097",
+    "config": "experiments/fineweb_filters_repeat/F07_R02/config.json",
+    "filter_type": "language",
+    "threshold": 0.97
+  },
+  {
+    "experiment_id": "F08_R02",
+    "source": "fineweb_lang_099",
+    "config": "experiments/fineweb_filters_repeat/F08_R02/config.json",
+    "filter_type": "language",
+    "threshold": 0.99
+  },
+  {
+    "experiment_id": "F09_R02",
+    "source": "fineweb_minlen_0256",
+    "config": "experiments/fineweb_filters_repeat/F09_R02/config.json",
+    "filter_type": "min_length_tokens",
+    "threshold": 256
+  },
+  {
+    "experiment_id": "F10_R02",
+    "source": "fineweb_minlen_0320",
+    "config": "experiments/fineweb_filters_repeat/F10_R02/config.json",
+    "filter_type": "min_length_tokens",
+    "threshold": 320
+  },
+  {
+    "experiment_id": "F11_R02",
+    "source": "fineweb_minlen_0384",
+    "config": "experiments/fineweb_filters_repeat/F11_R02/config.json",
+    "filter_type": "min_length_tokens",
+    "threshold": 384
+  },
+  {
+    "experiment_id": "F12_R02",
+    "source": "fineweb_minlen_0448",
+    "config": "experiments/fineweb_filters_repeat/F12_R02/config.json",
+    "filter_type": "min_length_tokens",
+    "threshold": 448
+  },
+  {
+    "experiment_id": "F13_R02",
+    "source": "fineweb_minlen_0512",
+    "config": "experiments/fineweb_filters_repeat/F13_R02/config.json",
+    "filter_type": "min_length_tokens",
+    "threshold": 512
+  },
+  {
+    "experiment_id": "F14_R02",
+    "source": "fineweb_minlen_0576",
+    "config": "experiments/fineweb_filters_repeat/F14_R02/config.json",
+    "filter_type": "min_length_tokens",
+    "threshold": 576
+  },
+  {
+    "experiment_id": "F15_R02",
+    "source": "fineweb_minlen_0640",
+    "config": "experiments/fineweb_filters_repeat/F15_R02/config.json",
+    "filter_type": "min_length_tokens",
+    "threshold": 640
+  },
+  {
+    "experiment_id": "F16_R02",
+    "source": "fineweb_minlen_0704",
+    "config": "experiments/fineweb_filters_repeat/F16_R02/config.json",
+    "filter_type": "min_length_tokens",
+    "threshold": 704
+  },
+  {
+    "experiment_id": "F17_R02",
+    "source": "fineweb_minlen_0768",
+    "config": "experiments/fineweb_filters_repeat/F17_R02/config.json",
+    "filter_type": "min_length_tokens",
+    "threshold": 768
+  },
+  {
+    "experiment_id": "F18_R02",
+    "source": "fineweb_maxlen_02048",
+    "config": "experiments/fineweb_filters_repeat/F18_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 2048
+  },
+  {
+    "experiment_id": "F19_R02",
+    "source": "fineweb_maxlen_03072",
+    "config": "experiments/fineweb_filters_repeat/F19_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 3072
+  },
+  {
+    "experiment_id": "F20_R02",
+    "source": "fineweb_maxlen_04096",
+    "config": "experiments/fineweb_filters_repeat/F20_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 4096
+  },
+  {
+    "experiment_id": "F21_R02",
+    "source": "fineweb_maxlen_05120",
+    "config": "experiments/fineweb_filters_repeat/F21_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 5120
+  },
+  {
+    "experiment_id": "F22_R02",
+    "source": "fineweb_maxlen_06144",
+    "config": "experiments/fineweb_filters_repeat/F22_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 6144
+  },
+  {
+    "experiment_id": "F23_R02",
+    "source": "fineweb_maxlen_07168",
+    "config": "experiments/fineweb_filters_repeat/F23_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 7168
+  },
+  {
+    "experiment_id": "F24_R02",
+    "source": "fineweb_maxlen_08192",
+    "config": "experiments/fineweb_filters_repeat/F24_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 8192
+  },
+  {
+    "experiment_id": "F25_R02",
+    "source": "fineweb_maxlen_09216",
+    "config": "experiments/fineweb_filters_repeat/F25_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 9216
+  },
+  {
+    "experiment_id": "F26_R02",
+    "source": "fineweb_maxlen_10240",
+    "config": "experiments/fineweb_filters_repeat/F26_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 10240
+  },
+  {
+    "experiment_id": "F27_R02",
+    "source": "fineweb_maxlen_11264",
+    "config": "experiments/fineweb_filters_repeat/F27_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 11264
+  },
+  {
+    "experiment_id": "F28_R02",
+    "source": "fineweb_maxlen_12288",
+    "config": "experiments/fineweb_filters_repeat/F28_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 12288
+  },
+  {
+    "experiment_id": "F29_R02",
+    "source": "fineweb_maxlen_13312",
+    "config": "experiments/fineweb_filters_repeat/F29_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 13312
+  },
+  {
+    "experiment_id": "F30_R02",
+    "source": "fineweb_maxlen_14336",
+    "config": "experiments/fineweb_filters_repeat/F30_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 14336
+  },
+  {
+    "experiment_id": "F31_R02",
+    "source": "fineweb_maxlen_15360",
+    "config": "experiments/fineweb_filters_repeat/F31_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 15360
+  },
+  {
+    "experiment_id": "F32_R02",
+    "source": "fineweb_maxlen_16384",
+    "config": "experiments/fineweb_filters_repeat/F32_R02/config.json",
+    "filter_type": "max_length_tokens",
+    "threshold": 16384
+  },
+  {
+    "experiment_id": "F33_R02",
+    "source": "fineweb_repeat_001",
+    "config": "experiments/fineweb_filters_repeat/F33_R02/config.json",
+    "filter_type": "repetition",
+    "threshold": 0.01
+  },
+  {
+    "experiment_id": "F34_R02",
+    "source": "fineweb_repeat_002",
+    "config": "experiments/fineweb_filters_repeat/F34_R02/config.json",
+    "filter_type": "repetition",
+    "threshold": 0.02
+  },
+  {
+    "experiment_id": "F35_R02",
+    "source": "fineweb_repeat_003",
+    "config": "experiments/fineweb_filters_repeat/F35_R02/config.json",
+    "filter_type": "repetition",
+    "threshold": 0.03
+  },
+  {
+    "experiment_id": "F36_R02",
+    "source": "fineweb_repeat_004",
+    "config": "experiments/fineweb_filters_repeat/F36_R02/config.json",
+    "filter_type": "repetition",
+    "threshold": 0.04
+  },
+  {
+    "experiment_id": "F37_R02",
+    "source": "fineweb_repeat_005",
+    "config": "experiments/fineweb_filters_repeat/F37_R02/config.json",
+    "filter_type": "repetition",
+    "threshold": 0.05
+  },
+  {
+    "experiment_id": "F38_R02",
+    "source": "fineweb_repeat_006",
+    "config": "experiments/fineweb_filters_repeat/F38_R02/config.json",
+    "filter_type": "repetition",
+    "threshold": 0.06
+  },
+  {
+    "experiment_id": "F39_R02",
+    "source": "fineweb_repeat_007",
+    "config": "experiments/fineweb_filters_repeat/F39_R02/config.json",
+    "filter_type": "repetition",
+    "threshold": 0.07
+  },
+  {
+    "experiment_id": "F40_R02",
+    "source": "fineweb_repeat_008",
+    "config": "experiments/fineweb_filters_repeat/F40_R02/config.json",
+    "filter_type": "repetition",
+    "threshold": 0.08
+  },
+  {
+    "experiment_id": "F41_R02",
+    "source": "fineweb_repeat_009",
+    "config": "experiments/fineweb_filters_repeat/F41_R02/config.json",
+    "filter_type": "repetition",
+    "threshold": 0.09
+  },
+  {
+    "experiment_id": "F42_R02",
+    "source": "fineweb_repeat_010",
+    "config": "experiments/fineweb_filters_repeat/F42_R02/config.json",
+    "filter_type": "repetition",
+    "threshold": 0.1
+  },
+  {
+    "experiment_id": "F43_R02",
+    "source": "fineweb_alpha_090",
+    "config": "experiments/fineweb_filters_repeat/F43_R02/config.json",
+    "filter_type": "alphabetic_fraction",
+    "threshold": 0.9
+  },
+  {
+    "experiment_id": "F44_R02",
+    "source": "fineweb_alpha_091",
+    "config": "experiments/fineweb_filters_repeat/F44_R02/config.json",
+    "filter_type": "alphabetic_fraction",
+    "threshold": 0.91
+  },
+  {
+    "experiment_id": "F45_R02",
+    "source": "fineweb_alpha_092",
+    "config": "experiments/fineweb_filters_repeat/F45_R02/config.json",
+    "filter_type": "alphabetic_fraction",
+    "threshold": 0.92
+  },
+  {
+    "experiment_id": "F46_R02",
+    "source": "fineweb_alpha_093",
+    "config": "experiments/fineweb_filters_repeat/F46_R02/config.json",
+    "filter_type": "alphabetic_fraction",
+    "threshold": 0.93
+  },
+  {
+    "experiment_id": "F47_R02",
+    "source": "fineweb_alpha_094",
+    "config": "experiments/fineweb_filters_repeat/F47_R02/config.json",
+    "filter_type": "alphabetic_fraction",
+    "threshold": 0.94
+  },
+  {
+    "experiment_id": "F48_R02",
+    "source": "fineweb_alpha_095",
+    "config": "experiments/fineweb_filters_repeat/F48_R02/config.json",
+    "filter_type": "alphabetic_fraction",
+    "threshold": 0.95
+  },
+  {
+    "experiment_id": "F49_R02",
+    "source": "fineweb_alpha_096",
+    "config": "experiments/fineweb_filters_repeat/F49_R02/config.json",
+    "filter_type": "alphabetic_fraction",
+    "threshold": 0.96
+  },
+  {
+    "experiment_id": "F50_R02",
+    "source": "fineweb_alpha_097",
+    "config": "experiments/fineweb_filters_repeat/F50_R02/config.json",
+    "filter_type": "alphabetic_fraction",
+    "threshold": 0.97
+  },
+  {
+    "experiment_id": "F51_R02",
+    "source": "fineweb_alpha_098",
+    "config": "experiments/fineweb_filters_repeat/F51_R02/config.json",
+    "filter_type": "alphabetic_fraction",
+    "threshold": 0.98
+  },
+  {
+    "experiment_id": "F52_R02",
+    "source": "fineweb_alpha_099",
+    "config": "experiments/fineweb_filters_repeat/F52_R02/config.json",
+    "filter_type": "alphabetic_fraction",
+    "threshold": 0.99
+  },
+  {
+    "experiment_id": "F53_R02",
+    "source": "fineweb_symbols_001",
+    "config": "experiments/fineweb_filters_repeat/F53_R02/config.json",
+    "filter_type": "symbol_fraction",
+    "threshold": 0.01
+  },
+  {
+    "experiment_id": "F54_R02",
+    "source": "fineweb_symbols_002",
+    "config": "experiments/fineweb_filters_repeat/F54_R02/config.json",
+    "filter_type": "symbol_fraction",
+    "threshold": 0.02
+  },
+  {
+    "experiment_id": "F55_R02",
+    "source": "fineweb_symbols_003",
+    "config": "experiments/fineweb_filters_repeat/F55_R02/config.json",
+    "filter_type": "symbol_fraction",
+    "threshold": 0.03
+  },
+  {
+    "experiment_id": "F56_R02",
+    "source": "fineweb_symbols_004",
+    "config": "experiments/fineweb_filters_repeat/F56_R02/config.json",
+    "filter_type": "symbol_fraction",
+    "threshold": 0.04
+  },
+  {
+    "experiment_id": "F57_R02",
+    "source": "fineweb_symbols_005",
+    "config": "experiments/fineweb_filters_repeat/F57_R02/config.json",
+    "filter_type": "symbol_fraction",
+    "threshold": 0.05
+  },
+  {
+    "experiment_id": "F58_R02",
+    "source": "fineweb_symbols_006",
+    "config": "experiments/fineweb_filters_repeat/F58_R02/config.json",
+    "filter_type": "symbol_fraction",
+    "threshold": 0.06
+  },
+  {
+    "experiment_id": "F59_R02",
+    "source": "fineweb_symbols_007",
+    "config": "experiments/fineweb_filters_repeat/F59_R02/config.json",
+    "filter_type": "symbol_fraction",
+    "threshold": 0.07
+  },
+  {
+    "experiment_id": "F60_R02",
+    "source": "fineweb_symbols_008",
+    "config": "experiments/fineweb_filters_repeat/F60_R02/config.json",
+    "filter_type": "symbol_fraction",
+    "threshold": 0.08
+  },
+  {
+    "experiment_id": "F61_R02",
+    "source": "fineweb_symbols_009",
+    "config": "experiments/fineweb_filters_repeat/F61_R02/config.json",
+    "filter_type": "symbol_fraction",
+    "threshold": 0.09
+  },
+  {
+    "experiment_id": "F62_R02",
+    "source": "fineweb_symbols_010",
+    "config": "experiments/fineweb_filters_repeat/F62_R02/config.json",
+    "filter_type": "symbol_fraction",
+    "threshold": 0.1
+  }
+]

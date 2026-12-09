@@ -1,0 +1,9 @@
+{
+  "train_array": "216725",
+  "experiments": 62,
+  "seed": 42,
+  "excluded_nodes": [
+    "g100n042"
+  ],
+  "data": "reuse existing filtered manifests"
+}
