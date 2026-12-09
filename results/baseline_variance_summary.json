@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "expected_runs": 5,
+  "completed_runs": 5,
+  "note": "Same-seed execution variability, not independent-seed uncertainty.",
+  "statuses": {
+    "BV01": "completed",
+    "BV02": "completed",
+    "BV03": "completed",
+    "BV04": "completed",
+    "BV05": "completed"
+  },
+  "metrics": [
+    {
+      "metric": "overall",
+      "n": 5,
+      "mean": 0.10091980638409209,
+      "std": 0.008068338599726665,
+      "min": 0.08944858712715856,
+      "max": 0.11004513343799058
+    },
+    {
+      "metric": "arithmetic",
+      "n": 5,
+      "mean": 0.013,
+      "std": 0.01036822067666386,
+      "min": 0.005,
+      "max": 0.03
+    },
+    {
+      "metric": "gsm8k_easy",
+      "n": 5,
+      "mean": 0.058503401360544216,
+      "std": 0.0156610400451991,
+      "min": 0.04081632653061224,
+      "max": 0.08163265306122448
+    },
+    {
+      "metric": "python_math",
+      "n": 5,
+      "mean": 0.308,
+      "std": 0.030124740662784144,
+      "min": 0.265,
+      "max": 0.34
+    },
+    {
+      "metric": "mbpp_easy",
+      "n": 5,
+      "mean": 0.024175824175824177,
+      "std": 0.012037858406706948,
+      "min": 0.01098901098901099,
+      "max": 0.04395604395604396
+    }
+  ]
+}
