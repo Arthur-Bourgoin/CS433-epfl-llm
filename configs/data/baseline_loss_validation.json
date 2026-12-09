@@ -1,0 +1,7 @@
+{
+  "comment": "Independent held-out domain-loss probes; the one retained training document per source is not used by B01--B15.",
+  "pretrain": {
+    "finemath_validation": {"registry": "finemath", "num_shards": 1, "max_docs": 1, "val_docs": 2000},
+    "codeparrot_validation": {"registry": "codeparrot", "num_shards": 1, "max_docs": 1, "val_docs": 2000}
+  }
+}
