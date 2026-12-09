@@ -120,8 +120,10 @@ def main():
     gpu_info = subprocess.check_output(
         ["nvidia-smi", "--query-gpu=name,uuid,memory.total", "--format=csv,noheader"], text=True).strip()
     result = {"experiment_id": eid, "status": "running", "provenance": prov,
+              "replicate": config.get("replicate"),
               "planned_compute": config["planned_compute"],
               "runtime": {"num_gpus": world, "gpu": gpu_info.splitlines()[0].split(",")[0],
+                          "partition": os.environ.get("SLURM_JOB_PARTITION"),
                           "gpu_inventory": gpu_info, "job_id": os.environ.get("SLURM_JOB_ID"),
                           "host": os.uname().nodename,
                           "started_at": datetime.now(timezone.utc).isoformat()}}

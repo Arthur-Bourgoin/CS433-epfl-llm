@@ -47,6 +47,9 @@ def collect(root, output):
             writer.writerows(rows)
         temporary.replace(target)
         counts[category.name] = len(rows)
+    if "mixture_variance" in counts or "baseline_variance" in counts:
+        from scripts.aggregate_variance import aggregate
+        aggregate(root, output)
     return counts
 
 

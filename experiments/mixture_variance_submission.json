@@ -1,0 +1,8 @@
+{
+  "prepare_job": "216922",
+  "train_array": "216923",
+  "experiments": 15,
+  "seed": 42,
+  "partition": "champollion",
+  "gpus_per_node": 8
+}

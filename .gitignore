@@ -5,6 +5,7 @@ wandb/
 results/*
 !results/*.csv
 !results/*_summary.md
+!results/*_summary.json
 !results/.gitkeep
 experiments/**/*.log
 experiments/**/outputs.jsonl
