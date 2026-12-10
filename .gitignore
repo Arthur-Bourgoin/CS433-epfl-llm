@@ -28,9 +28,13 @@ experiments/**/slurm-*.out
 experiments/**/resolved_config.json
 experiments/**/commands.json
 experiments/**/domain_losses.json
+experiments/**/pretraining_domain_losses.json
+experiments/**/sft_domain_losses.json
+experiments/**/.runner.lock
 experiments/**/evaluation.json
 experiments/**/provenance.json
 experiments/**/checkpoint_meta.json
+experiments/**/checkpoint_metadata/
 experiments/**/pretraining_meta.json
 results/.collect.lock
 *.pt

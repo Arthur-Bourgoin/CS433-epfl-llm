@@ -1,0 +1,64 @@
+{
+  "experiment_id": "JOINT_P01_Q01",
+  "seed": 42,
+  "architecture": {
+    "depth": 12,
+    "width": 768,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "context_length": 1024,
+    "window_pattern": "L"
+  },
+  "sft": {
+    "repeat_to_iterations": true,
+    "iterations": 148,
+    "target_budget_fraction": 0.02,
+    "batch_tokens": 524288,
+    "device_batch_size": 16,
+    "load_optimizer": 1,
+    "optimization": {
+      "init_lr_frac": 0.8,
+      "warmup_ratio": 0.0,
+      "warmdown_ratio": 0.5,
+      "final_lr_frac": 0.0
+    },
+    "eval_every": 200,
+    "eval_tokens": 524288,
+    "save_every": 200,
+    "mixture_proportions": {
+      "gsm8k": 0.2,
+      "tinygsm": 0.2,
+      "metamathqa": 0.1,
+      "mbpp": 0.2,
+      "magicoder_filtered": 0.15,
+      "smoltalk_filtered": 0.15
+    },
+    "pool_margin": 1.1
+  },
+  "rl": {
+    "enabled": false
+  },
+  "evaluation": {
+    "suite": "data/val",
+    "batch_size": 256,
+    "loss_sources": {
+      "fineweb": "fineweb",
+      "finemath": "finemath",
+      "codeparrot": "codeparrot"
+    },
+    "loss_tokens_per_source": 524288,
+    "loss_device_batch_size": 4
+  },
+  "runtime": {
+    "partition": "champollion",
+    "num_gpus": 8,
+    "time_limit": "04:00:00"
+  },
+  "mode": "sft",
+  "checkpoint": {
+    "experiment_id": "JOINT_P01",
+    "source": "base",
+    "tag": "rayane_JOINT_P01",
+    "step": 7246
+  }
+}
