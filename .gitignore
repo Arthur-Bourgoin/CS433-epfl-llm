@@ -16,6 +16,7 @@ experiments/**/provenance.json
 experiments/**/checkpoint_meta.json
 experiments/**/pretraining_meta.json
 *.pt
+!artifacts/tokenizer/token_bytes.pt
 submission*/
 .env
 .DS_Store
