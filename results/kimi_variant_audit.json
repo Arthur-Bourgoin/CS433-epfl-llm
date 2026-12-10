@@ -1,0 +1,22 @@
+{
+  "scored_unique_documents": 737022,
+  "original_accepted_unique": 10908,
+  "quality_2_accepted_unique": 309045,
+  "score_histogram": {
+    "quality=1,relevance=0": 350645,
+    "quality=2,relevance=0": 298134,
+    "quality=0,relevance=0": 76708,
+    "quality=2,relevance=1": 10188,
+    "quality=3,relevance=3": 33,
+    "quality=1,relevance=1": 622,
+    "quality=3,relevance=2": 239,
+    "quality=2,relevance=2": 356,
+    "quality=3,relevance=0": 3,
+    "quality=3,relevance=1": 89,
+    "quality=1,relevance=2": 2,
+    "quality=2,relevance=3": 3
+  },
+  "data_flops": 68799726464000000000,
+  "new_scoring_flops": 0,
+  "note": "Reused scores from the full six-partition campaign; raw duplicates/split handled by official pipeline."
+}

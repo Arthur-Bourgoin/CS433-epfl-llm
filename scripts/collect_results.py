@@ -47,6 +47,8 @@ def collect(root, output):
             writer.writerows(rows)
         temporary.replace(target)
         counts[category.name] = len(rows)
+    from scripts.aggregate_k02 import aggregate
+    aggregate(root, output)
     return counts
 
 

@@ -1,0 +1,11 @@
+{
+  "pretrain": {
+    "fineweb_kimi_704_2048": {
+      "registry": "fineweb",
+      "num_shards": 4,
+      "filter": "kimi_filters:keep_prefiltered",
+      "data_flops": 68799726464000000000,
+      "notes": "Kimi-K2.5 local INT4; 32B active; seed 42, prompt c355f0c; six cached hash partitions; quality>=2 relevance>=1 after five-filter 704-2048 preselection. See experiments/kimi_training/K01/selection.json"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "seed": 42,
+  "note": "Same-seed execution variability.",
+  "statistics": [
+    {
+      "group": "five_new_runs",
+      "metric": "overall",
+      "n": 5,
+      "expected": 5,
+      "mean_pp": 9.855337519623234,
+      "std_pp": 1.4178622280999458,
+      "variance_pp2": 2.010333297872543
+    },
+    {
+      "group": "five_new_runs",
+      "metric": "arithmetic",
+      "n": 5,
+      "expected": 5,
+      "mean_pp": 0.9,
+      "std_pp": 0.4183300132670378,
+      "variance_pp2": 0.175
+    },
+    {
+      "group": "five_new_runs",
+      "metric": "gsm8k_easy",
+      "n": 5,
+      "expected": 5,
+      "mean_pp": 6.122448979591836,
+      "std_pp": 1.799830823853463,
+      "variance_pp2": 3.2393909944930357
+    },
+    {
+      "group": "five_new_runs",
+      "metric": "python_math",
+      "n": 5,
+      "expected": 5,
+      "mean_pp": 31.3,
+      "std_pp": 4.338778629983326,
+      "variance_pp2": 18.824999999999996
+    },
+    {
+      "group": "five_new_runs",
+      "metric": "mbpp_easy",
+      "n": 5,
+      "expected": 5,
+      "mean_pp": 1.098901098901099,
+      "std_pp": 0.777040418886316,
+      "variance_pp2": 0.6037918125830215
+    },
+    {
+      "group": "initial_plus_repeats",
+      "metric": "overall",
+      "n": 6,
+      "expected": 6,
+      "mean_pp": 10.064549537763824,
+      "std_pp": 1.3678028547655487,
+      "variance_pp2": 1.8708846495047848
+    },
+    {
+      "group": "initial_plus_repeats",
+      "metric": "arithmetic",
+      "n": 6,
+      "expected": 6,
+      "mean_pp": 1.0,
+      "std_pp": 0.4472135954999579,
+      "variance_pp2": 0.2
+    },
+    {
+      "group": "initial_plus_repeats",
+      "metric": "gsm8k_easy",
+      "n": 6,
+      "expected": 6,
+      "mean_pp": 6.575963718820862,
+      "std_pp": 1.9559055467435669,
+      "variance_pp2": 3.8255665077822516
+    },
+    {
+      "group": "initial_plus_repeats",
+      "metric": "python_math",
+      "n": 6,
+      "expected": 6,
+      "mean_pp": 31.583333333333336,
+      "std_pp": 3.9422920575049565,
+      "variance_pp2": 15.54166666666666
+    },
+    {
+      "group": "initial_plus_repeats",
+      "metric": "mbpp_easy",
+      "n": 6,
+      "expected": 6,
+      "mean_pp": 1.098901098901099,
+      "std_pp": 0.6950060791578856,
+      "variance_pp2": 0.4830334500664172
+    }
+  ]
+}

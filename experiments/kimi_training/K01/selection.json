@@ -1,0 +1,45 @@
+{
+  "scored_unique_documents": 737022,
+  "accepted_unique_documents": 10908,
+  "data_flops": 68799726464000000000,
+  "scored_tokens_including_prompt_and_output": 1074995726,
+  "partitions": [
+    {
+      "partition": 0,
+      "documents": 122758,
+      "kept": 1844,
+      "config_hash": "4fdc902e08785545d023f1b14bbd98496b5b91884f60ab29258444df4cc7be22"
+    },
+    {
+      "partition": 1,
+      "documents": 122934,
+      "kept": 1718,
+      "config_hash": "f31001b1b9c7255684f34a69b622a32a3d2881d2d5eba4f5acf09417ad0aa1f2"
+    },
+    {
+      "partition": 2,
+      "documents": 122865,
+      "kept": 1856,
+      "config_hash": "8bf95796927f0f19d77611e06b3ec7520ba77bcbae4c6250046d2116bcf52484"
+    },
+    {
+      "partition": 3,
+      "documents": 122554,
+      "kept": 1803,
+      "config_hash": "04798bea958c1feab427a5753c73d52ab3a4d36475ba72b79e933e0fad599881"
+    },
+    {
+      "partition": 4,
+      "documents": 123007,
+      "kept": 1836,
+      "config_hash": "b3a7767c8b233810f3141ccf38d529d478639971ccecf7ed24fe58e708b0ea62"
+    },
+    {
+      "partition": 5,
+      "documents": 122904,
+      "kept": 1851,
+      "config_hash": "2624245e356a9a6e24bf82b0775be5ac22c0cdf600d839c14e9aa0b201df0072"
+    }
+  ],
+  "note": "Counts precede official deduplication/decontamination and train/val split. Pilot-only scoring excluded."
+}

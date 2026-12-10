@@ -115,11 +115,17 @@ def main():
     world = config["runtime"]["num_gpus"]
     launch = [sys.executable, "-m", "torch.distributed.run", "--standalone", f"--nproc_per_node={world}"]
     prov = provenance(config)
+    from nanochat.datapipe import read_manifest
+    manifests = {s: read_manifest(s, "pretrain") for s, w in pre["mixture"].items() if w > 0}
+    if not all(manifests.values()):
+        raise ValueError("Pretraining sources must be prepared first")
+    data_flops = sum(m.get("data_flops", 0) for m in manifests.values())
     write_json(directory / "provenance.json", prov)
     write_json(directory / "resolved_config.json", config)
     gpu_info = subprocess.check_output(
         ["nvidia-smi", "--query-gpu=name,uuid,memory.total", "--format=csv,noheader"], text=True).strip()
     result = {"experiment_id": eid, "status": "running", "provenance": prov,
+              "data_manifests": manifests, "data_flops": data_flops,
               "planned_compute": config["planned_compute"],
               "runtime": {"num_gpus": world, "gpu": gpu_info.splitlines()[0].split(",")[0],
                           "gpu_inventory": gpu_info, "job_id": os.environ.get("SLURM_JOB_ID"),
@@ -201,6 +207,7 @@ def main():
         # Single GPU, official batch 256: matches grading numerics; training uses all 8 GPUs.
         run([sys.executable, "-m", "scripts.evaluate", "--model", model_spec,
              "--suite", evaluation["suite"], "--batch-size", str(evaluation["batch_size"]),
+             "--data-flops", str(data_flops),
              "--output", str(directory / "evaluation.json"),
              "--save-outputs", str(directory / "outputs.jsonl")], "official_evaluation")
         official = json.loads((directory / "evaluation.json").read_text())

@@ -1,0 +1,18 @@
+{
+  "pretrain": {
+    "fineweb_kimi_reject_only": {
+      "registry": "fineweb",
+      "num_shards": 4,
+      "filter": "kimi_filters:keep_unscored_or_accepted",
+      "data_flops": 68799726464000000000,
+      "notes": "Reuses Kimi-K2.5 cached scores; no new inference. See results/kimi_variant_audit.json"
+    },
+    "fineweb_kimi_quality2": {
+      "registry": "fineweb",
+      "num_shards": 4,
+      "filter": "kimi_filters:keep_scored_quality_2",
+      "data_flops": 68799726464000000000,
+      "notes": "Reuses Kimi-K2.5 cached scores; no new inference. See results/kimi_variant_audit.json"
+    }
+  }
+}

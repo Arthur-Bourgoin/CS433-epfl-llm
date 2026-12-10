@@ -1,0 +1,13 @@
+{
+  "experiment_id": "K01",
+  "prepare_job": "217286",
+  "training_job": "217288",
+  "dependency": "afterok:217286",
+  "partition": "champollion",
+  "gpus": 8,
+  "reference_recipe": "B07",
+  "source": "fineweb_kimi_704_2048",
+  "scored_unique_documents": 737022,
+  "accepted_unique_documents_before_pipeline": 10908,
+  "data_flops": 68799726464000000000
+}
