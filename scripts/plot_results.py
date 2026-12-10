@@ -6,8 +6,8 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--csv", type=Path, default=Path("results/baselines.csv"))
-    parser.add_argument("--output", type=Path, default=Path("results/baselines.png"))
+    parser.add_argument("--csv", type=Path, default=Path("results/baselines/baselines.csv"))
+    parser.add_argument("--output", type=Path, default=Path("results/baselines/baselines.png"))
     args = parser.parse_args()
     import matplotlib
     matplotlib.use("Agg")

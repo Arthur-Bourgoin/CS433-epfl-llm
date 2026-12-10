@@ -21,9 +21,9 @@ checkpoint ledger are preserved. Hardware/queue availability can stagger jobs;
 the array permits up to 15 concurrent nodes (120 GPUs).
 
 Inputs: `experiments/mixture_variance/V*/config.json`.
-Outputs: matching `results.json` and `train.log`; `results/mixture_variance.csv`.
+Outputs: matching `results.json` and `train.log`; `results/variance/mixture_variance.csv`.
 Aggregate means, sample standard deviations, extrema and completed-run counts:
-`results/mixture_variance_summary.{json,csv}`. Incomplete runs are never zero-filled.
+`results/variance/mixture_variance_summary.{json,csv}`. Incomplete runs are never zero-filled.
 
 Branch: `rayane_mixture_variance`, based on `rayane_mixture` commit 2094dd0.
 Deployment: `/nfs/alili/CS433-mixture-variance`.

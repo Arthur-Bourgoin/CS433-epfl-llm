@@ -11,7 +11,7 @@ def main():
     for path in paths:
         if path.with_name("results.json").exists():
             raise FileExistsError(path.with_name("results.json"))
-    Path("results").mkdir(exist_ok=True)
+    Path("results/variance").mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "SLURM_CUSTOM_ENV_NOFEEDBACK": "1"}
     def submit(args):
         job = subprocess.check_output(["sbatch", "--parsable", f"--chdir={Path.cwd()}", *args],
@@ -19,10 +19,10 @@ def main():
         if not job.isdigit():
             raise RuntimeError(job)
         return job
-    prepare = submit(["--job-name=rayane_variance_data", "--output=results/variance-data-%j.log",
+    prepare = submit(["--job-name=rayane_variance_data", "--output=results/variance/variance-data-%j.log",
                       "runs/slurm_prepare_variance.sh"])
     train = submit(["--hold", f"--dependency=afterok:{prepare}", "--array=0-14%15",
-                    "--job-name=rayane_mix_variance", "--output=results/variance-%A_%a.log",
+                    "--job-name=rayane_mix_variance", "--output=results/variance/variance-%A_%a.log",
                     "runs/slurm_mixture_variance.sh"])
     for index, path in enumerate(paths):
         result = {"experiment_id": json.loads(path.read_text())["experiment_id"], "status": "submitted",

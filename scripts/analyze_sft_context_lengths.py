@@ -166,7 +166,8 @@ def budget_rows():
             "by_context": rows}
 
 
-def write_report(result, path):
+def write_report(result, path, output_dir):
+    results_link = Path(os.path.relpath(output_dir, path.parent))
     lines = [
         "# SFT context length sweep",
         "",
@@ -188,8 +189,8 @@ def write_report(result, path):
         "",
         "## Clipping and supervision",
         "",
-        "Selected contexts are shown below. The [JSON](sft_context_sweep.json) and",
-        "[CSV](sft_context_sweep.csv) have all 66 rows, exact counts, and both removal scenarios.",
+        f"Selected contexts are shown below. The [JSON]({results_link / 'sft_context_sweep.json'}) and",
+        f"[CSV]({results_link / 'sft_context_sweep.csv'}) have all 66 rows, exact counts, and both removal scenarios.",
         "",
         "| Source | T | Content (M) | Supervised (M) | Density | Truncated | Zero targets | Content in truncated rows |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -242,8 +243,9 @@ def main():
     start = time.monotonic()
     os.environ["CUDA_VISIBLE_DEVICES"] = ""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reference", type=Path, default=Path("sft_token_masses.json"))
-    parser.add_argument("--output-dir", type=Path, default=Path("."))
+    parser.add_argument("--reference", type=Path, default=Path("results/sft/sft_token_masses.json"))
+    parser.add_argument("--output-dir", type=Path, help="Defaults to results/sft")
+    parser.add_argument("--report", type=Path, help="Defaults to docs/SFT_CONTEXT_SWEEP.md or a report in a custom output directory")
     args = parser.parse_args()
 
     from nanochat.common import get_base_dir
@@ -263,7 +265,7 @@ def main():
     budget = budget_rows()
     result = {
         "context_lengths": CONTEXTS, "tokenizer_sha256": tokenizer_hash,
-        "counting_implementation": implementation, "reference_1024": str(args.reference.resolve()),
+        "counting_implementation": implementation, "reference_1024": str(args.reference),
         "verification_1024": "All per-conversation arrays and saved summary statistics matched",
         "sources": sources, "budget": budget,
         "execution": {
@@ -271,7 +273,7 @@ def main():
             "peak_rss_mib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
         },
     }
-    out = args.output_dir
+    out = args.output_dir or Path("results/sft")
     out.mkdir(parents=True, exist_ok=True)
     (out / "sft_context_sweep.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     by_context = {row["context_length"]: row for row in budget["by_context"]}
@@ -284,7 +286,9 @@ def main():
         writer = csv.DictWriter(file, fieldnames=list(csv_rows[0]))
         writer.writeheader()
         writer.writerows(csv_rows)
-    write_report(result, out / "sft_context_sweep.md")
+    report = args.report or (out / "sft_context_sweep.md" if args.output_dir else Path("docs/SFT_CONTEXT_SWEEP.md"))
+    report.parent.mkdir(parents=True, exist_ok=True)
+    write_report(result, report, out)
 
 
 if __name__ == "__main__":

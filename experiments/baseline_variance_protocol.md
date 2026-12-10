@@ -12,6 +12,6 @@ by V01–V15 are used here, allowing direct domain-loss comparisons. These probe
 differ from the original B07's separate small FineMath/CodeParrot probes.
 
 Per-run configs, logs and results: `experiments/baseline_variance/BV*/`.
-CSV: `results/baseline_variance.csv`.
-Mean, sample standard deviation, min and max: `results/baseline_variance_summary.{json,csv}`.
+CSV: `results/variance/baseline_variance.csv`.
+Mean, sample standard deviation, min and max: `results/variance/baseline_variance_summary.{json,csv}`.
 Seed is identical across executions; this is execution variability, not seed variability.

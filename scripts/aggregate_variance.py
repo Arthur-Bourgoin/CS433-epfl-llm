@@ -38,10 +38,11 @@ def aggregate_category(root, output, category, expected_runs):
 
 
 def aggregate(root, output):
-    aggregate_category(root, output, "mixture_variance", 15)
+    if (root / "mixture_variance").exists():
+        aggregate_category(root, output, "mixture_variance", 15)
     if (root / "baseline_variance").exists():
         aggregate_category(root, output, "baseline_variance", 5)
 
 
 if __name__ == "__main__":
-    aggregate(Path("experiments"), Path("results"))
+    aggregate(Path("experiments"), Path("results/variance"))

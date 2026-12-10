@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 
+VARIANCE_CATEGORIES = {"baseline_variance", "mixture_variance"}
 FIELDS = ["id", "status", "depth", "width", "sft_target_fraction", "sft_actual_fraction",
           "pretraining_iterations", "sft_iterations", "pretraining_tokens", "sft_tokens",
           "pretraining_flops", "sft_flops", "rl_flops", "total_flops",
@@ -39,7 +40,9 @@ def collect(root, output):
                    "checkpoint": result.get("checkpoint"), "job_id": runtime.get("job_id")}
             rows.append(row)
         # Atomic replacement avoids exposing a partially-written CSV to readers.
-        target = output / f"{category.name}.csv"
+        category_dir = output / ("variance" if category.name in VARIANCE_CATEGORIES else category.name)
+        category_dir.mkdir(parents=True, exist_ok=True)
+        target = category_dir / f"{category.name}.csv"
         temporary = target.with_suffix(".csv.tmp")
         with temporary.open("w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore", lineterminator="\n")
@@ -47,16 +50,16 @@ def collect(root, output):
             writer.writerows(rows)
         temporary.replace(target)
         counts[category.name] = len(rows)
-    if "mixture_variance" in counts or "baseline_variance" in counts:
+    if VARIANCE_CATEGORIES.intersection(counts):
         from scripts.aggregate_variance import aggregate
-        aggregate(root, output)
+        aggregate(root, output / "variance")
     return counts
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("experiments"))
-    parser.add_argument("--output", type=Path, default=Path("results"))
+    parser.add_argument("--output", type=Path, default=Path("results"), help="Parent directory for campaign outputs")
     args = parser.parse_args()
     print(collect(args.root, args.output))
 

@@ -1,0 +1,12 @@
+{
+  "sft": {
+    "magicoder_filtered": {
+      "registry": "magicoder",
+      "filter": "sft_filters:keep_supervision_1024_005_010"
+    },
+    "smoltalk_filtered": {
+      "registry": "smoltalk",
+      "filter": "sft_filters:keep_supervision_1024_005_010"
+    }
+  }
+}

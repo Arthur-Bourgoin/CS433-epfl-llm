@@ -22,10 +22,10 @@ def main():
         print(f"{config['experiment_id']}: {config['planned_compute']['total_flops']:.6e} FLOPs")
         if path.with_name("results.json").exists():
             raise FileExistsError(f"Inspect existing results before resubmitting: {path.parent}")
-    Path("results").mkdir(exist_ok=True)
+    Path("results/baselines").mkdir(parents=True, exist_ok=True)
     command = ["sbatch", "--parsable", f"--dependency=afterok:{args.dependency}",
                f"--array=0-14%{args.max_parallel}", "--job-name=rayane_baselines",
-               "--output=results/slurm-baselines-%A_%a.log", "runs/slurm_baselines.sh"]
+               "--output=results/baselines/slurm-baselines-%A_%a.log", "runs/slurm_baselines.sh"]
     print(" ".join(command))
     if not args.dry_run:
         job = subprocess.check_output(command, text=True,

@@ -27,8 +27,9 @@ def main():
         path.parent.mkdir(parents=True, exist_ok=True)
         write_json(path, config)
         paths.append(path)
+    Path("results/variance").mkdir(parents=True, exist_ok=True)
     command = ["sbatch", "--parsable", "--hold", f"--chdir={Path.cwd()}", "--array=0-4%5",
-               "--job-name=rayane_B07_variance", "--output=results/B07-variance-%A_%a.log",
+               "--job-name=rayane_B07_variance", "--output=results/variance/B07-variance-%A_%a.log",
                "runs/slurm_baseline_variance.sh"]
     job = subprocess.check_output(command, text=True,
         env={**os.environ, "SLURM_CUSTOM_ENV_NOFEEDBACK": "1"}).strip().split(";")[0]

@@ -1,0 +1,84 @@
+[
+  {
+    "cache_path": "/home/arthur/.cache/nanochat/cache/sft_token_masses/magicoder_filtered-ctx1024-5b12f22d3b1b40928271d3698c56ef07a742ee39149ddf1a18ce4d9f1229eee4.npz",
+    "identity": {
+      "cache_version": 1,
+      "context_length": 1024,
+      "implementation": {
+        "counting_version": 1,
+        "source_sha256": {
+          "nanochat/tokenizer.py": "28a5daae4093d4e37bb23411c52872d21a5536da33ec265fb3182522f5e10a75",
+          "tasks/common.py": "1e2202bc2ad1804e5505529a1429ed2159e02c2f719aa37075aa226cca549a4b",
+          "tasks/customjson.py": "9710cadfc5a7753343af7b6264132c2aa4593924cbc4b1e5b9fd9a8b1f74b408",
+          "tasks/registry.py": "e08dfaa8189bfd509bf4973c7a06abc01595f9e554ed078dcc8145d6a78b3877"
+        },
+        "tiktoken_version": "0.14.0"
+      },
+      "manifest_fingerprint": "8cae9c5628d222335e04700719c8a900a6cca19b46b513801fec6f9ac8f203db",
+      "registry": "magicoder",
+      "source": "magicoder_filtered",
+      "tokenizer_sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+      "train_conversations": 37648,
+      "train_sha256": "12b61846b8f7da7f82b231546b0bed511efa005dcde9444d12661ad0a99a0dfc"
+    },
+    "prepared_train_path": "/home/arthur/.cache/nanochat/data/sft/magicoder_filtered/train.jsonl",
+    "summary": {
+      "content_length_percentiles": {
+        "p50": 664.0,
+        "p90": 1017.0,
+        "p95": 1025.0,
+        "p99": 1025.0
+      },
+      "mean_content_length": 681.2469188270293,
+      "mean_supervised_targets": 345.0864587760306,
+      "supervision_density": 0.5065512213548068,
+      "total_content_tokens": 25647584,
+      "total_supervised_targets": 12991815,
+      "truncated_conversations": 3614,
+      "truncated_percent": 9.599447513812155,
+      "zero_supervision_conversations": 0,
+      "zero_supervision_percent": 0.0
+    }
+  },
+  {
+    "cache_path": "/home/arthur/.cache/nanochat/cache/sft_token_masses/smoltalk_filtered-ctx1024-db52689064f1951d79a95315f8f4db8a7444d9996e6b166e56d8c7e698013f04.npz",
+    "identity": {
+      "cache_version": 1,
+      "context_length": 1024,
+      "implementation": {
+        "counting_version": 1,
+        "source_sha256": {
+          "nanochat/tokenizer.py": "28a5daae4093d4e37bb23411c52872d21a5536da33ec265fb3182522f5e10a75",
+          "tasks/common.py": "1e2202bc2ad1804e5505529a1429ed2159e02c2f719aa37075aa226cca549a4b",
+          "tasks/customjson.py": "9710cadfc5a7753343af7b6264132c2aa4593924cbc4b1e5b9fd9a8b1f74b408",
+          "tasks/registry.py": "e08dfaa8189bfd509bf4973c7a06abc01595f9e554ed078dcc8145d6a78b3877"
+        },
+        "tiktoken_version": "0.14.0"
+      },
+      "manifest_fingerprint": "907d105219d17c03bc7230258893e6b147a501c8f2ae8492111d44b062aeafcd",
+      "registry": "smoltalk",
+      "source": "smoltalk_filtered",
+      "tokenizer_sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+      "train_conversations": 453427,
+      "train_sha256": "559331c4038da0e7226180b4ac85bccb3227d4c62433d05c063df5b9b4280019"
+    },
+    "prepared_train_path": "/home/arthur/.cache/nanochat/data/sft/smoltalk_filtered/train.jsonl",
+    "summary": {
+      "content_length_percentiles": {
+        "p50": 881.0,
+        "p90": 1025.0,
+        "p95": 1025.0,
+        "p99": 1025.0
+      },
+      "mean_content_length": 710.4365090742281,
+      "mean_supervised_targets": 569.1295754333112,
+      "supervision_density": 0.8010984347847574,
+      "total_content_tokens": 322131095,
+      "total_supervised_targets": 258058716,
+      "truncated_conversations": 187647,
+      "truncated_percent": 41.384169888427465,
+      "zero_supervision_conversations": 0,
+      "zero_supervision_percent": 0.0
+    }
+  }
+]

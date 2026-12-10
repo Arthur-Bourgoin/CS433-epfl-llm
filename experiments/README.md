@@ -25,7 +25,8 @@ Official benchmark evaluation uses one GPU and batch size 256, matching grading.
 python3 -m scripts.create_baseline_configs
 # On the cluster, from the repository root:
 export NANOCHAT_BASE_DIR=/nfs/alili/cs433-nanochat
-sbatch --output=results/prepare-%j.log runs/slurm_prepare_baselines.sh
+mkdir -p results/baselines
+sbatch --output=results/baselines/prepare-%j.log runs/slurm_prepare_baselines.sh
 # After the preparation job, submit an eight-GPU pilot; then:
 .venv/bin/python -m scripts.submit_baselines --dependency <pilot_job_id>
 ```

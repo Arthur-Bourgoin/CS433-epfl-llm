@@ -33,7 +33,7 @@ is approximately 4.5e19 FLOPs across the 15 independent runs.
 ## Reproducibility
 
 - Original inputs and detailed actual results: `experiments/baselines/B*/{config,results}.json`.
-- Aggregate CSV: `results/baselines.csv`; losses are cross entropy in nats/token.
+- Aggregate CSV: `results/baselines/baselines.csv`; losses are cross entropy in nats/token.
 - The run provenance records base commit `a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0`
   and explicitly marks the working tree as dirty; these runs preceded this results commit.
 - Exact deployed source archive: `/nfs/alili/cs433-rayane-baselines-source.tar.gz`.
