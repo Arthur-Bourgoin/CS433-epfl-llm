@@ -6,6 +6,7 @@ results/*
 !results/*.csv
 !results/*_summary.md
 !results/fineweb_filters_mean.json
+!results/variance_decomposition/
 experiments/**/*.log
 experiments/**/outputs.jsonl
 experiments/**/resolved_config.json
