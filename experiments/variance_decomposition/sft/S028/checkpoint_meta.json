@@ -1,0 +1,93 @@
+{
+  "step": 148,
+  "val_bpb": 0.4384823896394864,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "source": "base",
+    "model_tag": "rayane_V03",
+    "model_step": 7246,
+    "output_tag": "arthur_variance_S028",
+    "load_optimizer": 1,
+    "num_iterations": 148,
+    "repeat_to_iterations": true,
+    "max_seq_len": 1024,
+    "device_batch_size": 16,
+    "batch_size": 512,
+    "embedding_lr": null,
+    "unembedding_lr": null,
+    "matrix_lr": null,
+    "init_lr_frac": 0.8,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 524288,
+    "val_every": -1,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": 200,
+    "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1"
+  },
+  "max_seq_len": 1024,
+  "device_batch_size": 16,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "14451b2370a74570a84aa37c64bf1a90",
+        "stage": "base_train",
+        "flops": 2.939855997084107e+18,
+        "finished_at": "2026-12-07T23:17:19+00:00",
+        "run": "dummy",
+        "model_tag": "rayane_V03",
+        "step": 7246,
+        "tokens": 3798990848,
+        "mixture": {
+          "fineweb": 0.6,
+          "finemath": 0.2,
+          "codeparrot": 0.2
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+            "codeparrot": "22f719bf4f29a0a958f22345d932714720bfa545559d970f3c5ac4220df5fa3d"
+          }
+        }
+      },
+      {
+        "uid": "b93ef5d21f824ba0b8a22a5b1da39272",
+        "stage": "sft",
+        "flops": 6.004674131499418e+16,
+        "finished_at": "2026-12-10T03:41:58+00:00",
+        "run": "dummy",
+        "model_tag": "arthur_variance_S028",
+        "step": 148,
+        "tokens": 77594624,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "parent": "base:rayane_V03:7246",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a",
+            "smoltalk": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.999902738399101e+18
+  }
+}

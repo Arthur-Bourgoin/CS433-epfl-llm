@@ -16,6 +16,12 @@ experiments/**/domain_losses.json
 experiments/**/evaluation.json
 experiments/**/provenance.json
 experiments/**/checkpoint_meta.json
+!experiments/variance_decomposition/**/outputs.jsonl
+!experiments/variance_decomposition/**/provenance.json
+!experiments/variance_decomposition/**/commands.json
+!experiments/variance_decomposition/**/evaluation.json
+!experiments/variance_decomposition/**/checkpoint_meta.json
+!results/variance_decomposition/
 experiments/**/pretraining_meta.json
 results/.collect.lock
 *.pt

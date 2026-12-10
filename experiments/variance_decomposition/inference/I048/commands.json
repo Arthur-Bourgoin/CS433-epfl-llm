@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "evaluation",
+    "argv": [
+      "/nfs/alili/CS433-epfl-llm/.venv/bin/python",
+      "-m",
+      "scripts.evaluate",
+      "--model",
+      "sft:rayane_V08:148",
+      "--suite",
+      "data/val",
+      "--batch-size",
+      "256",
+      "--output",
+      "experiments/variance_decomposition/inference/I048/evaluation.json",
+      "--save-outputs",
+      "experiments/variance_decomposition/inference/I048/outputs.jsonl"
+    ]
+  }
+]

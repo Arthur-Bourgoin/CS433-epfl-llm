@@ -1,0 +1,12 @@
+{
+  "audit_job": "217330",
+  "pilot_job": "217334",
+  "inference_array": "217335",
+  "pilot_validation_and_sft_launcher": "217336",
+  "partition": "champollion",
+  "configured_array_concurrency": 15,
+  "observed_concurrency_at_submission": 0,
+  "initial_state": "All 15 available A100 nodes occupied; inference and pilot pending Priority.",
+  "pilot_is_first_sft_repetition": true,
+  "note": "59 additional SFT repetitions are submitted only after pilot success; analysis scheduled automatically after both arrays terminate."
+}

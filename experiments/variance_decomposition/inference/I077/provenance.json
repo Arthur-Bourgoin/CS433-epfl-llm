@@ -1,0 +1,108 @@
+{
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "nccl": [
+    2,
+    27,
+    5
+  ],
+  "precision": "torch.bfloat16",
+  "fp8": false,
+  "has_fa3": false,
+  "use_fa3": false,
+  "python": "3.12.13 (main, Mar 24 2026, 22:49:22) [Clang 22.1.1 ]",
+  "hostname": "g100n054",
+  "cuda_visible_devices": "0",
+  "gpu_inventory": {
+    "returncode": 0,
+    "output": "0, NVIDIA A100-SXM4-80GB, GPU-af0ad5e1-45e7-a86e-bb9f-b825286f311d, 81920 MiB\n1, NVIDIA A100-SXM4-80GB, GPU-2fdb1b46-c454-0402-a71a-3d34b1c555d1, 81920 MiB\n2, NVIDIA A100-SXM4-80GB, GPU-842fefd9-113f-6a68-edae-9b133e7f99fe, 81920 MiB\n3, NVIDIA A100-SXM4-80GB, GPU-85bfacbb-a054-98c3-b6b0-5458f17e2725, 81920 MiB\n4, NVIDIA A100-SXM4-80GB, GPU-6222c301-380a-89e9-fcfe-ce3bf6e14995, 81920 MiB\n5, NVIDIA A100-SXM4-80GB, GPU-6540ba1c-0899-a6a5-5fd1-d8400a035212, 81920 MiB\n6, NVIDIA A100-SXM4-80GB, GPU-c2ccca67-f171-1b2f-f227-9df06b74a472, 81920 MiB\n7, NVIDIA A100-SXM4-80GB, GPU-ca08f464-b799-c485-29f0-51ad156764ee, 81920 MiB\n"
+  },
+  "gpu_topology": {
+    "returncode": 0,
+    "output": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tGPU4\tGPU5\tGPU6\tGPU7\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tPXB\tSYS\tSYS\tSYS\tSYS\t32-63\t1\t\tN/A\nGPU1\tNV12\t X \tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tPXB\tSYS\tSYS\tSYS\tSYS\t32-63\t1\t\tN/A\nGPU2\tNV12\tNV12\t X \tNV12\tNV12\tNV12\tNV12\tNV12\tSYS\tPXB\tSYS\tSYS\tSYS\t0-31\t0\t\tN/A\nGPU3\tNV12\tNV12\tNV12\t X \tNV12\tNV12\tNV12\tNV12\tSYS\tPXB\tSYS\tSYS\tSYS\t0-31\t0\t\tN/A\nGPU4\tNV12\tNV12\tNV12\tNV12\t X \tNV12\tNV12\tNV12\tSYS\tSYS\tPXB\tNODE\tSYS\t96-127\t3\t\tN/A\nGPU5\tNV12\tNV12\tNV12\tNV12\tNV12\t X \tNV12\tNV12\tSYS\tSYS\tPXB\tNODE\tSYS\t96-127\t3\t\tN/A\nGPU6\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\t X \tNV12\tSYS\tSYS\tSYS\tSYS\tPXB\t64-95\t2\t\tN/A\nGPU7\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\t X \tSYS\tSYS\tSYS\tSYS\tPXB\t64-95\t2\t\tN/A\nNIC0\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tSYS\tSYS\t X \tSYS\tSYS\tSYS\tSYS\t\t\t\t\nNIC1\tSYS\tSYS\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tSYS\t X \tSYS\tSYS\tSYS\t\t\t\t\nNIC2\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\t X \tNODE\tSYS\t\t\t\t\nNIC3\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tNODE\t X \tSYS\t\t\t\t\nNIC4\tSYS\tSYS\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n\n"
+  },
+  "cuda_rank_mapping": [
+    {
+      "local_rank": 0,
+      "device_name": "NVIDIA A100-SXM4-80GB",
+      "uuid": "af0ad5e1-45e7-a86e-bb9f-b825286f311d"
+    }
+  ],
+  "job": {
+    "returncode": 0,
+    "output": "JobId=217426 ArrayJobId=217335 ArrayTaskId=76 ArrayTaskThrottle=15 JobName=arthur_var_infer\n   UserId=alili(1592) GroupId=users(100) MCS_label=N/A\n   Priority=1 Nice=0 Account=(null) QOS=normal\n   JobState=RUNNING Reason=None Dependency=(null)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:07 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-12-10T01:30:37 EligibleTime=2026-12-10T01:30:37\n   AccrueTime=2026-12-10T01:30:37\n   StartTime=2026-12-10T03:44:24 EndTime=2026-12-10T04:44:24 Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-10T03:44:24 Scheduler=Main\n   Partition=champollion AllocNode:Sid=g096n013:2231151\n   ReqNodeList=(null) ExcNodeList=(null)\n   NodeList=g100n054\n   BatchHost=g100n054\n   NumNodes=1 NumCPUs=128 NumTasks=1 CPUs/Task=32 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=32,mem=128G,node=1,billing=32,gres/gpu=1\n   AllocTRES=cpu=128,mem=128G,node=1,billing=128,gres/gpu=8\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=32 MinMemoryNode=128G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=NO Exclusive=NODE Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/nfs/alili/CS433-arthur-variance/runs/slurm_variance_decomposition.sh\n   SubmitLine=/opt/slurm/bin/sbatch --parsable --dependency=afterok:217330 --array=0-99%15 --gres=gpu:nvidia_a100-sxm4-80gb:1 --cpus-per-task=32 --mem=128G --chdir=/nfs/alili/CS433-arthur-variance --job-name=arthur_var_infer --output=/nfs/alili/CS433-arthur-variance/results/arthur-infer-%A_%a.log /nfs/alili/CS433-arthur-variance/runs/slurm_variance_decomposition.sh inference\n   WorkDir=/nfs/alili/CS433-arthur-variance\n   StdErr=\n   StdIn=/dev/null\n   StdOut=/nfs/alili/CS433-arthur-variance/results/arthur-infer-217335_76.log\n   TresPerNode=gres/gpu:nvidia_a100-sxm4-80gb:1\n   TresPerTask=cpu=32\n\n"
+  },
+  "concurrency_at_start": {
+    "returncode": 0,
+    "output": "217380_[1-59%15]|arthur_var_sft|PENDING|\n217335_[79-99%15]|arthur_var_infer|PENDING|\n217335_78|arthur_var_infer|RUNNING|g100n052\n217335_76|arthur_var_infer|RUNNING|g100n054\n217335_77|arthur_var_infer|RUNNING|g100n057\n217335_75|arthur_var_infer|RUNNING|g100n061\n217335_74|arthur_var_infer|RUNNING|g100n068\n217335_73|arthur_var_infer|RUNNING|g100n056\n217327|rayane_K03_B07|RUNNING|g100n058\n217326|rayane_K02_B07|RUNNING|g100n055\n217381|arthur_var_analysis|PENDING|\n"
+  },
+  "git_commit": "879afaeff80bb7454096d257ef552947ebd67190",
+  "archive_sha256": "adf0e2c1f0a7126fda1cd9da33761194eb3adc590de177d938dc4493c391d3d1",
+  "tokenizer_sha256": {
+    "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+    "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "source_snapshot": "/nfs/alili/cs433-arthur-variance-source.tar.gz",
+  "checkpoint_files": {
+    "/nfs/alili/cs433-nanochat/base_checkpoints/rayane_V08/model_007246.pt": {
+      "bytes": 792761399,
+      "mtime_ns": 1796688600947970637,
+      "sha256": "6e3de455379762389c2d786c6692d2a10b3578f258dd2f19c11bca5155401dd0"
+    },
+    "/nfs/alili/cs433-nanochat/base_checkpoints/rayane_V08/meta_007246.json": {
+      "bytes": 2699,
+      "mtime_ns": 1796688600948970650,
+      "sha256": "2e2573360aa8dc197287bc2ecab59efdbec7514bedc9c40ab00274239e7fd32d"
+    },
+    "/nfs/alili/cs433-nanochat/base_checkpoints/rayane_V08/optim_007246_rank0.pt": {
+      "bytes": 165231157,
+      "mtime_ns": 1796688601061972118,
+      "sha256": "ae62bdaa04001cab9793d07d895255d7afe4701a0c577d8e507aa15d83137c88"
+    },
+    "/nfs/alili/cs433-nanochat/base_checkpoints/rayane_V08/optim_007246_rank1.pt": {
+      "bytes": 165231157,
+      "mtime_ns": 1796688600236961402,
+      "sha256": "bbb043ae6b8f7add8ae3ae11b459393d700ee72811aa98c0ad61935f0bb25210"
+    },
+    "/nfs/alili/cs433-nanochat/base_checkpoints/rayane_V08/optim_007246_rank2.pt": {
+      "bytes": 165231157,
+      "mtime_ns": 1796688600331962636,
+      "sha256": "b98da849fca12dff157176ed7a0ee87f5aaa92ef21e426151e744b5548c67bc3"
+    },
+    "/nfs/alili/cs433-nanochat/base_checkpoints/rayane_V08/optim_007246_rank3.pt": {
+      "bytes": 165231157,
+      "mtime_ns": 1796688600345962818,
+      "sha256": "db31cbae0395541a6d3b613e32db58ccb51a94f7ea9536da27fc05cf36be6c6c"
+    },
+    "/nfs/alili/cs433-nanochat/base_checkpoints/rayane_V08/optim_007246_rank4.pt": {
+      "bytes": 165231157,
+      "mtime_ns": 1796688600304962285,
+      "sha256": "a81703b52d866c89b9959db95ded7292dea60ac0e2422c86e96689baaad78508"
+    },
+    "/nfs/alili/cs433-nanochat/base_checkpoints/rayane_V08/optim_007246_rank5.pt": {
+      "bytes": 165231157,
+      "mtime_ns": 1796688600306962311,
+      "sha256": "c6da0a464127ebb4826958dc583dab51ee959014093088ae4bb86e8e3c6b4fee"
+    },
+    "/nfs/alili/cs433-nanochat/base_checkpoints/rayane_V08/optim_007246_rank6.pt": {
+      "bytes": 165231157,
+      "mtime_ns": 1796688600226961272,
+      "sha256": "fee609d0480fb3fb22c2f9d9b6d9fc0e023f04e0894c75d3bee949d77cb0383b"
+    },
+    "/nfs/alili/cs433-nanochat/base_checkpoints/rayane_V08/optim_007246_rank7.pt": {
+      "bytes": 165231157,
+      "mtime_ns": 1796688600225961259,
+      "sha256": "942736357479f35b36e64ff40456066192093b84ab4e293030a2fe00780ea5e5"
+    },
+    "/nfs/alili/cs433-nanochat/chatsft_checkpoints/rayane_V08/model_000148.pt": {
+      "bytes": 792761399,
+      "mtime_ns": 1796688714011439240,
+      "sha256": "c2edf932ceeea84f1833a8b2af58ede9b5f5a0fd8e0d571ed678f9c7c7ef80c1"
+    },
+    "/nfs/alili/cs433-nanochat/chatsft_checkpoints/rayane_V08/meta_000148.json": {
+      "bytes": 2735,
+      "mtime_ns": 1796688714012439253,
+      "sha256": "f63fb61d58824a781eab1e0854bee9358854785aae29cac128acbf5f9d952af0"
+    }
+  }
+}

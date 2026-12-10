@@ -1,0 +1,92 @@
+{
+  "id": "I023",
+  "kind": "inference",
+  "parent": "V05",
+  "repetition": 5,
+  "seed": 42,
+  "status": "completed",
+  "provenance": {
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "nccl": [
+      2,
+      27,
+      5
+    ],
+    "precision": "torch.bfloat16",
+    "fp8": false,
+    "has_fa3": false,
+    "use_fa3": false,
+    "python": "3.12.13 (main, Mar 24 2026, 22:49:22) [Clang 22.1.1 ]",
+    "hostname": "g100n052",
+    "cuda_visible_devices": "0",
+    "gpu_inventory": {
+      "returncode": 0,
+      "output": "0, NVIDIA A100-SXM4-80GB, GPU-0be063ad-7bfc-6a6b-fca0-79fac0636371, 81920 MiB\n1, NVIDIA A100-SXM4-80GB, GPU-04286f32-3e3d-4a49-0135-815b380c2067, 81920 MiB\n2, NVIDIA A100-SXM4-80GB, GPU-7192b26c-cac6-ca56-5cf2-caff9ba60e17, 81920 MiB\n3, NVIDIA A100-SXM4-80GB, GPU-a44e71dd-f10a-aad3-43e9-c88e9bc85b36, 81920 MiB\n4, NVIDIA A100-SXM4-80GB, GPU-483b1ed9-26e4-6afd-d902-d8b8c714bff4, 81920 MiB\n5, NVIDIA A100-SXM4-80GB, GPU-56e7745c-1006-370a-3b86-8a1645d0a2d4, 81920 MiB\n6, NVIDIA A100-SXM4-80GB, GPU-73b79e62-e8ed-1ac6-43f6-befd198c6b7d, 81920 MiB\n7, NVIDIA A100-SXM4-80GB, GPU-4f72a5f4-91e3-cfd9-3c7c-28a75509deb5, 81920 MiB\n"
+    },
+    "gpu_topology": {
+      "returncode": 0,
+      "output": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tGPU4\tGPU5\tGPU6\tGPU7\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tPXB\tSYS\tSYS\tSYS\tSYS\t32-63\t1\t\tN/A\nGPU1\tNV12\t X \tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tPXB\tSYS\tSYS\tSYS\tSYS\t32-63\t1\t\tN/A\nGPU2\tNV12\tNV12\t X \tNV12\tNV12\tNV12\tNV12\tNV12\tSYS\tPXB\tSYS\tSYS\tSYS\t0-31\t0\t\tN/A\nGPU3\tNV12\tNV12\tNV12\t X \tNV12\tNV12\tNV12\tNV12\tSYS\tPXB\tSYS\tSYS\tSYS\t0-31\t0\t\tN/A\nGPU4\tNV12\tNV12\tNV12\tNV12\t X \tNV12\tNV12\tNV12\tSYS\tSYS\tPXB\tNODE\tSYS\t96-127\t3\t\tN/A\nGPU5\tNV12\tNV12\tNV12\tNV12\tNV12\t X \tNV12\tNV12\tSYS\tSYS\tPXB\tNODE\tSYS\t96-127\t3\t\tN/A\nGPU6\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\t X \tNV12\tSYS\tSYS\tSYS\tSYS\tPXB\t64-95\t2\t\tN/A\nGPU7\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\tNV12\t X \tSYS\tSYS\tSYS\tSYS\tPXB\t64-95\t2\t\tN/A\nNIC0\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tSYS\tSYS\t X \tSYS\tSYS\tSYS\tSYS\t\t\t\t\nNIC1\tSYS\tSYS\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\tSYS\t X \tSYS\tSYS\tSYS\t\t\t\t\nNIC2\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\t X \tNODE\tSYS\t\t\t\t\nNIC3\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tNODE\t X \tSYS\t\t\t\t\nNIC4\tSYS\tSYS\tSYS\tSYS\tSYS\tSYS\tPXB\tPXB\tSYS\tSYS\tSYS\tSYS\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n\n"
+    },
+    "cuda_rank_mapping": [
+      {
+        "local_rank": 0,
+        "device_name": "NVIDIA A100-SXM4-80GB",
+        "uuid": "0be063ad-7bfc-6a6b-fca0-79fac0636371"
+      }
+    ],
+    "job": {
+      "returncode": 0,
+      "output": "JobId=217370 ArrayJobId=217335 ArrayTaskId=22 ArrayTaskThrottle=15 JobName=arthur_var_infer\n   UserId=alili(1592) GroupId=users(100) MCS_label=N/A\n   Priority=1 Nice=0 Account=(null) QOS=normal\n   JobState=RUNNING Reason=None Dependency=(null)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:08 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-12-10T01:30:37 EligibleTime=2026-12-10T01:30:37\n   AccrueTime=2026-12-10T01:30:37\n   StartTime=2026-12-10T03:34:29 EndTime=2026-12-10T04:34:30 Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-10T03:34:29 Scheduler=Main\n   Partition=champollion AllocNode:Sid=g096n013:2231151\n   ReqNodeList=(null) ExcNodeList=(null)\n   NodeList=g100n052\n   BatchHost=g100n052\n   NumNodes=1 NumCPUs=128 NumTasks=1 CPUs/Task=32 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=32,mem=128G,node=1,billing=32,gres/gpu=1\n   AllocTRES=cpu=128,mem=128G,node=1,billing=128,gres/gpu=8\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=32 MinMemoryNode=128G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=NO Exclusive=NODE Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/nfs/alili/CS433-arthur-variance/runs/slurm_variance_decomposition.sh\n   SubmitLine=/opt/slurm/bin/sbatch --parsable --dependency=afterok:217330 --array=0-99%15 --gres=gpu:nvidia_a100-sxm4-80gb:1 --cpus-per-task=32 --mem=128G --chdir=/nfs/alili/CS433-arthur-variance --job-name=arthur_var_infer --output=/nfs/alili/CS433-arthur-variance/results/arthur-infer-%A_%a.log /nfs/alili/CS433-arthur-variance/runs/slurm_variance_decomposition.sh inference\n   WorkDir=/nfs/alili/CS433-arthur-variance\n   StdErr=\n   StdIn=/dev/null\n   StdOut=/nfs/alili/CS433-arthur-variance/results/arthur-infer-217335_22.log\n   TresPerNode=gres/gpu:nvidia_a100-sxm4-80gb:1\n   TresPerTask=cpu=32\n\n"
+    },
+    "concurrency_at_start": {
+      "returncode": 0,
+      "output": "217335_[24-99%15]|arthur_var_infer|PENDING|\n217335_22|arthur_var_infer|RUNNING|g100n052\n217335_23|arthur_var_infer|RUNNING|g100n056\n217335_21|arthur_var_infer|RUNNING|g100n057\n217335_20|arthur_var_infer|RUNNING|g100n054\n217335_19|arthur_var_infer|RUNNING|g100n061\n217334|arthur_var_pilot|RUNNING|g100n068\n217327|rayane_K03_B07|RUNNING|g100n058\n217326|rayane_K02_B07|RUNNING|g100n055\n217336|arthur_var_launch|PENDING|\n"
+    },
+    "git_commit": "879afaeff80bb7454096d257ef552947ebd67190",
+    "archive_sha256": "adf0e2c1f0a7126fda1cd9da33761194eb3adc590de177d938dc4493c391d3d1",
+    "tokenizer_sha256": {
+      "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+      "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+    },
+    "source_snapshot": "/nfs/alili/cs433-arthur-variance-source.tar.gz",
+    "checkpoint_files": {
+      "/nfs/alili/cs433-nanochat/chatsft_checkpoints/rayane_V05/model_000148.pt": {
+        "bytes": 792761399,
+        "mtime_ns": 1796685612181104328,
+        "sha256": "e191da41abd45110908485f162c82ad19dae6701e59d785badbf928b8b46ba75"
+      },
+      "/nfs/alili/cs433-nanochat/chatsft_checkpoints/rayane_V05/meta_000148.json": {
+        "bytes": 2735,
+        "mtime_ns": 1796685612182104341,
+        "sha256": "ba9e6d0f0be4f116d2829cd887ab0f1a124ff94f5d8d8dbdc1a46fd04cea7616"
+      }
+    }
+  },
+  "job_id": "217370",
+  "started_at": "2026-12-10T02:34:37.151205+00:00",
+  "start_unix": 1796870077.1511934,
+  "durations": {
+    "evaluation": 65.5161037479993
+  },
+  "additional_training_flops": 0,
+  "model": "sft:rayane_V05:148",
+  "stage": "evaluation",
+  "scores_pp": {
+    "mbpp_easy": 3.296703296703297,
+    "python_math": 35.5,
+    "arithmetic": 3.0,
+    "gsm8k_easy": 5.442176870748299,
+    "overall": 11.809720041862898
+  },
+  "benchmark_only_seconds": [
+    61.0
+  ],
+  "scoring_log_indications": [],
+  "end_unix": 1796870142.6747894,
+  "wall_seconds": 65.52359628677368,
+  "finished_at": "2026-12-10T02:35:42.674792+00:00",
+  "active_gpu_hours": 0.01819891770777758,
+  "allocated_gpu_hours": 0.018200998968548245,
+  "exclusive_node_capacity_gpu_hours": 0.14560799174838596
+}
