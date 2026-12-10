@@ -37,6 +37,7 @@ import torch.distributed as dist
 from nanochat.gpt import GPT, GPTConfig, Linear
 from nanochat.dataloader import tokenizing_distributed_data_loader_bos_bestfit, tokenizing_distributed_data_loader_with_state_bos_bestfit
 from nanochat.dataset import load_mixture, format_mixture
+from nanochat.pretrain_exposure import PretrainExposure
 from nanochat.compute import new_ledger, ledger_from_meta, ledger_add_stage, TOTAL_BUDGET_FLOPS
 from nanochat.datapipe import fingerprints
 from nanochat.common import compute_init, compute_cleanup, print0, DummyWandb, print_banner, get_base_dir, autodetect_device_type, get_peak_flops, COMPUTE_DTYPE, COMPUTE_DTYPE_REASON, is_ddp_initialized
@@ -365,7 +366,11 @@ if scaler is not None:
 mixture = load_mixture(args.mixture)
 print0(f"Data mixture (token proportions): {format_mixture(mixture)}")
 dataloader_resume_state_dict = None if not resuming else meta_data["dataloader_state_dict"]
-train_loader = tokenizing_distributed_data_loader_with_state_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="train", mixture=mixture, device=device, resume_state_dict=dataloader_resume_state_dict)
+exposure = PretrainExposure(mixture, args.device_batch_size, args.max_seq_len,
+                            resumed_from_step=meta_data["step"] if resuming else None)
+if resuming:
+    print0(f"Pretraining exposure covers this resumed session from checkpoint step {meta_data['step']}.")
+train_loader = tokenizing_distributed_data_loader_with_state_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="train", mixture=mixture, device=device, resume_state_dict=dataloader_resume_state_dict, exposure=exposure)
 build_val_loader = lambda: tokenizing_distributed_data_loader_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="val", mixture=mixture, device=device)
 x, y, dataloader_state_dict = next(train_loader) # kick off load of the very first batch of data
 
@@ -489,6 +494,17 @@ while True:
                                   run=args.run, model_tag=output_dirname, step=step, tokens=total_batch_size * step,
                                   mixture=dict(mixture), init_from=args.init_from,
                                   data={"pretrain": fingerprints([name for name, _ in mixture], "pretrain")})
+        exposure_stats = exposure.checkpoint_stats(device=device, ddp=ddp, step=step, global_batch_size=batch_size)
+        if master_process:
+            def percentage(value):
+                return f"{value:.2%}" if value is not None else "n/a"
+
+            print0(f"Pretraining exposure at step {step} ({exposure_stats['executed_optimizer_steps']} session steps):")
+            for name, row in exposure_stats["sources"].items():
+                print0(f"  {name}: requested {percentage(row['requested_proportion'])}, "
+                       f"fetched {percentage(row['fetched_proportion'])}, "
+                       f"executed X/Y {percentage(row['actual_input_proportion'])}/{percentage(row['actual_target_proportion'])}, "
+                       f"crop rate {percentage(row['cropping_rate'])}")
         save_checkpoint(
             checkpoint_dir,
             step,
@@ -504,6 +520,7 @@ while True:
                 "batch_size": batch_size, # sequences per step
                 "total_batch_size": total_batch_size, # tokens per step
                 "dataloader_state_dict": dataloader_state_dict,
+                "pretrain_exposure": exposure_stats,
                 "mixture": dict(mixture),
                 "compute_ledger": ledger, # cumulative training compute of this checkpoint (incl. parents)
                 "parent_ledger": parent_ledger, # compute of the parent checkpoint (needed to resume)
@@ -533,6 +550,7 @@ while True:
             scaler.scale(loss).backward()
         else:
             loss.backward()
+        exposure.execute_batch()
         x, y, dataloader_state_dict = next(train_loader) # prefetch the next batch while the GPU is busy with forward/backward
     # step the optimizer
     lrm = get_lr_multiplier(step)

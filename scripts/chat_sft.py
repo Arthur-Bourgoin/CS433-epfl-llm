@@ -35,6 +35,9 @@ from scripts.evaluate import run_suite, summarize
 from tasks.eval_suite import load_suite, format_summary
 from tasks.registry import build_sft_mixture, mixture_sources
 from nanochat.datapipe import fingerprints
+from nanochat.sft_calibration import calibrate_mixture
+from nanochat.sft_exposure import SFTExposure, record_segment
+from scripts.compute_sft_token_masses import render_candidate
 import random
 from dataclasses import asdict
 
@@ -74,10 +77,17 @@ parser.add_argument("--val-max-problems", type=int, default=400, help="number of
 parser.add_argument("--val-suite", type=str, default="data/val", help="validation suite directory")
 parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoint every N steps (-1 = only at the end)")
 # Data mixture
-parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
+mixture_mode = parser.add_mutually_exclusive_group()
+mixture_mode.add_argument("--mixture", help="SFT repetition weights over built sources (default: gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1)")
+mixture_mode.add_argument("--mixture-proportions", help="Requested SFT content-token proportions (requires --num-iterations > 0)")
+parser.add_argument("--pool-margin", type=float, default=1.10, help="Candidate pool multiplier in proportion mode")
 args = parser.parse_args()
 if args.repeat_to_iterations and args.num_iterations <= 0:
     parser.error("--repeat-to-iterations requires --num-iterations > 0")
+if args.mixture_proportions is not None and args.num_iterations <= 0:
+    parser.error("--mixture-proportions requires --num-iterations > 0")
+if args.mixture is None and args.mixture_proportions is None:
+    args.mixture = "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1"
 user_config = vars(args).copy()
 # -----------------------------------------------------------------------------
 
@@ -128,6 +138,30 @@ for name, fallback, source in [
         print0(f"NOTE: --{name.replace('_', '-')}={arg_val} overrides pretrained value of {pretrain_val}")
     else:
         print0(f"Using {name}={arg_val}")
+
+calibration = None
+if args.mixture_proportions is not None:
+    # Validate shared caches once, and send the same result or error to all ranks.
+    resolved_mixture = [None]
+    if master_process:
+        try:
+            resolved_mixture[0] = calibrate_mixture(
+                args.mixture_proportions, num_iterations=args.num_iterations,
+                global_batch_size=args.batch_size, context_length=args.max_seq_len, pool_margin=args.pool_margin,
+            )
+        except ValueError as exc:
+            resolved_mixture[0] = str(exc)
+    if ddp:
+        dist.broadcast_object_list(resolved_mixture, src=0)
+    if isinstance(resolved_mixture[0], str):
+        parser.error(resolved_mixture[0])
+    args.mixture, calibration = resolved_mixture[0]
+    user_config["mixture"] = args.mixture
+    print0(f"SFT candidate pool: {calibration['realized_pool_content_tokens']:,} content tokens "
+           f"(target {calibration['target_pool_content_tokens']:,})")
+    for name, row in calibration["sources"].items():
+        print0(f"  {name}: requested {row['requested_content_proportion']:.2%}, "
+               f"candidate {row['candidate_content_proportion']:.2%}, weight {row['repetition_weight']:.6g}")
 
 orig_model = model
 model = torch.compile(model, dynamic=False)
@@ -194,7 +228,7 @@ GreedySolver = load_solver_class("solvers/default.py")
 last_step = False # we will toggle this to True when we reach the end of the training dataset
 approx_progress = 0.0 # will go from 0 to 1 over the course of the epoch
 current_epoch = 1 # track epoch for logging
-def sft_data_generator_bos_bestfit(split, buffer_size=100):
+def sft_data_generator_bos_bestfit(split, buffer_size=100, exposure=None):
     """
     BOS-aligned dataloader for SFT with bestfit-pad packing.
 
@@ -224,8 +258,12 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
             conversation = dataset[cursor]
             # truncate to the row capacity: a longer conversation would never fit in a row, and once the buffer
             # is full of such conversations every row would be pure padding (NaN loss, no progress)
-            ids, mask = tokenizer.render_conversation(conversation, max_tokens=row_capacity)
-            conv_buffer.append((ids, mask))
+            if exposure is None:
+                ids, mask = tokenizer.render_conversation(conversation, max_tokens=row_capacity)
+                conv_buffer.append((ids, mask))
+            else:
+                ids, mask, truncated = render_candidate(tokenizer, conversation, row_capacity)
+                conv_buffer.append((ids, mask, exposure.source_at(cursor), sum(mask), truncated))
             cursor += ddp_world_size
             if cursor >= dataset_size:
                 cursor = cursor % dataset_size
@@ -236,6 +274,7 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
         rows = []
         mask_rows = []
         row_lengths = []  # Track actual content length (excluding padding) for each row
+        batch_counts = exposure.empty_batch() if exposure is not None else None
         for _ in range(args.device_batch_size):
             row = []
             mask_row = []
@@ -250,15 +289,20 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
                 # Find largest conversation that fits entirely
                 best_idx = -1
                 best_len = 0
-                for i, (conv, _) in enumerate(conv_buffer):
-                    conv_len = len(conv)
+                for i, entry in enumerate(conv_buffer):
+                    conv_len = len(entry[0])
                     if conv_len <= remaining and conv_len > best_len:
                         best_idx = i
                         best_len = conv_len
 
                 if best_idx >= 0:
                     # Found a conversation that fits - use it entirely
-                    conv, conv_mask = conv_buffer.pop(best_idx)
+                    entry = conv_buffer.pop(best_idx)
+                    conv, conv_mask = entry[:2]
+                    if batch_counts is not None:
+                        source_id, supervised, truncated = entry[2:]
+                        record_segment(batch_counts[source_id], len(row), len(conv), supervised,
+                                       conv_mask[0], truncated, row_capacity)
                     row.extend(conv)
                     mask_row.extend(conv_mask)
                     consumed += ddp_world_size  # Track actual consumption
@@ -317,9 +361,14 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
             if content_len < row_capacity:
                 targets[i, content_len-1:] = -1
 
-        yield inputs, targets
+        if batch_counts is None:
+            yield inputs, targets
+        else:
+            padding_input_positions = sum(max(0, row_capacity - 1 - length) for length in row_lengths)
+            yield inputs, targets, batch_counts, padding_input_positions
 
-train_loader = sft_data_generator_bos_bestfit("train")
+exposure = SFTExposure(train_dataset, args.mixture)
+train_loader = sft_data_generator_bos_bestfit("train", exposure=exposure)
 build_val_loader = lambda: sft_data_generator_bos_bestfit("val")
 progress = 0 # will go from 0 to 1 over the course of the epoch
 
@@ -343,7 +392,7 @@ def get_muon_momentum(it):
 
 # -----------------------------------------------------------------------------
 # Training loop
-x, y = next(train_loader) # prefetch the very first batch of data
+x, y, batch_counts, batch_padding = next(train_loader) # prefetch the very first batch of data
 min_val_bpb = float("inf")
 smooth_train_loss = 0 # EMA of training loss
 ema_beta = 0.9 # EMA decay factor
@@ -401,6 +450,23 @@ while True:
                                   run=args.run, model_tag=output_dirname, step=step, tokens=total_batch_size * step,
                                   mixture=args.mixture, parent=f"{args.source}:{args.model_tag}:{args.model_step}",
                                   data={"sft": fingerprints(mixture_sources(args.mixture), "sft")})
+        exposure_stats = exposure.checkpoint_stats(
+            device=device, ddp=ddp, step=step, global_batch_size=args.batch_size, context_length=args.max_seq_len,
+        )
+        if last_step:
+            efficiency, density = exposure_stats["packing_efficiency"], exposure_stats["supervision_density"]
+            packing_display = f"{efficiency:.2%}" if efficiency is not None else "n/a"
+            density_display = f"{density:.2%}" if density is not None else "n/a"
+            print0(f"SFT exposure: {exposure_stats['non_padding_input_tokens']:,} content inputs, "
+                   f"{exposure_stats['supervised_targets']:,} supervised targets, "
+                   f"{exposure_stats['padding_input_positions']:,} padding inputs "
+                   f"(packing {packing_display}, supervision density {density_display})")
+            for name, row in exposure_stats["sources"].items():
+                q, u = row["actual_content_proportion"], row["actual_supervised_proportion"]
+                input_display = f"{q:.2%}" if q is not None else "n/a"
+                target_display = f"{u:.2%}" if u is not None else "n/a"
+                print0(f"  {name}: inputs {input_display}, supervised targets {target_display}, "
+                       f"{row['conversation_occurrences']:,} occurrences")
         save_checkpoint(
             checkpoint_dir,
             step,
@@ -416,6 +482,8 @@ while True:
                 "batch_size": args.batch_size, # sequences per step
                 "total_batch_size": total_batch_size, # tokens per step
                 "compute_ledger": ledger, # cumulative training compute of this checkpoint (incl. parents)
+                "sft_calibration": calibration,
+                "sft_exposure": exposure_stats,
             },
             rank=ddp_rank,
         )
@@ -436,7 +504,8 @@ while True:
             scaler.scale(loss).backward()
         else:
             loss.backward()
-        x, y = next(train_loader) # prefetch the next batch while the GPU is busy with forward/backward
+        exposure.accumulate(batch_counts, batch_padding)
+        x, y, batch_counts, batch_padding = next(train_loader) # prefetch the next batch while the GPU is busy with forward/backward
         progress = min(max(progress, approx_progress), 1.0) # only increase progress monotonically (the loader prefetches, so clamp at 1)
     # step the optimizer
     lrm = get_lr_multiplier(progress)

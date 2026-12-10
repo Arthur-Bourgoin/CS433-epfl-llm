@@ -66,7 +66,7 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
     tokenizer, B, T, split, mixture,
     tokenizer_threads=4, tokenizer_batch_size=128,
     device="cuda", resume_state_dict=None,
-    buffer_size=1000
+    buffer_size=1000, exposure=None
 ):
     """
     BOS-aligned dataloader with Best-Fit Cropping over a mixture of sources.
@@ -80,8 +80,12 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
     3. When nothing fits, crop a doc to fill remaining space exactly
 
     Yields (inputs, targets, state_dict); state_dict can be passed back as resume_state_dict.
+    A training exposure tracker receives one pending batch per yield. The caller
+    must mark that batch executed before advancing this iterator.
     """
     assert split in ["train", "val"], "split must be 'train' or 'val'"
+    if exposure is not None and split != "train":
+        raise ValueError("Pretraining exposure is collected only for the training loader")
     if split == "val":
         mixture = [(name, w) for name, w in mixture if list_parquet_files(name, "val")]
         assert mixture, "None of the sources in the mixture has validation files"
@@ -97,6 +101,9 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
         source_tokens.update({k: v for k, v in resume_state_dict["tokens"].items() if k in source_tokens})
     bos_token = tokenizer.get_bos_token_id()
     doc_buffer = []
+    if exposure is not None:
+        buffered_sources = []
+        exposure.bind_buffer(doc_buffer, buffered_sources)
 
     def refill_buffer():
         # pick the source that is most behind its target share of tokens
@@ -107,6 +114,10 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
         for tokens in token_lists:
             doc_buffer.append(tokens)
             source_tokens[name] += len(tokens)
+        if exposure is not None:
+            source = exposure.source_ids[name]
+            buffered_sources.extend([source] * len(token_lists))
+            exposure.fetched(source, token_lists)
 
     # Pre-allocate buffers once: layout is [inputs (B*T) | targets (B*T)]
     # This gives us contiguous views and a single HtoD transfer
@@ -120,6 +131,7 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
     targets = gpu_buffer[B * T:].view(B, T)
 
     while True:
+        batch_counts = exposure.empty_batch() if exposure is not None else None
         for row_idx in range(B):
             pos = 0
             while pos < row_capacity:
@@ -142,12 +154,17 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
                     doc = doc_buffer.pop(best_idx)
                     doc_len = len(doc)
                     row_buffer[row_idx, pos:pos + doc_len] = torch.tensor(doc, dtype=torch.long)
+                    if exposure is not None:
+                        exposure.packed(batch_counts, buffered_sources.pop(best_idx), pos, doc_len, 0)
                     pos += doc_len
                 else:
                     # No doc fits - crop shortest in buffer to fill remaining and minimize waste
                     shortest_idx = min(range(len(doc_buffer)), key=lambda i: len(doc_buffer[i]))
                     doc = doc_buffer.pop(shortest_idx)
                     row_buffer[row_idx, pos:pos + remaining] = torch.tensor(doc[:remaining], dtype=torch.long)
+                    if exposure is not None:
+                        exposure.packed(batch_counts, buffered_sources.pop(shortest_idx),
+                                        pos, remaining, len(doc) - remaining)
                     pos += remaining
 
         # Copy to pinned CPU buffer, then single HtoD transfer
@@ -161,6 +178,8 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
 
         # Single HtoD copy into persistent GPU buffer and yield
         gpu_buffer.copy_(cpu_buffer, non_blocking=use_cuda)
+        if exposure is not None:
+            exposure.generated(batch_counts)
         yield inputs, targets, state_dict
 
 def tokenizing_distributed_data_loader_bos_bestfit(*args, **kwargs):
