@@ -1,0 +1,22 @@
+{
+  "metric": "cross_entropy_nats_per_token",
+  "stages": {
+    "pretraining": {
+      "fineweb": {
+        "cross_entropy": 7.174318581819534,
+        "tokens": 524288,
+        "source": "fineweb_joint8"
+      },
+      "finemath": {
+        "cross_entropy": 6.039235468953848,
+        "tokens": 524288,
+        "source": "finemath_joint34"
+      },
+      "codeparrot": {
+        "cross_entropy": 5.411302806809545,
+        "tokens": 524288,
+        "source": "codeparrot_joint10"
+      }
+    }
+  }
+}

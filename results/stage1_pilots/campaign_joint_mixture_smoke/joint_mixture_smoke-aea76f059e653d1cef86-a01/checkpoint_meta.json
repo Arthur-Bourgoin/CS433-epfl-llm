@@ -1,0 +1,214 @@
+{
+  "step": 4,
+  "val_bpb": 2.0885696390104553,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "source": "base",
+    "model_tag": "joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01",
+    "model_step": 4,
+    "output_tag": "joint_mixture_smoke-aea76f059e653d1cef86-a01",
+    "load_optimizer": 1,
+    "num_iterations": 4,
+    "repeat_to_iterations": true,
+    "max_seq_len": 1024,
+    "device_batch_size": 16,
+    "batch_size": 512,
+    "embedding_lr": null,
+    "unembedding_lr": null,
+    "matrix_lr": null,
+    "init_lr_frac": 0.8,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 524288,
+    "val_every": -1,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": -1,
+    "mixture": "tinygsm:0.0042061057642008666,metamathqa:0.008738294288451545,magicoder_filtered:0.02700979554253531,smoltalk_filtered:0.0014336523457941866",
+    "mixture_proportions": "gsm8k:0.0,tinygsm:0.3,metamathqa:0.2,mbpp:0.0,magicoder_filtered:0.3,smoltalk_filtered:0.2",
+    "pool_margin": 1.1
+  },
+  "max_seq_len": 1024,
+  "device_batch_size": 16,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "c93cae862e40493cad6b022ab4614c45",
+        "stage": "base_train",
+        "flops": 1622884900405248.0,
+        "finished_at": "2026-12-12T15:33:37+00:00",
+        "run": "dummy",
+        "model_tag": "joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01",
+        "step": 4,
+        "tokens": 2097152,
+        "mixture": {
+          "fineweb_joint8": 0.6,
+          "finemath_joint34": 0.2,
+          "codeparrot_joint10": 0.2
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb_joint8": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+            "finemath_joint34": "a94aabc41793ba28a3d5cdbd1d023c959d2a3e2c4d3d152040a4da6aa1aa4308",
+            "codeparrot_joint10": "e67c4bd81119e01576468f54c20847cb4e98ffe19672b1924d3a625809b7f2ec"
+          }
+        }
+      },
+      {
+        "uid": "f7f36e3d6c414ea289ef9408417ebaa7",
+        "stage": "sft",
+        "flops": 1622884900405248.0,
+        "finished_at": "2026-12-12T15:35:36+00:00",
+        "run": "dummy",
+        "model_tag": "joint_mixture_smoke-aea76f059e653d1cef86-a01",
+        "step": 4,
+        "tokens": 2097152,
+        "mixture": "tinygsm:0.0042061057642008666,metamathqa:0.008738294288451545,magicoder_filtered:0.02700979554253531,smoltalk_filtered:0.0014336523457941866",
+        "parent": "base:joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01:4",
+        "data": {
+          "sft": {
+            "tinygsm": "f7253d358440d3ef82aa0a6ed747c9dd78f1e1d93600ac40ec7dc317adc0e29f",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579",
+            "magicoder_filtered": "8cae9c5628d222335e04700719c8a900a6cca19b46b513801fec6f9ac8f203db",
+            "smoltalk_filtered": "907d105219d17c03bc7230258893e6b147a501c8f2ae8492111d44b062aeafcd"
+          }
+        }
+      }
+    ],
+    "train_flops": 3245769800810496.0
+  },
+  "sft_calibration": {
+    "requested_proportions": {
+      "gsm8k": 0.0,
+      "tinygsm": 0.3,
+      "metamathqa": 0.2,
+      "mbpp": 0.0,
+      "magicoder_filtered": 0.3,
+      "smoltalk_filtered": 0.2
+    },
+    "pool_margin": 1.1,
+    "target_pool_content_tokens": 2309120,
+    "realized_pool_content_tokens": 2291008,
+    "realized_pool_supervised_targets": 1531635,
+    "sources": {
+      "tinygsm": {
+        "repetition_weight": 0.0042061057642008666,
+        "prepared_conversations": 679132,
+        "tokens_per_prepared_pass": 164697713,
+        "candidate_conversation_occurrences": 2856,
+        "candidate_content_tokens": 689353,
+        "candidate_supervised_targets": 490104,
+        "requested_content_proportion": 0.3,
+        "candidate_content_proportion": 0.30089506453054726,
+        "candidate_supervised_proportion": 0.31998746437630377,
+        "candidate_minus_requested": 0.0008950645305472738
+      },
+      "metamathqa": {
+        "repetition_weight": 0.008738294288451545,
+        "prepared_conversations": 233209,
+        "tokens_per_prepared_pass": 52850589,
+        "candidate_conversation_occurrences": 2037,
+        "candidate_content_tokens": 454865,
+        "candidate_supervised_targets": 323232,
+        "requested_content_proportion": 0.2,
+        "candidate_content_proportion": 0.19854361049808644,
+        "candidate_supervised_proportion": 0.21103722492630425,
+        "candidate_minus_requested": -0.0014563895019135686
+      },
+      "magicoder_filtered": {
+        "repetition_weight": 0.02700979554253531,
+        "prepared_conversations": 37648,
+        "tokens_per_prepared_pass": 25647584,
+        "candidate_conversation_occurrences": 1016,
+        "candidate_content_tokens": 688512,
+        "candidate_supervised_targets": 350414,
+        "requested_content_proportion": 0.3,
+        "candidate_content_proportion": 0.3005279772047937,
+        "candidate_supervised_proportion": 0.22878427301543774,
+        "candidate_minus_requested": 0.0005279772047936948
+      },
+      "smoltalk_filtered": {
+        "repetition_weight": 0.0014336523457941866,
+        "prepared_conversations": 453427,
+        "tokens_per_prepared_pass": 322131095,
+        "candidate_conversation_occurrences": 650,
+        "candidate_content_tokens": 458278,
+        "candidate_supervised_targets": 367885,
+        "requested_content_proportion": 0.2,
+        "candidate_content_proportion": 0.2000333477665726,
+        "candidate_supervised_proportion": 0.24019103768195424,
+        "candidate_minus_requested": 3.334776657260008e-05
+      }
+    }
+  },
+  "sft_exposure": {
+    "scope": "current_sft_stage",
+    "executed_optimizer_steps": 4,
+    "non_padding_input_tokens": 2049774,
+    "supervised_targets": 1371894,
+    "padding_input_positions": 47378,
+    "packing_efficiency": 0.9774084091186523,
+    "supervision_density": 0.6692903705481678,
+    "sources": {
+      "tinygsm": {
+        "non_padding_input_tokens": 595684,
+        "supervised_targets": 425608,
+        "conversation_occurrences": 2357,
+        "truncated_occurrences": 0,
+        "retained_packed_content_tokens": 595871,
+        "actual_content_proportion": 0.29060959891188004,
+        "actual_supervised_proportion": 0.3102338810432876,
+        "prepared_conversations": 679132,
+        "effective_conversation_passes": 0.0034706065978337055
+      },
+      "metamathqa": {
+        "non_padding_input_tokens": 372288,
+        "supervised_targets": 267448,
+        "conversation_occurrences": 1537,
+        "truncated_occurrences": 0,
+        "retained_packed_content_tokens": 372452,
+        "actual_content_proportion": 0.1816239253693334,
+        "actual_supervised_proportion": 0.19494800618706692,
+        "prepared_conversations": 233209,
+        "effective_conversation_passes": 0.006590654734594291
+      },
+      "magicoder_filtered": {
+        "non_padding_input_tokens": 651917,
+        "supervised_targets": 332739,
+        "conversation_occurrences": 958,
+        "truncated_occurrences": 87,
+        "retained_packed_content_tokens": 652009,
+        "actual_content_proportion": 0.31804335502352943,
+        "actual_supervised_proportion": 0.2425398755297421,
+        "prepared_conversations": 37648,
+        "effective_conversation_passes": 0.0254462388440289
+      },
+      "smoltalk_filtered": {
+        "non_padding_input_tokens": 429885,
+        "supervised_targets": 346099,
+        "conversation_occurrences": 597,
+        "truncated_occurrences": 247,
+        "retained_packed_content_tokens": 430143,
+        "actual_content_proportion": 0.20972312069525714,
+        "actual_supervised_proportion": 0.2522782372399034,
+        "prepared_conversations": 453427,
+        "effective_conversation_passes": 0.0013166397237041464
+      }
+    }
+  }
+}

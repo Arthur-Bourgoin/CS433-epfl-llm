@@ -1,0 +1,177 @@
+
+[pretraining] /nfs/alili/CS433-epfl-llm/.venv/bin/python -m torch.distributed.run --standalone --nproc_per_node=8 -m scripts.base_train -- --num-iterations 4 --batch-size 512 --device-batch-size 16 --max-seq-len 1024 --run dummy --eval-every 1000 --eval-tokens 524288 --save-every -1 --embedding-lr 0.3 --unembedding-lr 0.008 --matrix-lr 0.02 --scalar-lr 0.5 --weight-decay 0.28 --warmup-steps 1 --warmdown-ratio 0.65 --final-lr-frac 0.05 --depth 12 --aspect-ratio 64 --head-dim 128 --window-pattern L --model-tag joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01 --sample-every -1 --mixture fineweb_joint8:0.6,finemath_joint34:0.2,codeparrot_joint10:0.2
+
+                                                       █████                █████
+                                                      ░░███                ░░███
+     ████████    ██████   ████████    ██████   ██████  ░███████    ██████  ███████
+    ░░███░░███  ░░░░░███ ░░███░░███  ███░░███ ███░░███ ░███░░███  ░░░░░███░░░███░
+     ░███ ░███   ███████  ░███ ░███ ░███ ░███░███ ░░░  ░███ ░███   ███████  ░███
+     ░███ ░███  ███░░███  ░███ ░███ ░███ ░███░███  ███ ░███ ░███  ███░░███  ░███ ███
+     ████ █████░░████████ ████ █████░░██████ ░░██████  ████ █████░░███████  ░░█████
+    ░░░░ ░░░░░  ░░░░░░░░ ░░░░ ░░░░░  ░░░░░░   ░░░░░░  ░░░░ ░░░░░  ░░░░░░░░   ░░░░░
+    
+Autodetected device type: cuda
+2026-12-12 16:32:26,279 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 8
+GPU: NVIDIA A100-SXM4-80GB | Peak FLOPS (BF16): 3.12e+14
+COMPUTE_DTYPE: torch.bfloat16 (auto-detected: CUDA SM 80 (bf16 supported))
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+WARNING: Flash Attention 3 not available, using PyTorch SDPA fallback
+WARNING: Training will be less efficient without FA3
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Vocab size: 32,768
+Model config:
+{
+  "sequence_len": 1024,
+  "vocab_size": 32768,
+  "n_layer": 12,
+  "n_head": 6,
+  "n_kv_head": 6,
+  "n_embd": 768,
+  "window_pattern": "L"
+}
+Parameter counts:
+wte                     : 25,165,824
+value_embeds            : 150,994,944
+lm_head                 : 25,165,824
+transformer_matrices    : 84,935,088
+scalars                 : 50
+total                   : 286,261,730
+Estimated FLOPs per token: 7.738518e+08
+Scaling the LR for the AdamW parameters ∝1/√(768/768) = 1.000000
+Data mixture (token proportions): fineweb_joint8=0.600, finemath_joint34=0.200, codeparrot_joint10=0.200
+Number of iterations: 4 steps of 512 sequences x 1,024 tokens
+Total number of training tokens: 2,097,152
+Tokens : Scaling params ratio: 0.02
+Total training FLOPs estimate: 1.622885e+15
+Compute budget: this run 0.1% of B=3.0e+18, parent checkpoint(s) 0.0%
+Tokens / micro-batch / rank: 16 x 1024 = 16,384
+Tokens / micro-batch: 131,072
+Total batch size 524,288 => gradient accumulation steps: 4
+In file included from /home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmphz61k7l8/cuda_utils.c:6:
+/home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmpxwbutrwi/cuda_utils.c:6:
+/home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmp2w5jop05/cuda_utils.c:6:
+/home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmpldhw1umj/cuda_utils.c:6:
+/home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /nfs/alili/CS433-epfl-llm/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmphz61k7l8/cuda_utils.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmptttka8_x/cuda_utils.c:6:
+/home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmpb8duj0an/cuda_utils.c:6:
+/home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmpwoskckvq/cuda_utils.c:6:
+/home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /nfs/alili/CS433-epfl-llm/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpxwbutrwi/cuda_utils.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmpjacjzdvb/cuda_utils.c:6:
+/home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /nfs/alili/CS433-epfl-llm/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmp2w5jop05/cuda_utils.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /nfs/alili/CS433-epfl-llm/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpldhw1umj/cuda_utils.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /nfs/alili/CS433-epfl-llm/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmptttka8_x/cuda_utils.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /nfs/alili/CS433-epfl-llm/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpwoskckvq/cuda_utils.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /nfs/alili/CS433-epfl-llm/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpb8duj0an/cuda_utils.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /nfs/alili/CS433-epfl-llm/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpjacjzdvb/cuda_utils.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+Step 00000 | Validation bpb: 3.596110
+step 00000/00004 (0.00%) | loss: 10.398621 | lrm: 1.00 | dt: 48448.91ms | tok/sec: 10,821 | bf16_mfu: 0.34 | epoch: fineweb_joint8=1 finemath_joint34=1 codeparrot_joint10=1 | total time: 0.00m
+step 00001/00004 (25.00%) | loss: 10.066632 | lrm: 1.00 | dt: 627.41ms | tok/sec: 835,643 | bf16_mfu: 25.91 | epoch: fineweb_joint8=1 finemath_joint34=1 codeparrot_joint10=1 | total time: 0.00m
+step 00002/00004 (50.00%) | loss: 9.438994 | lrm: 0.68 | dt: 324.83ms | tok/sec: 1,614,049 | bf16_mfu: 50.04 | epoch: fineweb_joint8=1 finemath_joint34=1 codeparrot_joint10=1 | total time: 0.00m
+step 00003/00004 (75.00%) | loss: 8.926888 | lrm: 0.37 | dt: 319.07ms | tok/sec: 1,643,168 | bf16_mfu: 50.94 | epoch: fineweb_joint8=1 finemath_joint34=1 codeparrot_joint10=1 | total time: 0.00m
+Step 00004 | Validation bpb: 2.376875
+Pretraining exposure at step 4 (4 session steps):
+  fineweb_joint8: requested 60.00%, fetched 49.15%, executed X/Y 79.07%/79.10%, crop rate 3.84%
+  finemath_joint34: requested 20.00%, fetched 15.36%, executed X/Y 14.57%/14.55%, crop rate 0.26%
+  codeparrot_joint10: requested 20.00%, fetched 35.48%, executed X/Y 6.36%/6.35%, crop rate 0.00%
+2026-12-12 16:33:37,952 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/optim_000004_rank4.pt
+2026-12-12 16:33:37,978 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/optim_000004_rank2.pt
+2026-12-12 16:33:37,979 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/optim_000004_rank3.pt
+2026-12-12 16:33:37,991 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/optim_000004_rank6.pt
+2026-12-12 16:33:38,050 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/optim_000004_rank5.pt
+2026-12-12 16:33:38,051 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/optim_000004_rank7.pt
+2026-12-12 16:33:38,056 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/optim_000004_rank1.pt
+2026-12-12 16:33:38,806 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/model_000004.pt
+2026-12-12 16:33:38,810 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/meta_000004.json
+2026-12-12 16:33:39,020 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/optim_000004_rank0.pt
+Peak memory usage: 9401.89MiB
+Total training time: 0.00m
+Training FLOPs of this run: 1.623e+15 | cumulative incl. parents: 1.623e+15 (0.1% of budget)
+Minimum validation bpb: 2.376875
+
+[pretraining_domain_loss] /nfs/alili/CS433-epfl-llm/.venv/bin/python -m torch.distributed.run --standalone --nproc_per_node=8 -m scripts.domain_loss --models '{"pretraining": "base:joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01:4"}' --sources '{"fineweb": "fineweb_joint8", "finemath": "finemath_joint34", "codeparrot": "codeparrot_joint10"}' --tokens 524288 --device-batch-size 4 --output /vast/alili/cs433-stage1/git-reference/experiments/campaign_joint_mixture_smoke/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01/pretraining_domain_losses.json
+2026-12-12 16:33:50,523 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 8
+2026-12-12 16:33:50,526 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /vast/alili/cs433-stage1/data/base_checkpoints/joint_mixture_smoke-4e20f0020b5d5ac7ad99-a01 with step 4
+2026-12-12 16:33:50,761 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+pretraining/fineweb: {'cross_entropy': 7.174318581819534, 'tokens': 524288, 'source': 'fineweb_joint8'}
+pretraining/finemath: {'cross_entropy': 6.039235468953848, 'tokens': 524288, 'source': 'finemath_joint34'}
+pretraining/codeparrot: {'cross_entropy': 5.411302806809545, 'tokens': 524288, 'source': 'codeparrot_joint10'}

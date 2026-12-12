@@ -1,0 +1,13 @@
+{
+  "attempt_id": "joint_mixture-94ba2cdaac6cd28a2c15-a01",
+  "job_id": "218032",
+  "data_id": "62ffe83074fba9e44b0b58d36eed496e7296d6c8ac1d7b73df56a6d561cfbc2e",
+  "source": {
+    "revision": "cce777d3621b1970d63f3776395ef7321e76dfaf",
+    "files_sha256": "a480e529a5e574bae10ee321a1ca056ac3371d2207c861dd9aec9ac07eb172f8"
+  },
+  "started_at": "2026-12-12T15:37:40.824111+00:00",
+  "host": "g100n052",
+  "slurm_node_list": "g100n052",
+  "mode": "pretrain"
+}

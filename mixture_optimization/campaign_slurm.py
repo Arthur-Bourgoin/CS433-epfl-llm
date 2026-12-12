@@ -93,10 +93,31 @@ class Slurm:
             return live
         period = ["--starttime", (datetime.fromisoformat(since).astimezone() - timedelta(days=1)).date().isoformat()
                   ] if since else []
-        history = self.parse(self.run(["sacct", "--noheader", "--parsable2", "--allocations",
-                                       "-u", getpass.getuser(), "--format",
-                                       "JobIDRaw,State%32,ElapsedRaw,MaxRSS,NodeList,ExitCode",
-                                       *period, *selector]))
+        try:
+            history = self.parse(self.run(["sacct", "--noheader", "--parsable2", "--allocations",
+                                           "-u", getpass.getuser(), "--format",
+                                           "JobIDRaw,State%32,ElapsedRaw,MaxRSS,NodeList,ExitCode",
+                                           *period, *selector]))
+        except (subprocess.SubprocessError, OSError):
+            if os.environ.get("STAGE1_SCONTROL_ACCOUNTING_FALLBACK") != "1":
+                raise
+            # Site's slurmdbd is unavailable. Read authoritative controller records,
+            # retained for MinJobAge (~18h), and persist terminal evidence in ledger.
+            # Never infer success from files or absence from squeue.
+            history = {}
+            raw = self.run(["scontrol", "show", "job", "--oneliner"])
+            for line in raw.splitlines():
+                fields = dict(re.findall(r"(?:^|\s)([A-Za-z][A-Za-z0-9_]*)=(\S+)", line))
+                jid = fields.get("JobId", "")
+                if not jid.isdigit() or not fields.get("UserId", "").startswith(getpass.getuser() + "("):
+                    continue
+                if (name and fields.get("JobName") != name) or (not name and jid not in job_ids):
+                    continue
+                history[jid] = {"state": fields["JobState"], "node": fields.get("NodeList"),
+                    "exit_code": fields.get("ExitCode"), "run_time": fields.get("RunTime"),
+                    "start_time": fields.get("StartTime"), "end_time": fields.get("EndTime"),
+                    "accounting_source": "scontrol", "max_rss": None,
+                    "accounting_limitation": "slurmdbd unavailable; controller retention window only"}
         return {**history, **live}
 
 

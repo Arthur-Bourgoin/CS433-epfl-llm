@@ -1,0 +1,89 @@
+{
+  "git_commit": "cce777d3621b1970d63f3776395ef7321e76dfaf",
+  "git_branch": "rayane_mixture",
+  "git_dirty": true,
+  "source_sha256": "23c0a58f1d6b976a37e7b28a97cbfeac48e7f6b79f680c9129c6c9ee3a646f89",
+  "python": "3.12.13 (main, Mar 24 2026, 22:49:22) [Clang 22.1.1 ]",
+  "config": {
+    "architecture": {
+      "depth": 12,
+      "width": 768,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "context_length": 1024,
+      "window_pattern": "L"
+    },
+    "seed": 42,
+    "evaluation": {
+      "suite": "data/val",
+      "batch_size": 256,
+      "loss_sources": {
+        "fineweb": "fineweb_joint8",
+        "finemath": "finemath_joint34",
+        "codeparrot": "codeparrot_joint10"
+      },
+      "loss_tokens_per_source": 524288,
+      "loss_device_batch_size": 4
+    },
+    "runtime": {
+      "partition": "champollion",
+      "num_gpus": 8,
+      "time_limit": "01:00:00"
+    },
+    "rl": {
+      "enabled": false
+    },
+    "experiment_id": "joint_mixture-408d9c122fa9dfa7f297-a01",
+    "mode": "sft",
+    "keep_pretraining_checkpoint": true,
+    "keep_sft_checkpoint": true,
+    "output_tag": "joint_mixture-408d9c122fa9dfa7f297-a01",
+    "checkpoint": {
+      "experiment_id": "joint_mixture-94ba2cdaac6cd28a2c15-a01",
+      "source": "base",
+      "tag": "joint_mixture-94ba2cdaac6cd28a2c15-a01",
+      "step": 7246
+    },
+    "sft": {
+      "repeat_to_iterations": true,
+      "iterations": 148,
+      "target_budget_fraction": 0.02,
+      "batch_tokens": 524288,
+      "device_batch_size": 16,
+      "load_optimizer": 1,
+      "optimization": {
+        "init_lr_frac": 0.8,
+        "warmup_ratio": 0.0,
+        "warmdown_ratio": 0.5,
+        "final_lr_frac": 0.0
+      },
+      "eval_every": 200,
+      "eval_tokens": 524288,
+      "save_every": -1,
+      "batch_size": 512,
+      "gradient_accumulation_steps": 4,
+      "planned_tokens": 77594624,
+      "planned_flops": 60046741314994176,
+      "pool_margin": 1.1,
+      "mixture_mode": "requested_content_token_proportions",
+      "candidate_pool_target_tokens": 85437440,
+      "mixture_proportions": {
+        "gsm8k": 0.0,
+        "tinygsm": 0.0,
+        "metamathqa": 0.0,
+        "mbpp": 1.0,
+        "magicoder_filtered": 0.0,
+        "smoltalk_filtered": 0.0
+      }
+    },
+    "planned_compute": {
+      "total_flops": 2.999902738399101e+18,
+      "inherited_flops": 2.939855997084107e+18,
+      "additional_training_flops": 60046741314994176,
+      "flops_per_token": 773851824,
+      "matrix_params": 110100936,
+      "total_params": 286261730
+    }
+  },
+  "snapshot": "/nfs/alili/cs433-rayane-baselines-source.tar.gz"
+}

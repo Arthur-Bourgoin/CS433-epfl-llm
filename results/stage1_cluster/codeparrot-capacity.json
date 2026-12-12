@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "tokenizer": {
+    "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+    "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "convention": "sum(len(official tokenizer encode(document, prepend=BOS))) over prepared train rows",
+  "sources": {
+    "codeparrot_joint10": {
+      "fingerprint": "e67c4bd81119e01576468f54c20847cb4e98ffe19672b1924d3a625809b7f2ec",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "raw_shards": 10,
+      "document_count": 470278,
+      "val_document_count": 2000,
+      "parquet_parts": 3,
+      "tokens": 2381840413,
+      "rank_tokens": [
+        306317640,
+        311125700,
+        312310412,
+        296332560,
+        289080403,
+        288847071,
+        289772360,
+        288054267
+      ],
+      "rank_documents": [
+        60416,
+        60416,
+        60416,
+        59008,
+        57990,
+        57344,
+        57344,
+        57344
+      ],
+      "files": {
+        "data/codeparrot_joint10/manifest.json": [
+          3111,
+          1797085272128110823
+        ],
+        "data/codeparrot_joint10/train/part_00000.parquet": [
+          735949298,
+          1797085105218966049
+        ],
+        "data/codeparrot_joint10/train/part_00001.parquet": [
+          734260087,
+          1797085217506408934
+        ],
+        "data/codeparrot_joint10/train/part_00002.parquet": [
+          260687874,
+          1797085247826798551
+        ],
+        "data/codeparrot_joint10/val/part_00000.parquet": [
+          6979851,
+          1797084996970579968
+        ]
+      }
+    }
+  }
+}

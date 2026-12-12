@@ -1,0 +1,23 @@
+Checkpoint, cache and controller locks are on VAST; prepared input files remain shared and unchanged.
+{
+  "campaign": "/vast/alili/cs433-stage1/git-reference/experiments/campaign_joint_mixture",
+  "design_id": "stage1-7f42caebd263fbb02c53",
+  "parents": 24,
+  "children": 768,
+  "child_tranches": {
+    "mandatory": 648,
+    "optional": 120
+  },
+  "template_directory": "/vast/alili/cs433-stage1/git-reference/experiments/campaign_joint_mixture/templates"
+}
+{
+  "campaign": "/vast/alili/cs433-stage1/git-reference/experiments/campaign_joint_mixture_smoke",
+  "design_id": "stage1-7f42caebd263fbb02c53",
+  "parents": 1,
+  "children": 2,
+  "child_tranches": {
+    "mandatory": 2
+  },
+  "template_directory": "/vast/alili/cs433-stage1/git-reference/experiments/campaign_joint_mixture_smoke/templates"
+}
+codeparrot_joint10 has 2,381,840,413 tokens below 4,750,000,000. Review before explicitly accepting.

@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "campaign_id": "joint_mixture_smoke",
+  "stage": 1,
+  "design_seed": 4332026,
+  "numpy_version": "2.2.6",
+  "config": {
+    "campaign_id": "joint_mixture",
+    "design_seed": 4332026,
+    "reference_config": "experiments/mixture_variance/V01/config.json",
+    "pretraining_resolution": 5,
+    "pretraining_repetition_points": [
+      [
+        0.6,
+        0.2,
+        0.2
+      ],
+      [
+        0.2,
+        0.6,
+        0.2
+      ],
+      [
+        0.2,
+        0.2,
+        0.6
+      ]
+    ],
+    "sampling": {
+      "alphas": [
+        0.3,
+        1,
+        3
+      ],
+      "draws_per_alpha": 20000,
+      "face_draws_per_support": 24,
+      "draws_per_level_per_alpha": 80,
+      "fixed_levels": {
+        "gsm8k": [
+          0,
+          0.001,
+          0.005,
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.25,
+          0.5
+        ],
+        "mbpp": [
+          0,
+          0.001,
+          0.005,
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.25,
+          0.5
+        ]
+      }
+    },
+    "common_count": 20,
+    "anchors": [
+      {
+        "name": "balanced",
+        "q": [
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ]
+      },
+      {
+        "name": "math_oriented",
+        "q": [
+          0.025,
+          0.35,
+          0.4,
+          0.005,
+          0.07,
+          0.15
+        ]
+      },
+      {
+        "name": "code_oriented",
+        "q": [
+          0.015,
+          0.08,
+          0.08,
+          0.02,
+          0.65,
+          0.155
+        ]
+      },
+      {
+        "name": "without_gsm8k_mbpp",
+        "q": [
+          0,
+          0.3,
+          0.2,
+          0,
+          0.3,
+          0.2
+        ]
+      },
+      {
+        "name": "low_gsm8k_mbpp",
+        "q": [
+          0.005,
+          0.245,
+          0.2,
+          0.001,
+          0.249,
+          0.3
+        ]
+      }
+    ],
+    "common_strata": [
+      {
+        "name": "mbpp_low",
+        "source": "mbpp",
+        "levels": [
+          0.001,
+          0.005,
+          0.01,
+          0.02
+        ],
+        "maximum_component": 0.7,
+        "count": 1
+      },
+      {
+        "name": "gsm8k_low",
+        "source": "gsm8k",
+        "levels": [
+          0.001,
+          0.005,
+          0.01,
+          0.02
+        ],
+        "maximum_component": 0.7,
+        "count": 1
+      },
+      {
+        "name": "interior",
+        "minimum_component": 0.05,
+        "count": 4
+      },
+      {
+        "name": "broad_face",
+        "minimum_zeros": 1,
+        "maximum_component": 0.85,
+        "count": 3
+      }
+    ],
+    "extra_per_parent": 10,
+    "mandatory_extra_per_parent": 5,
+    "extra_strata": [
+      {
+        "name": "vertices",
+        "minimum_zeros": 5,
+        "count": 6
+      },
+      {
+        "name": "mbpp_low",
+        "source": "mbpp",
+        "levels": [
+          0.001,
+          0.005,
+          0.01,
+          0.02
+        ],
+        "count": 4
+      },
+      {
+        "name": "gsm8k_low",
+        "source": "gsm8k",
+        "levels": [
+          0.001,
+          0.005,
+          0.01,
+          0.02
+        ],
+        "count": 4
+      },
+      {
+        "name": "interior",
+        "minimum_component": 0.035,
+        "count": 32
+      }
+    ],
+    "repeat_common_anchors": [
+      "balanced",
+      "low_gsm8k_mbpp"
+    ],
+    "runtime_scenarios": {
+      "concurrent_jobs": 10,
+      "pretraining_minutes": 120,
+      "optimistic_sft_evaluation_minutes": 3.5,
+      "measured_sft_evaluation_minutes": 10.4
+    }
+  },
+  "source_order": {
+    "pretraining": [
+      "fineweb",
+      "finemath",
+      "codeparrot"
+    ],
+    "sft": [
+      "gsm8k",
+      "tinygsm",
+      "metamathqa",
+      "mbpp",
+      "magicoder_filtered",
+      "smoltalk_filtered"
+    ]
+  },
+  "recipe": {
+    "seed": 42,
+    "architecture": {
+      "depth": 12,
+      "width": 768,
+      "aspect_ratio": 64,
+      "head_dim": 128,
+      "context_length": 1024,
+      "window_pattern": "L"
+    },
+    "pretraining": {
+      "iterations": 4,
+      "batch_tokens": 524288,
+      "device_batch_size": 16,
+      "optimization": {
+        "embedding_lr": 0.3,
+        "unembedding_lr": 0.008,
+        "matrix_lr": 0.02,
+        "scalar_lr": 0.5,
+        "weight_decay": 0.28,
+        "warmup_steps": 1,
+        "warmdown_ratio": 0.65,
+        "final_lr_frac": 0.05
+      },
+      "eval_every": 1000,
+      "eval_tokens": 524288,
+      "save_every": 1000,
+      "batch_size": 512,
+      "gradient_accumulation_steps": 4,
+      "planned_tokens": 2097152,
+      "planned_flops": 1622884900405248
+    },
+    "sft": {
+      "repeat_to_iterations": true,
+      "iterations": 4,
+      "target_budget_fraction": 0.02,
+      "batch_tokens": 524288,
+      "device_batch_size": 16,
+      "load_optimizer": 1,
+      "optimization": {
+        "init_lr_frac": 0.8,
+        "warmup_ratio": 0.0,
+        "warmdown_ratio": 0.5,
+        "final_lr_frac": 0.0
+      },
+      "eval_every": 200,
+      "eval_tokens": 524288,
+      "save_every": 200,
+      "batch_size": 512,
+      "gradient_accumulation_steps": 4,
+      "planned_tokens": 2097152,
+      "planned_flops": 1622884900405248,
+      "pool_margin": 1.1,
+      "mixture_mode": "requested_content_token_proportions",
+      "candidate_pool_target_tokens": 2309120
+    },
+    "runtime": {
+      "partition": "champollion",
+      "num_gpus": 8,
+      "time_limit": "04:00:00"
+    },
+    "evaluation": {
+      "suite": "data/val",
+      "batch_size": 256,
+      "loss_sources": {
+        "fineweb": "fineweb",
+        "finemath": "finemath",
+        "codeparrot": "codeparrot"
+      },
+      "loss_tokens_per_source": 524288,
+      "loss_device_batch_size": 4
+    },
+    "rl": {
+      "enabled": false
+    },
+    "planned_compute": {
+      "total_flops": 3245769800810496,
+      "inherited_flops": 0,
+      "additional_training_flops": 3245769800810496,
+      "flops_per_token": 773851824,
+      "matrix_params": 110100936,
+      "total_params": 286261730
+    },
+    "official_benchmark": {
+      "solver": "solvers/default.py",
+      "solver_config": {
+        "num_samples": 1,
+        "temperature": 0.0,
+        "top_k": 50,
+        "max_new_tokens": 512,
+        "math_aggregation": "first",
+        "code_selection": "first"
+      },
+      "suite": "data/val",
+      "batch_size": 256,
+      "num_gpus": 1
+    },
+    "reference_config": {
+      "path": "experiments/mixture_variance/V01/config.json",
+      "sha256": "3443cbd66b8be079da13981757c34f4c26854083b126640298c2301db3469153"
+    },
+    "reference_data_builds": {
+      "pretraining": {
+        "fineweb": {
+          "registry": "fineweb",
+          "num_shards": 4
+        },
+        "finemath": {
+          "registry": "finemath",
+          "num_shards": 5
+        },
+        "codeparrot": {
+          "registry": "codeparrot",
+          "num_shards": 4
+        }
+      },
+      "sft": {
+        "gsm8k": {
+          "registry": "gsm8k"
+        },
+        "tinygsm": {
+          "registry": "tinygsm"
+        },
+        "metamathqa": {
+          "registry": "metamathqa"
+        },
+        "mbpp": {
+          "registry": "mbpp"
+        },
+        "magicoder_filtered": {
+          "registry": "magicoder",
+          "filter": "sft_filters:keep_supervision_1024_005_010"
+        },
+        "smoltalk_filtered": {
+          "registry": "smoltalk",
+          "filter": "sft_filters:keep_supervision_1024_005_010"
+        }
+      }
+    }
+  },
+  "source_masses": {
+    "pretraining": {
+      "fineweb": {
+        "content_tokens": null,
+        "status": "missing",
+        "local_manifest_fingerprint": null
+      },
+      "finemath": {
+        "content_tokens": null,
+        "status": "missing",
+        "local_manifest_fingerprint": null
+      },
+      "codeparrot": {
+        "content_tokens": null,
+        "status": "missing",
+        "local_manifest_fingerprint": null
+      }
+    },
+    "sft": {
+      "gsm8k": {
+        "content_tokens": 1260993,
+        "summary_file": "results/sft/sft_token_masses.json",
+        "identity": {
+          "cache_version": 1,
+          "source": "gsm8k",
+          "registry": "gsm8k",
+          "manifest_fingerprint": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+          "train_sha256": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78",
+          "train_conversations": 7100,
+          "tokenizer_sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+          "context_length": 1024,
+          "implementation": {
+            "counting_version": 1,
+            "tiktoken_version": "0.14.0",
+            "source_sha256": {
+              "nanochat/tokenizer.py": "28a5daae4093d4e37bb23411c52872d21a5536da33ec265fb3182522f5e10a75",
+              "tasks/common.py": "1e2202bc2ad1804e5505529a1429ed2159e02c2f719aa37075aa226cca549a4b",
+              "tasks/customjson.py": "9710cadfc5a7753343af7b6264132c2aa4593924cbc4b1e5b9fd9a8b1f74b408",
+              "tasks/registry.py": "e08dfaa8189bfd509bf4973c7a06abc01595f9e554ed078dcc8145d6a78b3877"
+            }
+          }
+        },
+        "status": "local_cache_verified"
+      },
+      "tinygsm": {
+        "content_tokens": 164697713,
+        "summary_file": "results/sft/sft_token_masses.json",
+        "identity": {
+          "cache_version": 1,
+          "source": "tinygsm",
+          "registry": "tinygsm",
+          "manifest_fingerprint": "f7253d358440d3ef82aa0a6ed747c9dd78f1e1d93600ac40ec7dc317adc0e29f",
+          "train_sha256": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a",
+          "train_conversations": 679132,
+          "tokenizer_sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+          "context_length": 1024,
+          "implementation": {
+            "counting_version": 1,
+            "tiktoken_version": "0.14.0",
+            "source_sha256": {
+              "nanochat/tokenizer.py": "28a5daae4093d4e37bb23411c52872d21a5536da33ec265fb3182522f5e10a75",
+              "tasks/common.py": "1e2202bc2ad1804e5505529a1429ed2159e02c2f719aa37075aa226cca549a4b",
+              "tasks/customjson.py": "9710cadfc5a7753343af7b6264132c2aa4593924cbc4b1e5b9fd9a8b1f74b408",
+              "tasks/registry.py": "e08dfaa8189bfd509bf4973c7a06abc01595f9e554ed078dcc8145d6a78b3877"
+            }
+          }
+        },
+        "status": "local_cache_verified"
+      },
+      "metamathqa": {
+        "content_tokens": 52850589,
+        "summary_file": "results/sft/sft_token_masses.json",
+        "identity": {
+          "cache_version": 1,
+          "source": "metamathqa",
+          "registry": "metamathqa",
+          "manifest_fingerprint": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579",
+          "train_sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202",
+          "train_conversations": 233209,
+          "tokenizer_sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+          "context_length": 1024,
+          "implementation": {
+            "counting_version": 1,
+            "tiktoken_version": "0.14.0",
+            "source_sha256": {
+              "nanochat/tokenizer.py": "28a5daae4093d4e37bb23411c52872d21a5536da33ec265fb3182522f5e10a75",
+              "tasks/common.py": "1e2202bc2ad1804e5505529a1429ed2159e02c2f719aa37075aa226cca549a4b",
+              "tasks/customjson.py": "9710cadfc5a7753343af7b6264132c2aa4593924cbc4b1e5b9fd9a8b1f74b408",
+              "tasks/registry.py": "e08dfaa8189bfd509bf4973c7a06abc01595f9e554ed078dcc8145d6a78b3877"
+            }
+          }
+        },
+        "status": "local_cache_verified"
+      },
+      "mbpp": {
+        "content_tokens": 71360,
+        "summary_file": "results/sft/sft_token_masses.json",
+        "identity": {
+          "cache_version": 1,
+          "source": "mbpp",
+          "registry": "mbpp",
+          "manifest_fingerprint": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+          "train_sha256": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f",
+          "train_conversations": 446,
+          "tokenizer_sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+          "context_length": 1024,
+          "implementation": {
+            "counting_version": 1,
+            "tiktoken_version": "0.14.0",
+            "source_sha256": {
+              "nanochat/tokenizer.py": "28a5daae4093d4e37bb23411c52872d21a5536da33ec265fb3182522f5e10a75",
+              "tasks/common.py": "1e2202bc2ad1804e5505529a1429ed2159e02c2f719aa37075aa226cca549a4b",
+              "tasks/customjson.py": "9710cadfc5a7753343af7b6264132c2aa4593924cbc4b1e5b9fd9a8b1f74b408",
+              "tasks/registry.py": "e08dfaa8189bfd509bf4973c7a06abc01595f9e554ed078dcc8145d6a78b3877"
+            }
+          }
+        },
+        "status": "local_cache_verified"
+      },
+      "magicoder_filtered": {
+        "content_tokens": 25647584,
+        "summary_file": "results/sft/sft_filtered_token_masses.json",
+        "identity": {
+          "cache_version": 1,
+          "context_length": 1024,
+          "implementation": {
+            "counting_version": 1,
+            "source_sha256": {
+              "nanochat/tokenizer.py": "28a5daae4093d4e37bb23411c52872d21a5536da33ec265fb3182522f5e10a75",
+              "tasks/common.py": "1e2202bc2ad1804e5505529a1429ed2159e02c2f719aa37075aa226cca549a4b",
+              "tasks/customjson.py": "9710cadfc5a7753343af7b6264132c2aa4593924cbc4b1e5b9fd9a8b1f74b408",
+              "tasks/registry.py": "e08dfaa8189bfd509bf4973c7a06abc01595f9e554ed078dcc8145d6a78b3877"
+            },
+            "tiktoken_version": "0.14.0"
+          },
+          "manifest_fingerprint": "8cae9c5628d222335e04700719c8a900a6cca19b46b513801fec6f9ac8f203db",
+          "registry": "magicoder",
+          "source": "magicoder_filtered",
+          "tokenizer_sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+          "train_conversations": 37648,
+          "train_sha256": "12b61846b8f7da7f82b231546b0bed511efa005dcde9444d12661ad0a99a0dfc"
+        },
+        "status": "local_cache_verified"
+      },
+      "smoltalk_filtered": {
+        "content_tokens": 322131095,
+        "summary_file": "results/sft/sft_filtered_token_masses.json",
+        "identity": {
+          "cache_version": 1,
+          "context_length": 1024,
+          "implementation": {
+            "counting_version": 1,
+            "source_sha256": {
+              "nanochat/tokenizer.py": "28a5daae4093d4e37bb23411c52872d21a5536da33ec265fb3182522f5e10a75",
+              "tasks/common.py": "1e2202bc2ad1804e5505529a1429ed2159e02c2f719aa37075aa226cca549a4b",
+              "tasks/customjson.py": "9710cadfc5a7753343af7b6264132c2aa4593924cbc4b1e5b9fd9a8b1f74b408",
+              "tasks/registry.py": "e08dfaa8189bfd509bf4973c7a06abc01595f9e554ed078dcc8145d6a78b3877"
+            },
+            "tiktoken_version": "0.14.0"
+          },
+          "manifest_fingerprint": "907d105219d17c03bc7230258893e6b147a501c8f2ae8492111d44b062aeafcd",
+          "registry": "smoltalk",
+          "source": "smoltalk_filtered",
+          "tokenizer_sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+          "train_conversations": 453427,
+          "train_sha256": "559331c4038da0e7226180b4ac85bccb3227d4c62433d05c063df5b9b4280019"
+        },
+        "status": "local_cache_verified"
+      }
+    }
+  },
+  "candidate_counts": {
+    "anchors": 5,
+    "proper_faces": 1406,
+    "fixed_gsm8k": 2160,
+    "fixed_mbpp": 2160,
+    "dirichlet_0.3": 20000,
+    "dirichlet_1": 20000,
+    "dirichlet_3": 20000
+  },
+  "parents": [
+    {
+      "parent_id": "joint_mixture-P-3-1-1-r01",
+      "p_id": "p-3-1-1",
+      "p": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "lattice_counts": [
+        3,
+        1,
+        1
+      ],
+      "tranche": "mandatory",
+      "repetition_index": 1,
+      "repeat_of": null,
+      "training_seed": 42,
+      "pure_source": false,
+      "exposure": {
+        "fineweb": {
+          "nominal_token_demand": 2279394508.7999997,
+          "prepared_content_tokens": null,
+          "nominal_passes": null,
+          "risk": "capacity_unknown"
+        },
+        "finemath": {
+          "nominal_token_demand": 759798169.6,
+          "prepared_content_tokens": null,
+          "nominal_passes": null,
+          "risk": "capacity_unknown"
+        },
+        "codeparrot": {
+          "nominal_token_demand": 759798169.6,
+          "prepared_content_tokens": null,
+          "nominal_passes": null,
+          "risk": "capacity_unknown"
+        }
+      }
+    }
+  ],
+  "sft_mixtures": [
+    {
+      "q_id": "q-678c85a48664281f039a",
+      "q_identity": [
+        "0",
+        "0.3",
+        "0.2",
+        "0",
+        "0.3",
+        "0.2"
+      ],
+      "q": [
+        0.0,
+        0.3,
+        0.2,
+        0.0,
+        0.3,
+        0.2
+      ],
+      "kind": "common",
+      "stratum": "anchor",
+      "anchor": "without_gsm8k_mbpp",
+      "exposure": {
+        "gsm8k": {
+          "requested_proportion": 0.0,
+          "nominal_equivalent_passes": 0.0,
+          "candidate_pool_weight": 0.0
+        },
+        "tinygsm": {
+          "requested_proportion": 0.3,
+          "nominal_equivalent_passes": 0.14134007556012632,
+          "candidate_pool_weight": 0.15562591327543207
+        },
+        "metamathqa": {
+          "requested_proportion": 0.2,
+          "nominal_equivalent_passes": 0.29363768869255175,
+          "candidate_pool_weight": 0.32331688867270714
+        },
+        "mbpp": {
+          "requested_proportion": 0.0,
+          "nominal_equivalent_passes": 0.0,
+          "candidate_pool_weight": 0.0
+        },
+        "magicoder_filtered": {
+          "requested_proportion": 0.3,
+          "nominal_equivalent_passes": 0.9076249521202464,
+          "candidate_pool_weight": 0.9993624350738065
+        },
+        "smoltalk_filtered": {
+          "requested_proportion": 0.2,
+          "nominal_equivalent_passes": 0.04817580494674071,
+          "candidate_pool_weight": 0.053045136794384905
+        }
+      }
+    },
+    {
+      "q_id": "q-fed8c4d60089b3db3088",
+      "q_identity": [
+        "0.005",
+        "0.245",
+        "0.2",
+        "0.001",
+        "0.249",
+        "0.3"
+      ],
+      "q": [
+        0.005,
+        0.245,
+        0.2,
+        0.001,
+        0.249,
+        0.3
+      ],
+      "kind": "common",
+      "stratum": "anchor",
+      "anchor": "low_gsm8k_mbpp",
+      "exposure": {
+        "gsm8k": {
+          "requested_proportion": 0.005,
+          "nominal_equivalent_passes": 0.3076726992140321,
+          "candidate_pool_weight": 0.33877047691779416
+        },
+        "tinygsm": {
+          "requested_proportion": 0.245,
+          "nominal_equivalent_passes": 0.11542772837410316,
+          "candidate_pool_weight": 0.12709449584160284
+        },
+        "metamathqa": {
+          "requested_proportion": 0.2,
+          "nominal_equivalent_passes": 0.29363768869255175,
+          "candidate_pool_weight": 0.32331688867270714
+        },
+        "mbpp": {
+          "requested_proportion": 0.001,
+          "nominal_equivalent_passes": 1.087368609865471,
+          "candidate_pool_weight": 1.197273542600897
+        },
+        "magicoder_filtered": {
+          "requested_proportion": 0.249,
+          "nominal_equivalent_passes": 0.7533287102598045,
+          "candidate_pool_weight": 0.8294708211112594
+        },
+        "smoltalk_filtered": {
+          "requested_proportion": 0.3,
+          "nominal_equivalent_passes": 0.07226370742011105,
+          "candidate_pool_weight": 0.07956770519157737
+        }
+      }
+    }
+  ],
+  "children": [
+    {
+      "experiment_id": "joint_mixture-P-3-1-1-r01-q-678c85a48664281f039a-r01",
+      "parent_id": "joint_mixture-P-3-1-1-r01",
+      "p_id": "p-3-1-1",
+      "q_id": "q-678c85a48664281f039a",
+      "q": [
+        0.0,
+        0.3,
+        0.2,
+        0.0,
+        0.3,
+        0.2
+      ],
+      "kind": "common",
+      "tranche": "mandatory",
+      "training_seed": 42,
+      "repeat_of": null,
+      "repetition_index": 1,
+      "extra_slot": null
+    },
+    {
+      "experiment_id": "joint_mixture-P-3-1-1-r01-q-fed8c4d60089b3db3088-r01",
+      "parent_id": "joint_mixture-P-3-1-1-r01",
+      "p_id": "p-3-1-1",
+      "q_id": "q-fed8c4d60089b3db3088",
+      "q": [
+        0.005,
+        0.245,
+        0.2,
+        0.001,
+        0.249,
+        0.3
+      ],
+      "kind": "common",
+      "tranche": "mandatory",
+      "training_seed": 42,
+      "repeat_of": null,
+      "repetition_index": 1,
+      "extra_slot": null
+    }
+  ],
+  "design_id": "smoke-23051b3a849b389e5f8d"
+}

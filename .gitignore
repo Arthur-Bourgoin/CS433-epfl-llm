@@ -25,6 +25,10 @@ results/sft/plots/*
 !results/mixture_optimization/
 results/mixture_optimization/*
 !results/mixture_optimization/stage1/
+!results/stage1_cluster/
+!results/stage1_pilots/
+results/stage1_pilots/**/.campaign.lock
+results/stage1_pilots/**/.runner.lock
 experiments/**/*.log
 experiments/**/outputs.jsonl
 experiments/**/slurm-*.out

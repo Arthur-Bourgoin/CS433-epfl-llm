@@ -1,0 +1,62 @@
+{
+  "architecture": {
+    "depth": 12,
+    "width": 768,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "context_length": 1024,
+    "window_pattern": "L"
+  },
+  "seed": 42,
+  "evaluation": {
+    "suite": "data/val",
+    "batch_size": 256,
+    "loss_sources": {
+      "fineweb": "fineweb_joint8",
+      "finemath": "finemath_joint34",
+      "codeparrot": "codeparrot_joint10"
+    },
+    "loss_tokens_per_source": 524288,
+    "loss_device_batch_size": 4
+  },
+  "runtime": {
+    "partition": "champollion",
+    "num_gpus": 8,
+    "time_limit": "04:00:00"
+  },
+  "rl": {
+    "enabled": false
+  },
+  "experiment_id": "joint_mixture-94ba2cdaac6cd28a2c15-a01",
+  "mode": "pretrain",
+  "keep_pretraining_checkpoint": true,
+  "keep_sft_checkpoint": true,
+  "output_tag": "joint_mixture-94ba2cdaac6cd28a2c15-a01",
+  "pretraining": {
+    "iterations": 7246,
+    "batch_tokens": 524288,
+    "device_batch_size": 16,
+    "optimization": {
+      "embedding_lr": 0.3,
+      "unembedding_lr": 0.008,
+      "matrix_lr": 0.02,
+      "scalar_lr": 0.5,
+      "weight_decay": 0.28,
+      "warmup_steps": 40,
+      "warmdown_ratio": 0.65,
+      "final_lr_frac": 0.05
+    },
+    "eval_every": 1000,
+    "eval_tokens": 524288,
+    "save_every": -1,
+    "batch_size": 512,
+    "gradient_accumulation_steps": 4,
+    "planned_tokens": 3798990848,
+    "planned_flops": 2939855997084106752,
+    "mixture": {
+      "fineweb_joint8": 0.2,
+      "finemath_joint34": 0.6,
+      "codeparrot_joint10": 0.2
+    }
+  }
+}
