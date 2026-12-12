@@ -32,6 +32,23 @@ def write_json(path, value):
     temporary.replace(path)
 
 
+def checkpoint_tag_lock(base, tag):
+    directory = base / "experiment_runner" / "locks"
+    directory.mkdir(parents=True, exist_ok=True)
+    return FileLock(str(directory / f"{safe_name(tag)}.lock"), timeout=0)
+
+
+def archive_checkpoint_metadata(checkpoint, directory, stage):
+    """Keep the saved metadata and completion marker outside any pruned payload."""
+    checkpoint.verify_unchanged()
+    archive = directory / "checkpoint_metadata" / stage
+    archive.mkdir(parents=True, exist_ok=True)
+    for pattern in ("meta_*.json", "runner_*.json"):
+        for path in checkpoint.directory.glob(pattern):
+            shutil.copy2(path, archive / path.name)
+    return archive
+
+
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
@@ -260,12 +277,7 @@ class Experiment:
             return
         # Preserve every saved step's metadata and completion record before deleting any payloads.
         for name, checkpoint in candidates:
-            checkpoint.verify_unchanged()
-            archive = self.directory / "checkpoint_metadata" / name
-            archive.mkdir(parents=True)
-            for pattern in ("meta_*.json", "runner_*.json"):
-                for path in checkpoint.directory.glob(pattern):
-                    shutil.copy2(path, archive / path.name)
+            archive = archive_checkpoint_metadata(checkpoint, self.directory, name)
             self.result["checkpoint_retention"][name]["metadata_archive"] = str(archive)
         self.save()
         for name, checkpoint in candidates:
@@ -599,10 +611,13 @@ def run_experiment(config_path, base, *, dry_run=False):
     # Trainers write into the canonical checkpoint roots, so claim a lock before checking.
     checkpoint_roots = [CHECKPOINT_DIRS["base" if name == "pretraining" else "sft"]
                         for name in MODE_STAGES[mode]]
-    lock_dir = base / "experiment_runner" / "locks"
-    lock_dir.mkdir(parents=True, exist_ok=True)
-    tag_lock = FileLock(str(lock_dir / f"{tag}.lock"), timeout=0) if checkpoint_roots else None
+    # A standalone runner evaluation must pin an SFT input against campaign cleanup.
+    eval_sft = mode == "eval" and reused.source == "sft"
+    lock_tag = reused.tag if eval_sft else tag if checkpoint_roots else None
+    tag_lock = checkpoint_tag_lock(base, lock_tag) if lock_tag else None
     with FileLock(str(directory / ".runner.lock"), timeout=0), tag_lock or nullcontext():
+        if eval_sft:
+            reused.verify_unchanged()
         for name in ARTIFACTS:
             path = directory / name
             temporary = path.with_suffix(path.suffix + ".tmp")

@@ -1,0 +1,46 @@
+{
+  "campaign_id": "joint_mixture",
+  "design_seed": 4332026,
+  "reference_config": "experiments/mixture_variance/V01/config.json",
+  "pretraining_resolution": 5,
+  "pretraining_repetition_points": [[0.6, 0.2, 0.2], [0.2, 0.6, 0.2], [0.2, 0.2, 0.6]],
+  "sampling": {
+    "alphas": [0.3, 1, 3],
+    "draws_per_alpha": 20000,
+    "face_draws_per_support": 24,
+    "draws_per_level_per_alpha": 80,
+    "fixed_levels": {
+      "gsm8k": [0, 0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5],
+      "mbpp": [0, 0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5]
+    }
+  },
+  "common_count": 20,
+  "anchors": [
+    {"name": "balanced", "q": [0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666]},
+    {"name": "math_oriented", "q": [0.025, 0.35, 0.4, 0.005, 0.07, 0.15]},
+    {"name": "code_oriented", "q": [0.015, 0.08, 0.08, 0.02, 0.65, 0.155]},
+    {"name": "without_gsm8k_mbpp", "q": [0, 0.30, 0.20, 0, 0.30, 0.20]},
+    {"name": "low_gsm8k_mbpp", "q": [0.005, 0.245, 0.20, 0.001, 0.249, 0.30]}
+  ],
+  "common_strata": [
+    {"name": "mbpp_low", "source": "mbpp", "levels": [0.001, 0.005, 0.01, 0.02], "maximum_component": 0.70, "count": 1},
+    {"name": "gsm8k_low", "source": "gsm8k", "levels": [0.001, 0.005, 0.01, 0.02], "maximum_component": 0.70, "count": 1},
+    {"name": "interior", "minimum_component": 0.05, "count": 4},
+    {"name": "broad_face", "minimum_zeros": 1, "maximum_component": 0.85, "count": 3}
+  ],
+  "extra_per_parent": 10,
+  "mandatory_extra_per_parent": 5,
+  "extra_strata": [
+    {"name": "vertices", "minimum_zeros": 5, "count": 6},
+    {"name": "mbpp_low", "source": "mbpp", "levels": [0.001, 0.005, 0.01, 0.02], "count": 4},
+    {"name": "gsm8k_low", "source": "gsm8k", "levels": [0.001, 0.005, 0.01, 0.02], "count": 4},
+    {"name": "interior", "minimum_component": 0.035, "count": 32}
+  ],
+  "repeat_common_anchors": ["balanced", "low_gsm8k_mbpp"],
+  "runtime_scenarios": {
+    "concurrent_jobs": 10,
+    "pretraining_minutes": 120,
+    "optimistic_sft_evaluation_minutes": 3.5,
+    "measured_sft_evaluation_minutes": 10.4
+  }
+}

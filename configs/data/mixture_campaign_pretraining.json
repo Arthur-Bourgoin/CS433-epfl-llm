@@ -1,0 +1,7 @@
+{
+  "pretrain": {
+    "fineweb_joint8": {"registry": "fineweb", "num_shards": 8},
+    "finemath_joint34": {"registry": "finemath", "num_shards": 34},
+    "codeparrot_joint10": {"registry": "codeparrot", "num_shards": 10}
+  }
+}

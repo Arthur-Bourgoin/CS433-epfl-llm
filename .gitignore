@@ -22,6 +22,9 @@ results/sft/*
 !results/sft/plots/
 results/sft/plots/*
 !results/sft/plots/*.png
+!results/mixture_optimization/
+results/mixture_optimization/*
+!results/mixture_optimization/stage1/
 experiments/**/*.log
 experiments/**/outputs.jsonl
 experiments/**/slurm-*.out
@@ -42,3 +45,4 @@ submission*/
 .env
 .DS_Store
 .pytest_cache/
+/experiments/campaign_*/
