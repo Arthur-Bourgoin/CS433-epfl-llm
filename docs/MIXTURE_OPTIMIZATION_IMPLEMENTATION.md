@@ -156,3 +156,72 @@ The smoke campaign has a separate identity and four-update horizons, with two ch
 Local checks used the actual accepted manifest and runner templates, mocked Slurm replies, synthetic completion and scoring artifacts, and the six existing local SFT caches. All 24 parent and 768 child configs passed the original runner's CPU planning path, using synthetic completion records and eight optimizer shard fixtures for the 24 child dependencies. Local production preflight reported the three missing pretraining aliases and stopped before querying Slurm. I ran `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -p test_mixture_campaign.py -v` and the full `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v`. The latter passed 52 tests, including 13 Task B tests, and skipped two opt-in Gloo tests. Actual cluster allocation and GPU execution remain open. See the runbook for measured pilot acceptance criteria.
 
 The retention and concurrency update adds six CPU tests covering simultaneous completion, archived observations and accounting, replacement of an earlier leader, interrupted cleanup, active and queued checkpoint reuse, incomplete artifacts, evaluation recovery, keep-all and a limit change during the controller loop. The focused campaign suite passes 19 tests. The full suite passes 58, with two opt-in Gloo tests skipped. The read-only production pilot plan reports 204 GiB at the default cap, and the accepted manifest still matches its SHA-256 above. Validate real shared-filesystem locking, Slurm polling, bundle sizes and quotas during the cluster pilots.
+
+## Task C — Statistical analysis and Bayesian regression
+
+### Progress
+
+The CPU implementation and independent mathematical checks are complete. The remaining empirical check is fitting and reviewing the first compatible production export. Task D can consume the versioned model artifact once an observation snapshot has been reviewed.
+
+### Inputs and analysis
+
+The CPU entry point is [fit_mixture_model.py](../scripts/fit_mixture_model.py). It reads the production `observations.json` emitted by Task B, including partial snapshots. It checks the accepted manifest bytes, score units, source order, recipe, execution and checkpoint lineage, exact Stage 1 assignments, and benchmark fields. It groups by physical parent attempt. Scores from recovered evaluation attempts remain associated with their original trained weights. Repeated evaluations of the same training weights are excluded. Pruned SFT weights remain usable as observations. Invalid records and Task B exclusions appear in `diagnostics.json`.
+
+A Task B `campaign.json` with its manifest and extension snapshots provides independent checks of frozen fingerprints and registered later rounds. Pass it with `--campaign-state`. An observations-only export can use `--data-id` to pin the frozen data identity. Without either input the loader requires one compatible data identity and trusts the exporter for frozen provenance and unobserved adaptive assignments. It checks all detectable collisions and links. Stage 1 repeat relations can be checked even when the original score is absent. Requested shares enter the model. Exposure comparisons retain the reported realized content and supervision as diagnostics, with missing values separate from measured zero. Supervised-target shares and requested content shares have different denominators.
+
+### Model, comparisons and limitations
+
+See [mathematical verification](MIXTURE_MODEL_VERIFICATION.md) for the analytical covariance and posterior, conditional parent derivation, estimators and independent test references. Per fold, reuse only the training rows for standardization, repeat-based variance estimation and fitted parent effects. The fixed intercept prior is centered at 50 pp with SD 30 pp. The two standardized priors use SDs of (4, 2, 1) and (2, 1, 0.5) pp for linear, within-stage quadratic and cross-stage coefficients. The centered intercept corresponds to typical training features. The user can set explicit alternative values. Hyperparameters are provisional.
+
+The default comparison uses five deterministic balanced folds each for held-out p identities, physical parents and q identities. Greedy assignment balances fold row counts with seeded group tie-breaking. Keeping q together also keeps repeats in the same partition. The p and parent holdouts evaluate population point predictions with fresh-run intervals. The q holdout also reports conditional results for parents represented in the training fold and a coverage summary using the appropriate interval for each test row. Model selection uses equal-weight mean RMSE across available schemes using population point predictions. It selects the simplest class within 0.10 pp of the best mean RMSE, then the best evaluated prior for that class. A user-specified class selects its own prior by CV if applicable. When no scheme is available, auto mode fits the linear model with the first configured prior and reports that comparison was unavailable. Low rank and sparse support should temper reliance on the fit. CV used here is model-selection evidence and does not provide an independent final accuracy estimate.
+
+The report separates observed best runs and retained checkpoint candidates from estimated population performance. It gives separate descriptive summaries for each subset score and domain loss, alongside out-of-fold errors, interval calibration, rankings, residuals, and fixed-variance sensitivity at observed mixtures. The primary objective is overall validation score. A fitted quadratic peak and its uncertainty do not establish an optimum for real training.
+
+### Commands and artifacts
+
+Use a fresh output directory for each snapshot or fit. The normal command compares all three model classes and applies the selection rule.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.fit_mixture_model \
+  --observations experiments/campaign_joint_mixture/observations.json \
+  --campaign-state experiments/campaign_joint_mixture/campaign.json \
+  --output results/mixture_optimization/task_c_round0
+
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.fit_mixture_model \
+  --observations experiments/campaign_joint_mixture/observations.json \
+  --model joint --prior regular --variance-mode fixed \
+  --parent-variance 0.245 --child-variance 0.538 --folds 5 \
+  --output results/mixture_optimization/task_c_joint_fixed
+
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.fit_mixture_model \
+  --synthetic --output /tmp/cs433-task-c-demo --no-plots
+
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -p test_mixture_model.py -v
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v
+```
+
+`model.json` is transparent versioned JSON with a model content hash and the SHA-256 of the raw observation snapshot. It stores source order and provenance, feature names, centers/scales, the selected prior, fitted variances, mean and covariance, and each physical parent's p, n, a, h and τ². `diagnostics.json` stores fold metrics, variance evidence, design diagnostics, exclusions and coverage. `out_of_fold.json` stores row predictions for the selected fit configuration. `report.md` summarizes the fit and links `validation.png` when grouped predictions and the existing Matplotlib development dependency are available. An empty compatible snapshot saves exclusions and exits without a model.
+
+Task D can load the fitted artifact without importing the CLI. This example applies a single posterior sample to every candidate and leaves proposal generation to Task D.
+
+```python
+import numpy as np
+from mixture_optimization.regression import MixtureModel
+
+model = MixtureModel.load("results/mixture_optimization/task_c_round0/model.json")
+phi = model.transform(p_batch, q_batch)
+mean_pp, var_pp2 = model.predict(p_batch, q_batch, mode="population")
+score_draw = model.sample_coefficients(np.random.default_rng(433))[0]
+draw_pp = model.evaluate_coefficients(p_batch, q_batch, score_draw)
+parent_mean_pp, parent_run_var_pp2 = model.predict(
+    actual_p, q_batch, mode="parent_run", parent_attempt_id=physical_parent_id
+)
+```
+
+The API accepts matched N×3 and N×6 arrays, or broadcasts a single p or q. Predictions return one-dimensional arrays and never clip scores. Use `parent_mean` for posterior uncertainty about expected performance on an existing parent and `parent_run` for one new SFT run on it. `parent_effect` also exposes its posterior mean, variance and coefficient cross-covariance. Model and observation identities and fitted variances are available on the loaded object.
+
+### Local verification
+
+The focused suite passed all 18 Task C tests. The full suite passed 76 tests with two pre-existing opt-in Gloo tests skipped. The default synthetic demonstration consumes 768 observations on the accepted assignment geometry. The interacting synthetic target selected the joint model with the strong prior, with mean grouped RMSE 0.934 pp and full GLS feature rank 36/36. The matched estimates use 48 child degrees of freedom and 3 parent degrees of freedom. The no-plot CLI run took 3.44 s with approximately 80 MiB peak RSS on the local CPU using one BLAS thread. The Matplotlib figure was also rendered in a local plotting environment. No real campaign observations, training datasets or GPU jobs were used. Real model adequacy, common-noise assumptions, variance settings and selection tolerance need review after compatible results arrive.
+
+For an independent audit, share `MIXTURE_MODEL_VERIFICATION.md`, `regression.py`, `observations.py`, `variance.py`, `validation.py` and `test_mixture_model.py`, along with the labeled synthetic `report.md` and `diagnostics.json` if useful.
