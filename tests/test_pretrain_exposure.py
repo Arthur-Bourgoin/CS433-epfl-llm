@@ -78,8 +78,10 @@ def fetch(loader, module, rank, world):
     return x.clone(), y.clone(), state, packed
 
 
-def make_loader(mixture, tokenizer, exposure=None, *, resume=None, module=dataloader):
+def make_loader(mixture, tokenizer, exposure=None, *, resume=None, module=dataloader, scheduling_mode=None):
     kwargs = {} if exposure is None else {"exposure": exposure}
+    if scheduling_mode is not None:
+        kwargs["scheduling_mode"] = scheduling_mode
     return module.tokenizing_distributed_data_loader_with_state_bos_bestfit(
         tokenizer, B, T, "train", mixture, tokenizer_batch_size=2, device="cpu",
         buffer_size=3, resume_state_dict=resume, **kwargs,
@@ -102,12 +104,13 @@ def trace(documents):
     return [(doc.source, doc.key, doc.full_length, list(doc)) for doc in documents]
 
 
-def gloo_worker(rank, init_method):
+def gloo_worker(rank, init_method, mode):
     dist.init_process_group("gloo", init_method=init_method, rank=rank, world_size=2)
     try:
         mixture = load_mixture(MIXTURE)
         exposure = PretrainExposure(mixture, B, T)
-        loader = make_loader(mixture, FixtureTokenizer(), exposure)
+        loader = make_loader(mixture, FixtureTokenizer(), exposure, scheduling_mode=mode)
+        capped = mode == "capped_crop_compensated"
         batch = fetch(loader, dataloader, rank, 2)
         direct = torch.zeros((2, 2), dtype=torch.int64)
         for step in (1, 2):
@@ -120,11 +123,19 @@ def gloo_worker(rank, init_method):
             expected = direct.clone()
             dist.all_reduce(expected)
             result = exposure.checkpoint_stats(device="cpu", ddp=True, step=step,
-                                               global_batch_size=2 * B * ACCUMULATION)
+                                               global_batch_size=2 * B * ACCUMULATION, report_capped_buffer=capped)
             assert result["generated_rank_microbatches"] == 2 * (step * ACCUMULATION + 1)
             actual = [[row["executed_input_tokens"], row["executed_target_tokens"]]
                       for row in result["sources"].values()]
             assert actual == expected.tolist()
+            if capped:
+                state = batch[2]
+                credit = torch.tensor([[state["capped_buffered_tokens"][name], state["effective_tokens"][name]]
+                                       for name, _ in mixture])
+                dist.all_reduce(credit)
+                assert [[row["capped_buffered_tokens"], row["capped_effective_tokens"]]
+                        for row in result["sources"].values()] == credit.tolist()
+                assert result["unused_prefetched_rank_microbatches"] == 2
     finally:
         dist.destroy_process_group()
 
@@ -234,6 +245,8 @@ class PretrainExposureTests(unittest.TestCase):
 
     @unittest.skipUnless(os.environ.get("CS433_TEST_GLOO") == "1", "requires local Gloo sockets")
     def test_two_rank_gloo(self):
-        torch.multiprocessing.start_processes(
-            gloo_worker, args=((Path(self.root) / "rendezvous").as_uri(),), nprocs=2, start_method="fork",
-        )
+        for mode in ("fetched", "capped_crop_compensated"):
+            with self.subTest(mode=mode):
+                torch.multiprocessing.start_processes(
+                    gloo_worker, args=((Path(self.root) / mode).as_uri(), mode), nprocs=2, start_method="fork",
+                )

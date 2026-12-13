@@ -133,6 +133,12 @@ def plan(config, checkpoint=None):
     added = 0
     for name in stages:
         stage = config[name]
+        if name == "pretraining":
+            from nanochat.dataloader import FETCHED_SCHEDULING_MODE, SCHEDULING_MODES
+
+            scheduling_mode = stage.setdefault("scheduling_mode", FETCHED_SCHEDULING_MODE)
+            if scheduling_mode not in SCHEDULING_MODES:
+                raise ValueError(f"Unsupported pretraining.scheduling_mode: {scheduling_mode!r}")
         positive_int(stage["iterations"], f"{name}.iterations")
         tokens = positive_int(stage["batch_tokens"], f"{name}.batch_tokens")
         micro = positive_int(stage["device_batch_size"], f"{name}.device_batch_size")
@@ -196,6 +202,7 @@ def training_command(config, stage_name, tag, parent=None):
         module = "scripts.base_train"
         values.update(depth=arch["depth"], aspect_ratio=arch["aspect_ratio"], head_dim=arch["head_dim"],
                       window_pattern=arch["window_pattern"], model_tag=tag, sample_every=-1,
+                      scheduling_mode=stage["scheduling_mode"],
                       mixture=",".join(f"{s}:{w}" for s, w in stage["mixture"].items() if w > 0))
         if stage.get("fp8"):
             extra.append("--fp8")
@@ -261,6 +268,8 @@ class Experiment:
                            "sft_repetition_weights": config.get("sft", {}).get("mixture")},
                        "stages": {}, "checkpoint_retention": {},
                        "runtime": {"num_gpus": self.world, "started_at": timestamp()}}
+        if "pretraining" in MODE_STAGES[self.mode]:
+            self.result["pretraining_scheduling_mode"] = config["pretraining"]["scheduling_mode"]
 
     def save(self):
         write_json(self.directory / "results.json", self.result)

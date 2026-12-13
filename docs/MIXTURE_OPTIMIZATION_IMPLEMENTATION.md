@@ -6,13 +6,15 @@ The generated design has **21 distinct pretraining mixtures, 24 independent pare
 
 ### Generate and inspect
 
-From the repository root, an environment with PyTorch, NumPy and the existing Matplotlib development dependency can run:
+From the repository root, an environment with PyTorch, NumPy and the existing Matplotlib development dependency can generate a fresh design:
 
 ```bash
 python -m scripts.generate_mixture_design
 ```
 
-The project's Python 3.10 virtual environment had the planner and NumPy 2.2.6. System Python 3.12 had Matplotlib. The default artifacts were generated with:
+New designs default to the separate `results/mixture_optimization/stage1_capped` directory and record capped compensation in their recipe identity. An explicit scheduler in the reference config overrides this default. The accepted Stage 1 archive below retains its fetched scheduler and original hash. The existing campaign deployment command still accepts only that frozen manifest.
+
+The project's Python 3.10 virtual environment had the planner and NumPy 2.2.6. System Python 3.12 had Matplotlib. Generate a fresh design without plots or redraw the accepted archive's existing figures with:
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.generate_mixture_design --no-plots

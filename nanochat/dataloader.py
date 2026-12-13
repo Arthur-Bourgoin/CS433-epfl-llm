@@ -22,6 +22,20 @@ import pyarrow.parquet as pq
 from nanochat.common import get_dist_info
 from nanochat.dataset import list_parquet_files
 
+FETCHED_SCHEDULING_MODE = "fetched"
+DEFAULT_PRETRAIN_SCHEDULING_MODE = "capped_crop_compensated"
+SCHEDULING_MODES = (FETCHED_SCHEDULING_MODE, "crop_compensated", DEFAULT_PRETRAIN_SCHEDULING_MODE)
+COMPENSATED_RESUME_ERROR = "Crop-compensated loader resume is unsupported; start a fresh loader"
+
+
+def pretraining_scheduling_mode(requested, *, resuming):
+    if requested is None:
+        return FETCHED_SCHEDULING_MODE if resuming else DEFAULT_PRETRAIN_SCHEDULING_MODE
+    if resuming and requested != FETCHED_SCHEDULING_MODE:
+        raise ValueError(COMPENSATED_RESUME_ERROR)
+    return requested
+
+
 def _source_batches(name, split, resume_state, tokenizer_batch_size):
     """
     Infinite iterator over document batches of a single source.
@@ -66,7 +80,7 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
     tokenizer, B, T, split, mixture,
     tokenizer_threads=4, tokenizer_batch_size=128,
     device="cuda", resume_state_dict=None,
-    buffer_size=1000, exposure=None
+    buffer_size=1000, exposure=None, scheduling_mode=FETCHED_SCHEDULING_MODE
 ):
     """
     BOS-aligned dataloader with Best-Fit Cropping over a mixture of sources.
@@ -79,13 +93,29 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
     2. Repeat until no doc fits
     3. When nothing fits, crop a doc to fill remaining space exactly
 
-    Yields (inputs, targets, state_dict); state_dict can be passed back as resume_state_dict.
+    Yields (inputs, targets, state_dict). The fetched mode accepts its saved state as a resume cursor.
     A training exposure tracker receives one pending batch per yield. The caller
     must mark that batch executed before advancing this iterator.
+
+    Crop compensation uses retained positions plus outstanding buffer credit
+    for source selection. The capped mode limits each buffered document's
+    credit to T+1 while keeping its full length for packing. Both compensated
+    modes need a fresh loader because the resume cursor does not restore the
+    outstanding buffer or the complete scheduling counters.
     """
     assert split in ["train", "val"], "split must be 'train' or 'val'"
     if exposure is not None and split != "train":
         raise ValueError("Pretraining exposure is collected only for the training loader")
+    if scheduling_mode not in SCHEDULING_MODES:
+        raise ValueError(f"Unknown mixture scheduling mode: {scheduling_mode}")
+    compensate = scheduling_mode != "fetched"
+    capped = scheduling_mode == "capped_crop_compensated"
+    if resume_state_dict is not None and (compensate or resume_state_dict.get("scheduling_mode", "fetched") != "fetched"):
+        raise ValueError(COMPENSATED_RESUME_ERROR)
+    if compensate:
+        mixture = [(name, weight) for name, weight in mixture if weight > 0]
+        if not mixture:
+            raise ValueError("Crop compensation requires a positive-weight source")
     if split == "val":
         mixture = [(name, w) for name, w in mixture if list_parquet_files(name, "val")]
         assert mixture, "None of the sources in the mixture has validation files"
@@ -101,22 +131,44 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
         source_tokens.update({k: v for k, v in resume_state_dict["tokens"].items() if k in source_tokens})
     bos_token = tokenizer.get_bos_token_id()
     doc_buffer = []
-    if exposure is not None:
+    track_sources = compensate or exposure is not None
+    if track_sources:
+        source_ids = exposure.source_ids if exposure is not None else {name: i for i, (name, _) in enumerate(mixture)}
         buffered_sources = []
+    if capped:
+        effective_tokens = [0] * len(source_ids)
+        capped_buffered_tokens = [0] * len(source_ids)
+    elif compensate:
+        discarded_tokens = [0] * len(source_ids)
+    if exposure is not None:
         exposure.bind_buffer(doc_buffer, buffered_sources)
 
     def refill_buffer():
         # pick the source that is most behind its target share of tokens
-        total_tokens = sum(source_tokens.values())
-        name = max(mixture, key=lambda nw: nw[1] * (total_tokens + 1) - source_tokens[nw[0]])[0]
+        if capped:
+            effective_total = sum(effective_tokens)
+            name = max(mixture, key=lambda nw: nw[1] * (effective_total + 1) - effective_tokens[source_ids[nw[0]]])[0]
+        elif compensate:
+            total_tokens = sum(source_tokens.values())
+            effective_total = total_tokens - sum(discarded_tokens)
+            name = max(mixture, key=lambda nw: nw[1] * (effective_total + 1)
+                       - (source_tokens[nw[0]] - discarded_tokens[source_ids[nw[0]]]))[0]
+        else:
+            total_tokens = sum(source_tokens.values())
+            name = max(mixture, key=lambda nw: nw[1] * (total_tokens + 1) - source_tokens[nw[0]])[0]
         doc_batch, source_states[name] = next(iterators[name])
         token_lists = tokenizer.encode(doc_batch, prepend=bos_token, num_threads=tokenizer_threads)
         for tokens in token_lists:
             doc_buffer.append(tokens)
             source_tokens[name] += len(tokens)
-        if exposure is not None:
-            source = exposure.source_ids[name]
+        if track_sources:
+            source = source_ids[name]
             buffered_sources.extend([source] * len(token_lists))
+            if capped:
+                credit = sum(min(len(tokens), row_capacity) for tokens in token_lists)
+                effective_tokens[source] += credit
+                capped_buffered_tokens[source] += credit
+        if exposure is not None:
             exposure.fetched(source, token_lists)
 
     # Pre-allocate buffers once: layout is [inputs (B*T) | targets (B*T)]
@@ -154,17 +206,30 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
                     doc = doc_buffer.pop(best_idx)
                     doc_len = len(doc)
                     row_buffer[row_idx, pos:pos + doc_len] = torch.tensor(doc, dtype=torch.long)
-                    if exposure is not None:
-                        exposure.packed(batch_counts, buffered_sources.pop(best_idx), pos, doc_len, 0)
+                    if track_sources:
+                        source = buffered_sources.pop(best_idx)
+                        if capped:
+                            # The entire credit transfers from buffer to retained positions.
+                            capped_buffered_tokens[source] -= doc_len
+                        if exposure is not None:
+                            exposure.packed(batch_counts, source, pos, doc_len, 0)
                     pos += doc_len
                 else:
                     # No doc fits - crop shortest in buffer to fill remaining and minimize waste
                     shortest_idx = min(range(len(doc_buffer)), key=lambda i: len(doc_buffer[i]))
                     doc = doc_buffer.pop(shortest_idx)
                     row_buffer[row_idx, pos:pos + remaining] = torch.tensor(doc[:remaining], dtype=torch.long)
+                    if track_sources:
+                        source = buffered_sources.pop(shortest_idx)
+                        discarded = len(doc) - remaining
+                        if capped:
+                            credit = min(len(doc), row_capacity)
+                            effective_tokens[source] -= credit - remaining
+                            capped_buffered_tokens[source] -= credit
+                        elif compensate:
+                            discarded_tokens[source] += discarded
                     if exposure is not None:
-                        exposure.packed(batch_counts, buffered_sources.pop(shortest_idx),
-                                        pos, remaining, len(doc) - remaining)
+                        exposure.packed(batch_counts, source, pos, remaining, discarded)
                     pos += remaining
 
         # Copy to pinned CPU buffer, then single HtoD transfer
@@ -175,6 +240,11 @@ def tokenizing_distributed_data_loader_with_state_bos_bestfit(
             "sources": {name: dict(s) for name, s in source_states.items()},
             "tokens": dict(source_tokens),
         }
+        if compensate:
+            state_dict["scheduling_mode"] = scheduling_mode
+        if capped:
+            state_dict["effective_tokens"] = {name: effective_tokens[source_ids[name]] for name, _ in mixture}
+            state_dict["capped_buffered_tokens"] = {name: capped_buffered_tokens[source_ids[name]] for name, _ in mixture}
 
         # Single HtoD copy into persistent GPU buffer and yield
         gpu_buffer.copy_(cpu_buffer, non_blocking=use_cuda)

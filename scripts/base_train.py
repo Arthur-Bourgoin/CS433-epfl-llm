@@ -35,7 +35,11 @@ import torch
 import torch.distributed as dist
 
 from nanochat.gpt import GPT, GPTConfig, Linear
-from nanochat.dataloader import tokenizing_distributed_data_loader_bos_bestfit, tokenizing_distributed_data_loader_with_state_bos_bestfit
+from nanochat.dataloader import (
+    DEFAULT_PRETRAIN_SCHEDULING_MODE, FETCHED_SCHEDULING_MODE, SCHEDULING_MODES,
+    pretraining_scheduling_mode, tokenizing_distributed_data_loader_bos_bestfit,
+    tokenizing_distributed_data_loader_with_state_bos_bestfit,
+)
 from nanochat.dataset import load_mixture, format_mixture
 from nanochat.pretrain_exposure import PretrainExposure
 from nanochat.compute import new_ledger, ledger_from_meta, ledger_add_stage, TOTAL_BUDGET_FLOPS
@@ -60,6 +64,9 @@ parser.add_argument("--fp8", action="store_true", help="enable FP8 training (req
 parser.add_argument("--fp8-recipe", type=str, default="tensorwise", choices=["rowwise", "tensorwise"], help="FP8 scaling recipe: tensorwise (faster, recommended) or rowwise (more accurate but slower)")
 # Data
 parser.add_argument("--mixture", type=str, default="configs/mixtures/baseline.json", help="data mixture: json file, inline json, or 'source:weight,...'")
+parser.add_argument("--scheduling-mode", choices=SCHEDULING_MODES,
+                    help=f"pretraining mixture refill scheduler (fresh default: {DEFAULT_PRETRAIN_SCHEDULING_MODE}; "
+                         f"resume default: {FETCHED_SCHEDULING_MODE})")
 # Model architecture
 parser.add_argument("--depth", type=int, default=12, help="depth of the Transformer model")
 parser.add_argument("--aspect-ratio", type=int, default=64, help="model_dim = depth * aspect_ratio")
@@ -90,6 +97,11 @@ parser.add_argument("--save-every", type=int, default=-1, help="save checkpoints
 # Output
 parser.add_argument("--model-tag", type=str, default=None, help="override model tag for checkpoint directory name")
 args = parser.parse_args()
+resuming = args.resume_from_step != -1
+try:
+    args.scheduling_mode = pretraining_scheduling_mode(args.scheduling_mode, resuming=resuming)
+except ValueError as error:
+    parser.error(str(error))
 user_config = vars(args).copy()  # for logging
 # -----------------------------------------------------------------------------
 # Compute init and wandb logging
@@ -187,7 +199,6 @@ parent_ledger = ledger_from_meta(init_meta) if init_meta is not None else new_le
 # If we are resuming, overwrite the model parameters with those of the checkpoint
 output_dirname = args.model_tag if args.model_tag else f"d{args.depth}" # e.g. d12
 checkpoint_dir = os.path.join(base_dir, "base_checkpoints", output_dirname)
-resuming = args.resume_from_step != -1
 if resuming:
     print0(f"Resuming optimization from step {args.resume_from_step}")
     model_data, optimizer_data, meta_data = load_checkpoint(checkpoint_dir, args.resume_from_step, device, load_optimizer=True, rank=ddp_rank)
@@ -370,8 +381,14 @@ exposure = PretrainExposure(mixture, args.device_batch_size, args.max_seq_len,
                             resumed_from_step=meta_data["step"] if resuming else None)
 if resuming:
     print0(f"Pretraining exposure covers this resumed session from checkpoint step {meta_data['step']}.")
-train_loader = tokenizing_distributed_data_loader_with_state_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="train", mixture=mixture, device=device, resume_state_dict=dataloader_resume_state_dict, exposure=exposure)
-build_val_loader = lambda: tokenizing_distributed_data_loader_bos_bestfit(tokenizer, args.device_batch_size, args.max_seq_len, split="val", mixture=mixture, device=device)
+train_loader = tokenizing_distributed_data_loader_with_state_bos_bestfit(
+    tokenizer, args.device_batch_size, args.max_seq_len, split="train", mixture=mixture, device=device,
+    resume_state_dict=dataloader_resume_state_dict, exposure=exposure, scheduling_mode=args.scheduling_mode,
+)
+build_val_loader = lambda: tokenizing_distributed_data_loader_bos_bestfit(
+    tokenizer, args.device_batch_size, args.max_seq_len, split="val", mixture=mixture, device=device,
+    scheduling_mode=FETCHED_SCHEDULING_MODE,
+)
 x, y, dataloader_state_dict = next(train_loader) # kick off load of the very first batch of data
 
 # -----------------------------------------------------------------------------
@@ -494,7 +511,10 @@ while True:
                                   run=args.run, model_tag=output_dirname, step=step, tokens=total_batch_size * step,
                                   mixture=dict(mixture), init_from=args.init_from,
                                   data={"pretrain": fingerprints([name for name, _ in mixture], "pretrain")})
-        exposure_stats = exposure.checkpoint_stats(device=device, ddp=ddp, step=step, global_batch_size=batch_size)
+        exposure_stats = exposure.checkpoint_stats(
+            device=device, ddp=ddp, step=step, global_batch_size=batch_size,
+            report_capped_buffer=args.scheduling_mode == "capped_crop_compensated",
+        )
         if master_process:
             def percentage(value):
                 return f"{value:.2%}" if value is not None else "n/a"

@@ -33,12 +33,18 @@ def digest(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
-def reference_recipe(path):
+def reference_recipe(path, *, default_scheduling_mode=None):
+    """Resolve a new recipe or reproduce the original shape of a frozen recipe."""
     from scripts.evaluate import OFFICIAL_CONFIG, SOLVER
     from scripts.run_experiment import plan
 
     original = read_json(ROOT / path)
-    recipe = plan(copy.deepcopy(original))
+    config = copy.deepcopy(original)
+    pretraining = config["pretraining"]
+    if default_scheduling_mode is not None:
+        pretraining.setdefault("scheduling_mode", default_scheduling_mode)
+    explicit_scheduling = "scheduling_mode" in pretraining
+    recipe = plan(config)
     margin = Fraction("1.10")
     recipe = {key: recipe[key] for key in ("seed", "architecture", "pretraining", "sft", "runtime",
                                           "evaluation", "rl", "planned_compute")}
@@ -46,6 +52,9 @@ def reference_recipe(path):
                                     "suite": recipe["evaluation"]["suite"],
                                     "batch_size": recipe["evaluation"]["batch_size"], "num_gpus": 1}
     recipe["pretraining"].pop("mixture")
+    if not explicit_scheduling:
+        # The accepted campaign hashes the exact historical recipe shape.
+        recipe["pretraining"].pop("scheduling_mode")
     recipe["sft"].pop("mixture")
     steps = recipe["sft"]["iterations"]
     batch = recipe["sft"]["batch_size"]

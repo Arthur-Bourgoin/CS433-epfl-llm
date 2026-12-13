@@ -69,15 +69,21 @@ class PretrainExposure:
         self.pending = None
         self.executed_microbatches += 1
 
-    def checkpoint_stats(self, *, device, ddp, step, global_batch_size):
+    def checkpoint_stats(self, *, device, ddp, step, global_batch_size, report_capped_buffer=False):
         buffered = [[0, 0] for _ in self.requested]  # documents, tokens
+        if report_capped_buffer:
+            for row in buffered:
+                row.append(0)
         if self.buffer is not None:
             documents, sources = self.buffer
             for doc, source in zip(documents, sources, strict=True):
                 buffered[source][0] += 1
                 buffered[source][1] += len(doc)
+                if report_capped_buffer:
+                    buffered[source][2] += min(len(doc), self.context_length + 1)
         pending = self.pending if self.pending is not None else self.empty_batch()
-        fields = (*LOADER_FIELDS, "buffered_document_occurrences", "buffered_tokens",
+        capped_fields = ("capped_buffered_tokens",) if report_capped_buffer else ()
+        fields = (*LOADER_FIELDS, "buffered_document_occurrences", "buffered_tokens", *capped_fields,
                   "executed_input_tokens", "executed_target_tokens", "unused_prefetched_packed_tokens",
                   "unused_prefetched_input_tokens", "unused_prefetched_target_tokens")
         counters = [value for groups in zip(self.loader_counts, buffered, self.executed, pending)
@@ -109,6 +115,8 @@ class PretrainExposure:
 
         for name, row in rows.items():
             retained = row["retained_packed_tokens"]
+            if report_capped_buffer:
+                row["capped_effective_tokens"] = retained + row["capped_buffered_tokens"]
             discarded = row["discarded_crop_tokens"]
             inputs = row["executed_input_tokens"]
             targets = row["executed_target_tokens"]
@@ -131,6 +139,8 @@ class PretrainExposure:
 
         processed = totals["retained_packed_tokens"] + totals["discarded_crop_tokens"]
         totals["executed_packed_tokens"] = totals["retained_packed_tokens"] - totals["unused_prefetched_packed_tokens"]
+        if report_capped_buffer:
+            totals["capped_effective_tokens"] = totals["retained_packed_tokens"] + totals["capped_buffered_tokens"]
         totals["cropping_rate"] = ratio(totals["discarded_crop_tokens"], processed)
         totals["retention_rate"] = ratio(totals["retained_packed_tokens"], processed)
         return {

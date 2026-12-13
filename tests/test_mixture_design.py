@@ -2,15 +2,21 @@
 from collections import Counter
 import copy
 import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
-from mixture_optimization.design import P_SOURCES, Q_SOURCES, ROOT, build_design, design_analysis
+from mixture_optimization.campaign import DEFAULT_MANIFEST, DESIGN_SHA256, runner_config
+from mixture_optimization.design import P_SOURCES, Q_SOURCES, ROOT, build_design, design_analysis, digest, reference_recipe
 from mixture_optimization.features import feature_matrix, scaled_features, svd_diagnostics
 from mixture_optimization.reporting import coverage
 from mixture_optimization.sampling import (Maximin, candidate_pool, lattice, lattice_id, repetition_point,
                                            select_strata, simplex, simplex_key)
+from scripts import generate_mixture_design
+from scripts.experiment_checkpoints import sha256
 
 
 CONFIG = json.loads((ROOT / "configs/mixtures/stage1.json").read_text())
@@ -91,6 +97,43 @@ class DesignTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.manifest = build_design(CONFIG, RECIPE, MASSES)
+
+    def test_scheduler_selection_preserves_accepted_recipe_and_changes_new_identity(self):
+        accepted = json.loads(DEFAULT_MANIFEST.read_text())
+        historical = reference_recipe(CONFIG["reference_config"])
+        self.assertEqual(sha256(DEFAULT_MANIFEST), DESIGN_SHA256)
+        self.assertEqual(historical, accepted["recipe"])
+        self.assertNotIn("scheduling_mode", historical["pretraining"])
+
+        settings = json.loads((ROOT / "configs/mixtures/stage1_campaign.json").read_text())
+        config = small_config()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            design_path = root / "design.json"
+            design_path.write_text(json.dumps(config))
+            fresh_output = root / "stage1_capped"
+            with patch.object(generate_mixture_design, "STAGE1_ARCHIVE", root / "stage1"), \
+                    patch.object(generate_mixture_design, "source_masses", return_value=MASSES), \
+                    patch("sys.argv", ["generate_mixture_design", "--config", str(design_path), "--no-plots"]):
+                generate_mixture_design.main()
+            new = json.loads((fresh_output / "manifest.json").read_text())
+            recipe = new["recipe"]
+            self.assertEqual(recipe["pretraining"]["scheduling_mode"], "capped_crop_compensated")
+            old = build_design(config, historical, MASSES)
+            self.assertNotEqual(new["design_id"], old["design_id"])
+            self.assertNotEqual(digest(recipe), digest(historical))
+            parent = runner_config(recipe, settings, new["parents"][0], "pretrain", "parent")
+            self.assertEqual(parent["pretraining"]["scheduling_mode"], "capped_crop_compensated")
+            old_parent = runner_config(historical, settings, old["parents"][0], "pretrain", "parent")
+            self.assertNotIn("scheduling_mode", old_parent["pretraining"])
+
+            source = json.loads((ROOT / config["reference_config"]).read_text())
+            for mode in ("fetched", "crop_compensated"):
+                source["pretraining"]["scheduling_mode"] = mode
+                path = root / "reference.json"
+                path.write_text(json.dumps(source))
+                override = reference_recipe(str(path), default_scheduling_mode="capped_crop_compensated")
+                self.assertEqual(override["pretraining"]["scheduling_mode"], mode)
 
     def test_counts_and_assignment(self):
         result = self.manifest

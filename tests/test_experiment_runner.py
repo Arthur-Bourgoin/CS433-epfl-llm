@@ -69,6 +69,36 @@ class RunnerTest(unittest.TestCase):
     def execute(self, config):
         return runner.run_experiment(self.write_config(config), self.base)
 
+    def test_pretraining_scheduling_flag_is_explicit_and_validated(self):
+        config = self.config("scheduler", "pretrain")
+        path = self.write_config(config)
+        historical = runner.run_experiment(path, self.base, dry_run=True)
+        self.assertEqual(historical["pretraining"]["scheduling_mode"], "fetched")
+        self.assertEqual(read_json(path), config)
+        command = runner.training_command(historical, "pretraining", "test")
+        self.assertEqual(command[command.index("--scheduling-mode") + 1], "fetched")
+        for mode in ("fetched", "crop_compensated", "capped_crop_compensated"):
+            with self.subTest(mode=mode):
+                config["pretraining"]["scheduling_mode"] = mode
+                planned = runner.plan(copy.deepcopy(config))
+                command = runner.training_command(planned, "pretraining", "test")
+                self.assertEqual(command[command.index("--scheduling-mode") + 1], mode)
+                self.assertEqual(planned["planned_compute"], historical["planned_compute"])
+        config["pretraining"]["scheduling_mode"] = "incorrect"
+        with self.assertRaisesRegex(ValueError, "pretraining.scheduling_mode"):
+            runner.plan(config)
+
+    def test_pretraining_scheduler_is_recorded_in_artifacts(self):
+        config = self.config("scheduler", "pretrain")
+        config["pretraining"]["scheduling_mode"] = "capped_crop_compensated"
+        result = self.execute(config)
+        directory = self.experiments / "joint" / "scheduler"
+        self.assertEqual(result["pretraining_scheduling_mode"], "capped_crop_compensated")
+        self.assertEqual(read_json(directory / "resolved_config.json")["pretraining"]["scheduling_mode"],
+                         "capped_crop_compensated")
+        self.assertEqual(read_json(directory / "provenance.json")["config"]["pretraining"]["scheduling_mode"],
+                         "capped_crop_compensated")
+
     def call(self, experiment, stage, command):
         self.calls.append((experiment.eid, stage, command))
         with (experiment.directory / "train.log").open("a") as log:
@@ -347,6 +377,7 @@ class RunnerTest(unittest.TestCase):
             with self.subTest(path=path):
                 planned = runner.run_experiment(path, self.base, dry_run=True)
                 self.assertEqual(planned["mode"], "full")
+                self.assertEqual(planned["pretraining"]["scheduling_mode"], "fetched")
                 self.assertLessEqual(planned["planned_compute"]["total_flops"], 3e18)
         out = self.workspace / "historical"
         counts = collect(ROOT / "experiments", out)
