@@ -1,0 +1,398 @@
+[
+  {
+    "attempt_id": "joint_mixture-334c2163279623df8c69-a01",
+    "logical_id": "joint_mixture-P-1-3-1-r02-q-db3819e969ed353138e5-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-300d31a8bbd88a5fca0c-a01",
+    "logical_id": "joint_mixture-P-2-3-0-r01-q-9efbd402e3836301830c-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-e6907d94f7911f6e6f01-a01",
+    "logical_id": "joint_mixture-P-0-1-4-r01-q-601d6fdfc31ab27d1fc5-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-0dc9c78dc03a4ae49fd5-a01",
+    "logical_id": "joint_mixture-P-2-2-1-r01-q-d88f8856b37de03c2aa1-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-a70203d8efa11a78e18d-a01",
+    "logical_id": "joint_mixture-P-0-0-1-r01-q-0ef3c960af6bee3ab7de-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-086a3ff12e3bce7dd298-a01",
+    "logical_id": "joint_mixture-P-4-1-0-r01-q-d88f8856b37de03c2aa1-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-247af68e5471bab210fa-a01",
+    "logical_id": "joint_mixture-P-1-0-4-r01-q-e9373c6331ef8b20a36f-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-df84b3fd17e745c87d92-a01",
+    "logical_id": "joint_mixture-P-0-1-4-r01-q-db3819e969ed353138e5-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-37a1597b25ae33938904-a01",
+    "logical_id": "joint_mixture-P-0-3-2-r01-q-8fd1abad3b4eae48bba8-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-c6932a028b7f8e009e68-a01",
+    "logical_id": "joint_mixture-P-1-4-0-r01-q-2d10beb2e02d855d53a5-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-bc26d6b6305f7d4ef71b-a01",
+    "logical_id": "joint_mixture-P-0-4-1-r01-q-5e5931737f259dc6f57f-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-768d998c4ee1e38a687f-a01",
+    "logical_id": "joint_mixture-P-0-4-1-r01-q-4ea7a3ea350d85497b7b-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-d48b43f3002030fd91e6-a01",
+    "logical_id": "joint_mixture-P-2-2-1-r01-q-e51f4e86ef8be3d947b5-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-eaacf62ed0342877b8e5-a01",
+    "logical_id": "joint_mixture-P-1-2-2-r01-q-ee574691ad6395f86171-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-ea3d7cd612e71a7de7f2-a01",
+    "logical_id": "joint_mixture-P-2-1-2-r01-q-8fd1abad3b4eae48bba8-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-3568a5be4d6d8d65469e-a01",
+    "logical_id": "joint_mixture-P-1-4-0-r01-q-76361ee2453234284a10-r02",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-ec4fabf323e3f79b7721-a01",
+    "logical_id": "joint_mixture-P-3-2-0-r01-q-2d10beb2e02d855d53a5-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-a26b4f94c97885aa08ec-a01",
+    "logical_id": "joint_mixture-P-1-3-1-r01-q-5e5931737f259dc6f57f-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-f39b3393dbf6d0aaef34-a01",
+    "logical_id": "joint_mixture-P-0-2-3-r01-q-437d453a08c0bcbcaa9e-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-cbcb93e7f7e13023650e-a01",
+    "logical_id": "joint_mixture-P-0-2-3-r01-q-aeb7e7fadd45f8ee5d0f-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-a28fa4b517035950bb2f-a01",
+    "logical_id": "joint_mixture-P-3-1-1-r02-q-1a3faa9a3f5314f234e5-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-241181001ae31ba9080e-a01",
+    "logical_id": "joint_mixture-P-3-1-1-r01-q-4ea7a3ea350d85497b7b-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-d8ab3c4e90888c5a1084-a01",
+    "logical_id": "joint_mixture-P-1-1-3-r01-q-960a0b94e0a0f43fdafe-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-f86f7c4915a223e5e865-a01",
+    "logical_id": "joint_mixture-P-1-3-1-r02-q-5f05dea871e4ac8f3290-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-8e64e9bb07ac90b87b71-a01",
+    "logical_id": "joint_mixture-P-1-3-1-r01-q-9efbd402e3836301830c-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-23e59a4c57153022ee04-a01",
+    "logical_id": "joint_mixture-P-3-0-2-r01-q-76361ee2453234284a10-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-29d48ced2649b7e71053-a01",
+    "logical_id": "joint_mixture-P-1-2-2-r01-q-2d10beb2e02d855d53a5-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-733ddbdee15dbedf8396-a01",
+    "logical_id": "joint_mixture-P-0-0-1-r01-q-fed8c4d60089b3db3088-r02",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-12b4891aa2cb0279d071-a01",
+    "logical_id": "joint_mixture-P-0-3-2-r01-q-76361ee2453234284a10-r02",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-753a37d62621dc997b9c-a01",
+    "logical_id": "joint_mixture-P-3-0-2-r01-q-bbc0c67c4dd4ca574899-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-c31006a7fdeca4b4d300-a01",
+    "logical_id": "joint_mixture-P-3-1-1-r01-q-220f145ea5f8119a9193-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-17a2d40cce19a8df7611-a01",
+    "logical_id": "joint_mixture-P-1-3-1-r01-q-efa6e070d2dd8a82b724-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-a6ef75dc13680fe51334-a01",
+    "logical_id": "joint_mixture-P-0-1-0-r01-q-5f05dea871e4ac8f3290-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-e83e7f53c62bbffa8cbd-a01",
+    "logical_id": "joint_mixture-P-2-0-3-r01-q-6b579000fa8e68443ff8-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-c337924d9769219785f2-a01",
+    "logical_id": "joint_mixture-P-1-1-3-r01-q-601d6fdfc31ab27d1fc5-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  },
+  {
+    "attempt_id": "joint_mixture-1b9a0b388a8982105719-a01",
+    "logical_id": "joint_mixture-P-1-3-1-r01-q-9c65a45707fb11fabf2a-r01",
+    "reasons": [
+      "training_stage_incomplete",
+      "unexpected_ledger_stages",
+      "evaluation_incomplete",
+      "benchmark_settings_mismatch",
+      "missing_official_evaluation_artifacts"
+    ]
+  }
+]
