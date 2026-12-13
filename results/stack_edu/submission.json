@@ -1,0 +1,15 @@
+{
+  "model_repo": "HuggingFaceTB/stack-edu-classifier-python",
+  "model_revision": "2b36efbd7a00b5db416d7550c5ad42b561355517",
+  "install_job": "218896",
+  "scoring_job": "218897",
+  "source_alias": "codeparrot_joint10",
+  "raw_shards": 10,
+  "partitions": 8,
+  "gpu_count": 8,
+  "host": "g100n053",
+  "database_pattern": "/vast/alili/cs433-edu/codeparrot10-p8/part-{partition}.sqlite",
+  "status_at_recording": "finished; all eight final reports and SQLite snapshots verified",
+  "documents_saved_at_recording": 477028,
+  "cpu_dedup_and_resume_test": "passed"
+}

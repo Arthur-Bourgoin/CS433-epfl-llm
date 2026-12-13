@@ -1,0 +1,145 @@
+{
+  "status": "finished",
+  "identity": {
+    "repo": "HuggingFaceTB/stack-edu-classifier-python",
+    "revision": "2b36efbd7a00b5db416d7550c5ad42b561355517",
+    "files": {
+      "README.md": {
+        "sha256": "0ed15bb2879e2b7cebc4bf9faafa54924391ae4ac16be9522f162e12735ef097",
+        "bytes": 6482
+      },
+      "config.json": {
+        "sha256": "b1e9abd247fb70a44c15fd82bd3bd4fe0da6ef8918cebc95488d7b50210b2b3f",
+        "bytes": 759
+      },
+      "model.safetensors": {
+        "sha256": "0d0857699faea5493ed8b0062f3dd649034467fb89887a7c7c9ebb02f7e42646",
+        "bytes": 496772092
+      },
+      "tokenizer.json": {
+        "sha256": "d3b4df07a0ce3940b15c77e2ea17ab5627ca0c4bf982d2eb37966aea0a81c918",
+        "bytes": 2057451
+      },
+      "tokenizer_config.json": {
+        "sha256": "9704612e922ad8edfffd737339cd73f3f3a82010681e28f62bc03fffddf1a1ad",
+        "bytes": 4085
+      },
+      "special_tokens_map.json": {
+        "sha256": "f22e01b022165e8efea3421d9f0aba6b8a13fab084ac291b587286cd2e373d05",
+        "bytes": 906
+      },
+      "vocab.json": {
+        "sha256": "20175afb9f164fad4829aca2279f8df7eeff1e2e3f671378aaa287a740aff09f",
+        "bytes": 776993
+      },
+      "merges.txt": {
+        "sha256": "303127a244b0078878156c17229f36d11b7a3a3f8e47b7cfdbb304ff46be5030",
+        "bytes": 441810
+      }
+    },
+    "raw_shards": [
+      {
+        "name": "00000.parquet",
+        "bytes": 186107504,
+        "sha256": "bf0d419ec61bdf697fb44130dc610bba907be6ee0281fe296df67c2c2eb29ccc"
+      },
+      {
+        "name": "00001.parquet",
+        "bytes": 183017859,
+        "sha256": "831dbe2e7b1726bd8c545ad154bb8761cf5d4343ca34343bbb51cea955aebed6"
+      },
+      {
+        "name": "00002.parquet",
+        "bytes": 180492318,
+        "sha256": "c73b48bf8ebdf11a0d41cc9f2192d9550375af6afdb43b0d294fa514ab55772a"
+      },
+      {
+        "name": "00003.parquet",
+        "bytes": 183048720,
+        "sha256": "9b437e0b1aa9cf091cf9d5a0017ef625ecb33b0745dbb940effe45ef8058cd46"
+      },
+      {
+        "name": "00004.parquet",
+        "bytes": 178673077,
+        "sha256": "a0e6ce7a4c071165c1a99130ad881cbfa3fd3edd61c2fce8124ebce2eef9e4cb"
+      },
+      {
+        "name": "00005.parquet",
+        "bytes": 182717183,
+        "sha256": "946398ef85c0b6cb670533f8a578a26cad2ffddfd35c178867187c4f98ae9086"
+      },
+      {
+        "name": "00006.parquet",
+        "bytes": 180726755,
+        "sha256": "8c95758a1d3c2d8b5c71e1ff9807b875826f33e7e431e4b50db76e03887543a0"
+      },
+      {
+        "name": "00007.parquet",
+        "bytes": 181836362,
+        "sha256": "786186e89038fb904493fb816b9472d2eba01522f4025382907873a7bddb468e"
+      },
+      {
+        "name": "00008.parquet",
+        "bytes": 181222377,
+        "sha256": "bfaa205cd0f5067e4ca5290155a38d31579ea81cc8e80ae1e56d9a8afa51ce1c"
+      },
+      {
+        "name": "00009.parquet",
+        "bytes": 159811047,
+        "sha256": "17add5db0fef7de957696caaa6154e12a72cda7a5a8cf76dac3be95852f53836"
+      }
+    ],
+    "dtype": "float32",
+    "max_length": 1024,
+    "truncation": "right_prefix",
+    "batch_size": 16,
+    "partition": 6,
+    "partitions": 8,
+    "seed": 42,
+    "transformers": "4.57.6",
+    "torch": "2.9.1+cu128",
+    "reference_source_fingerprint": "e67c4bd81119e01576468f54c20847cb4e98ffe19672b1924d3a625809b7f2ec"
+  },
+  "database": "/vast/alili/cs433-edu/codeparrot10-p8/part-6.sqlite",
+  "documents_scored": 59881,
+  "new_documents": 59881,
+  "records_visited_this_run": 477028,
+  "tokens_scored": 50391509,
+  "padded_token_positions": 61318144,
+  "data_flops": 12515954463639466,
+  "padded_forward_flops_estimate": 15229849499027456,
+  "flops_convention": "Project approximation 2*N*tokens, includes classifier special tokens; attention overhead not included.",
+  "histogram": {
+    "0": 3,
+    "1": 2477,
+    "2": 39917,
+    "3": 16637,
+    "4": 834,
+    "5": 13
+  },
+  "threshold_counts": {
+    "1": {
+      "int_score_kept": 59878,
+      "raw_score_kept": 59696
+    },
+    "2": {
+      "int_score_kept": 57401,
+      "raw_score_kept": 42843
+    },
+    "3": {
+      "int_score_kept": 17484,
+      "raw_score_kept": 4335
+    },
+    "4": {
+      "int_score_kept": 847,
+      "raw_score_kept": 161
+    }
+  },
+  "scoring_seconds": 1093.176987257999,
+  "documents_per_second": 54.777040404224664,
+  "total_seconds": 1102.3785780859998,
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "job_id": "218897",
+  "host": "g100n053"
+}

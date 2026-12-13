@@ -17,6 +17,10 @@ experiments/**/provenance.json
 experiments/**/checkpoint_meta.json
 experiments/**/pretraining_meta.json
 *.pt
+*.safetensors
+*.sqlite
+*.sqlite-journal
+!results/stack_edu/
 !artifacts/tokenizer/token_bytes.pt
 submission*/
 .env

@@ -1,0 +1,39 @@
+{
+  "repo": "HuggingFaceTB/stack-edu-classifier-python",
+  "revision": "2b36efbd7a00b5db416d7550c5ad42b561355517",
+  "parameters": 124187137,
+  "files": {
+    "README.md": {
+      "sha256": "0ed15bb2879e2b7cebc4bf9faafa54924391ae4ac16be9522f162e12735ef097",
+      "bytes": 6482
+    },
+    "config.json": {
+      "sha256": "b1e9abd247fb70a44c15fd82bd3bd4fe0da6ef8918cebc95488d7b50210b2b3f",
+      "bytes": 759
+    },
+    "model.safetensors": {
+      "sha256": "0d0857699faea5493ed8b0062f3dd649034467fb89887a7c7c9ebb02f7e42646",
+      "bytes": 496772092
+    },
+    "tokenizer.json": {
+      "sha256": "d3b4df07a0ce3940b15c77e2ea17ab5627ca0c4bf982d2eb37966aea0a81c918",
+      "bytes": 2057451
+    },
+    "tokenizer_config.json": {
+      "sha256": "9704612e922ad8edfffd737339cd73f3f3a82010681e28f62bc03fffddf1a1ad",
+      "bytes": 4085
+    },
+    "special_tokens_map.json": {
+      "sha256": "f22e01b022165e8efea3421d9f0aba6b8a13fab084ac291b587286cd2e373d05",
+      "bytes": 906
+    },
+    "vocab.json": {
+      "sha256": "20175afb9f164fad4829aca2279f8df7eeff1e2e3f671378aaa287a740aff09f",
+      "bytes": 776993
+    },
+    "merges.txt": {
+      "sha256": "303127a244b0078878156c17229f36d11b7a3a3f8e47b7cfdbb304ff46be5030",
+      "bytes": 441810
+    }
+  }
+}

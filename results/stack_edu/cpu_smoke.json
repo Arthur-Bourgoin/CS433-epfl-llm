@@ -1,0 +1,23 @@
+{
+  "diagnostic_only": true,
+  "device": "cpu",
+  "parameters": 124187137,
+  "results": [
+    {
+      "text": "print('Hello, world!')",
+      "score": 1.3020869493484497,
+      "int_score": 1
+    },
+    {
+      "text": "def mean(values):\n    \"\"\"Return the arithmetic mean of a nonempty list.\"\"\"\n    if not values:\n        raise ValueError(\"empty list\")\n    return sum(values) / len(values)\n",
+      "score": 3.4220376014709473,
+      "int_score": 3
+    },
+    {
+      "text": "# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n# generated file\nx = 1\n",
+      "score": 0.6076962351799011,
+      "int_score": 1
+    }
+  ],
+  "dedup_and_resume": "passed"
+}
