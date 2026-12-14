@@ -231,3 +231,80 @@ The API accepts matched N×3 and N×6 arrays, or broadcasts a single p or q. Pre
 The filtered campaign and a registered extension passed ingestion through the actual Task B exporter with CPU fixtures. A separate synthetic CLI run selected the joint model with the strong prior and a mean grouped RMSE of 1.166 pp. An isolated verification fit on all 732 historical observations selected the separable model with the regular prior. Mean grouped RMSE was 3.371 pp, and nominal 90% fresh-run intervals covered only 40–52% across the three holdouts. Those historical outputs were isolated and provide a calibration check for the software. Reassess coverage and ranking on the filtered data before using the model for Task D.
 
 For an independent audit, share `MIXTURE_MODEL_VERIFICATION.md`, `regression.py`, `observations.py`, `variance.py`, `validation.py` and `test_mixture_model.py`, along with the labeled synthetic `report.md` and `diagnostics.json` if useful.
+
+## Task D — Adaptive mixture proposals
+
+Task D produces reviewed batches from a fitted Task C artifact and its matching filtered campaign snapshot. It uses the artifact’s exact feature transform for any of the three polynomial models. Requested p and q remain the optimization coordinates. The filtered Stage 1 manifest, training recipe, data, and evaluation stay bound to the existing campaign.
+
+### Search and budgets
+
+- **New parents.** The finite search pairs a denominator-20 pretraining lattice with continuous SFT candidates. The default pool has up to 100,000 joint pairs. It includes observed recipes, promising neighborhoods and lattice points paired with SFT vertices, then fills from seeded samples. SFT candidates include Dirichlet concentrations 0.3, 1, and 3, proper faces, and fixed GSM8K and MBPP levels of 0, 0.001, 0.005, 0.01, 0.02, 0.05, and 0.10. Exact, canonical mixtures enter the ranking. A selected parent gets its motivating child and at least one separate comparison child. Shared SFT anchors fill available slots first. If slots remain, mean, Thompson and local proposals supplement them.
+- **Existing parents.** Search only q at the exact requested p of each eligible physical parent. Reuse requires completed Task B lineage, a matching checkpoint and every optimizer shard. Two independently trained parents at the same p have distinct effects. Each Thompson slot draws one coefficient vector and one offset per reusable parent, shared across all of that parent's q candidates. The draw scores expected performance. Mean proposals use the population mean for new parents and the conditional mean for reused parents.
+- **Empirical safeguard.** Average repeated SFT scores on each physical parent. For population anchors, give matched physical parents equal weight. Start from strong observed regions across several parents or p identities. Transfer integer lattice units in p and transfer 0.001, 0.005, 0.01, 0.025, 0.05 or 0.10 in q, including moves that drop a source to zero. Greedy maximin fills the local slots, with empirical anchor order breaking ties.
+- **Allocation and confirmation.** Largest-remainder allocation defaults to 50% Thompson, 25% mean and 25% local across the primary exploration slots. The report shows supplementary children and separate confirmation counts. Confirmation can use observed recipes, model-selected recipes or both. SFT repetition requires the exact parent and an observed original child or a newly proposed original in the same batch. Pretraining repetition gets its own parent identity and its own children. All executions use the frozen seed. Unfilled slots are reported by method.
+- **Duplicates and cost.** The full registered design blocks existing p and exact parent/q assignments, including failed, pending and unsubmitted work. Optional L1 margins apply to exploratory proposals. Only explicit confirmation allocates repetition indexes. Costs use the frozen planned FLOPs, charge a parent once across its children, and distinguish incremental study compute from each model's full lineage. When timing data exist, the report uses median complete job durations and a serial phase estimate at the configured concurrency. The estimate excludes queue delays and recovery.
+
+### Generate, verify, append and launch
+
+Run on the filtered production campaign filesystem so that the proposer can verify the exact checkpoints and their optimizer shards. Keep the approved manifest and registered extension snapshots beside `campaign.json`. Set the four budget variables below after reviewing available compute. Zero disables a category. Set `ROUND` to the next round and choose fresh snapshot, fit and batch paths for later rounds.
+
+```bash
+CAMPAIGN_DIR=/vast/alili/cs433-stage1-filtered/production
+FIT_DIR=results/mixture_optimization/task_c_filtered_round0
+ROUND=1
+BATCH_DIR=results/mixture_optimization/task_d_filtered_round1
+SNAPSHOT=results/mixture_optimization/filtered_before_round1.json
+
+.venv/bin/python -m scripts.mixture_campaign collect --campaign "$CAMPAIGN_DIR"
+(set -o noclobber; cat "$CAMPAIGN_DIR/observations.json" > "$SNAPSHOT")
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.fit_mixture_model \
+  --observations "$SNAPSHOT" --campaign-state "$CAMPAIGN_DIR/campaign.json" \
+  --manifest results/mixture_optimization/stage1_filtered/manifest.json \
+  --variance-mode shrink --parent-variance 1.0 --child-variance 1.0 \
+  --parent-prior-df 0 --child-prior-df 0 --folds 5 --no-plots --output "$FIT_DIR"
+less "$FIT_DIR/report.md"
+
+.venv/bin/python -m scripts.propose_mixture_batch generate \
+  --campaign "$CAMPAIGN_DIR" --observations "$SNAPSHOT" \
+  --model "$FIT_DIR/model.json" --diagnostics "$FIT_DIR/diagnostics.json" \
+  --round "$ROUND" --output "$BATCH_DIR" \
+  --new-parents "${NEW_PARENTS:?set a reviewed parent budget}" --children-per-parent 3 \
+  --reused-children "${REUSED_CHILDREN:?set a reviewed reuse budget}" \
+  --sft-confirmations "${SFT_CONFIRMATIONS:?set a reviewed SFT repeat budget}" \
+  --parent-confirmations "${PARENT_CONFIRMATIONS:?set a reviewed parent repeat budget}" \
+  --confirmation-source both --methods 0.50 0.25 0.25
+```
+
+Read `report.md` and the checksum-linked `proposal.json` before approval. The report shows grouped ranking, RMSE and calibration, variance fallbacks, predicted means and uncertainty, the empirical anchors, and the exact batch-only launch command. Use `--max-flops` to cap incremental compute. For sparse or poorly calibrated fits, the warnings support manual review and any change to the method weights. Poor surrogate calibration can persist even with narrow posterior intervals.
+
+```bash
+.venv/bin/python -m scripts.propose_mixture_batch verify \
+  --campaign "$CAMPAIGN_DIR" --observations "$SNAPSHOT" \
+  --model "$FIT_DIR/model.json" --diagnostics "$FIT_DIR/diagnostics.json" \
+  --output "$BATCH_DIR" &&
+  .venv/bin/python -m scripts.mixture_campaign append \
+    --campaign "$CAMPAIGN_DIR" --batch "$BATCH_DIR/extension.json"
+```
+
+Once the append succeeds, inspect the batch plan.
+
+```bash
+mapfile -t PROPOSED_IDS < <(.venv/bin/python -c \
+  'import json, sys; print(*(r["experiment_id"] for r in json.load(open(sys.argv[1]))["children"]), sep=chr(10))' \
+  "$BATCH_DIR/extension.json")
+.venv/bin/python -m scripts.mixture_campaign plan --campaign "$CAMPAIGN_DIR" --ids "${PROPOSED_IDS[@]}"
+```
+
+Submit the approved plan.
+
+```bash
+.venv/bin/python -m scripts.mixture_campaign launch --campaign "$CAMPAIGN_DIR" --ids "${PROPOSED_IDS[@]}" --submit
+```
+
+Run append and launch only after review. The controller adds dependent parent jobs and applies existing pilot approval, retention and concurrency rules. The proposer checks the fitted snapshot against current compatible completions in the persisted campaign ledger. Pending assignments can change without requiring a refit as long as the batch still validates. New or corrected completed observations require collecting and refitting. After a meaningful set of results completes, collect with Task B, refit Task C on the latest compatible export, and generate the next reviewed batch. Stopping and actual resource allocation are manual decisions.
+
+### Verification and limitations
+
+CPU fixtures exercise all three model classes, finite candidate maxima, shared Thompson draws and parent offsets, empirical refinement, separate budgets, frozen-state checks and optimizer shard availability. The integration fixture appends two batches with Task B's real extension function, verifies completed results from the first extension through Task C, and rejects a stale posterior before the second append. All 10 Task D tests and the full 111-test CPU suite passed with local Gloo enabled.
+
+An isolated rehearsal used 100,000 joint candidates to generate and verify three synthetic parent assignments and 18 SFT assignments. Generation took about one second and the full fixture process peaked at about 400 MiB. The proposal CLI labels isolated fixtures with `--verification-only`. The filtered production posterior has yet to be fit. Search is approximate and configuration-dependent. The historical campaign is separate and provides no production proposals.
