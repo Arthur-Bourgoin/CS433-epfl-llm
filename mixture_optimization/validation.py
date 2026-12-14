@@ -49,7 +49,7 @@ def grouped_folds(rows, key, *, folds=5, seed=4332026):
 
 def fit_fold(dataset, training, *, model, prior, policy):
     rows = [dataset.rows[i] for i in training]
-    variances, estimate = fit_variances(rows, policy)
+    variances, estimate = fit_variances(rows, policy, common_cells=dataset.common_cells)
     fitted, structural = fit_model(dataset.p[training], dataset.q[training], dataset.scores()[training],
                                   dataset.groups[training], model=model, prior=prior, variances=variances)
     return fitted, structural, estimate

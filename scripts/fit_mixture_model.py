@@ -21,16 +21,17 @@ def parser():
     source.add_argument("--synthetic", action="store_true", help="Generate clearly labeled synthetic inputs")
     cli.add_argument("--output", type=Path, required=True, help="New or empty destination directory")
     cli.add_argument("--campaign-state", type=Path, help="Task B campaign.json to pin data and verify adaptive assignments")
+    cli.add_argument("--manifest", type=Path, help="Optional additional check against the reviewed manifest")
     cli.add_argument("--data-id", help="Expected frozen data identity")
     cli.add_argument("--model", default="auto", choices=("auto", "linear", "separable", "joint"))
     cli.add_argument("--prior", default="compare", choices=("compare", "regular", "strong", "custom"))
     for name in ("intercept-center", "intercept-scale", "linear-scale", "quadratic-scale", "interaction-scale"):
         cli.add_argument("--" + name, type=float)
     cli.add_argument("--variance-mode", default="shrink", choices=("fixed", "shrink"))
-    cli.add_argument("--parent-variance", type=float, default=.245, help="Historical or fixed parent variance (pp²)")
-    cli.add_argument("--child-variance", type=float, default=.538, help="Historical or fixed child variance (pp²)")
-    cli.add_argument("--parent-prior-df", type=float, default=12)
-    cli.add_argument("--child-prior-df", type=float, default=12)
+    cli.add_argument("--parent-variance", type=float, help="Configured fallback or fixed parent variance (pp²)")
+    cli.add_argument("--child-variance", type=float, help="Configured fallback or fixed SFT variance (pp²)")
+    cli.add_argument("--parent-prior-df", type=float, default=0, help="Optional shrinkage weight on the parent reference")
+    cli.add_argument("--child-prior-df", type=float, default=0, help="Optional shrinkage weight on the SFT reference")
     cli.add_argument("--min-parent-df", type=int, default=2)
     cli.add_argument("--min-child-df", type=int, default=4)
     cli.add_argument("--min-child-variance", type=float, default=.01)
@@ -45,7 +46,12 @@ def parser():
 
 def run(args):
     validation = ValidationSettings(args.folds, args.seed, args.interval, args.rmse_tolerance)
-    policy = VariancePolicy(args.variance_mode, Variances(args.parent_variance, args.child_variance),
+    if not args.synthetic and (args.parent_variance is None or args.child_variance is None):
+        raise ValueError("Specify --parent-variance and --child-variance for fixed values or sparse-data fallbacks")
+    defaults = Variances()
+    reference = Variances(defaults.parent if args.parent_variance is None else args.parent_variance,
+                          defaults.child if args.child_variance is None else args.child_variance)
+    policy = VariancePolicy(args.variance_mode, reference,
                             args.child_prior_df, args.parent_prior_df, args.min_child_df, args.min_parent_df,
                             args.min_child_variance)
     overrides = {name: getattr(args, name) for name in Prior.__dataclass_fields__ if getattr(args, name) is not None}
@@ -59,14 +65,14 @@ def run(args):
         priors = PRIORS if args.prior == "compare" else {args.prior: PRIORS[args.prior]}
     if args.output.exists() and (not args.output.is_dir() or any(args.output.iterdir())):
         raise ValueError("Choose a new or empty output directory")
-    if args.synthetic and (args.data_id or args.campaign_state):
+    if args.synthetic and (args.data_id or args.campaign_state or args.manifest):
         raise ValueError("Synthetic input cannot be combined with a production state or data identity")
     args.output.mkdir(parents=True, exist_ok=True)
     path = args.observations
     if args.synthetic:
         path = args.output / "synthetic_observations.json"
         write_json(path, synthetic_snapshot(args.seed))
-    data = load_observations(path, campaign_state=args.campaign_state, data_id=args.data_id)
+    data = load_observations(path, manifest_path=args.manifest, campaign_state=args.campaign_state, data_id=args.data_id)
     if not data.rows:
         write_json(args.output / "diagnostics.json", {"schema_version": 1, "observation_identity": data.identity,
                    "observations": 0, "exclusions": data.exclusions, "status": "no_compatible_observations"})
@@ -82,7 +88,7 @@ def run(args):
             comparable = [rec for rec in cv["comparisons"] if rec["model"] == model
                           and rec["mean_scheme_rmse_pp"] is not None]
             prior_name = min(comparable, key=lambda rec: (rec["mean_scheme_rmse_pp"], rec["prior_name"]))["prior_name"]
-    variances, estimate = fit_variances(data.rows, policy)
+    variances, estimate = fit_variances(data.rows, policy, common_cells=data.common_cells)
     fitted, structure = fit_model(data.p, data.q, data.scores(), data.groups, model=model, prior=priors[prior_name],
                                   variances=variances, observation_identity=data.identity)
     write_analysis(args.output, data, fitted, structure, estimate, cv, predictions.get(f"{model}/{prior_name}", {}),

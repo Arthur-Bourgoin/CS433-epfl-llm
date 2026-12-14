@@ -8,8 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.experiment_checkpoints import safe_name
-from .campaign import DEFAULT_MANIFEST, DESIGN_SHA256, Campaign, TERMINAL, attempt_id, require
+from scripts.experiment_checkpoints import safe_name, sha256
+from .campaign import DEFAULT_MANIFEST, DESIGN_SHA256, Campaign, TERMINAL, attempt_id, require, validate_settings
 from .campaign_inputs import SUBSETS
 from .design import digest
 from .sampling import lattice_id, simplex, simplex_key
@@ -39,6 +39,10 @@ class ObservationSet:
 
     def scores(self, metric="overall"):
         return np.asarray([row["scores_pp"][metric] for row in self.rows], dtype=np.float64)
+
+    @property
+    def common_cells(self):
+        return {(row["p_id"], row["q_id"]) for row in self.planned_children.values() if row["kind"] == "common"}
 
 
 def physical_id(campaign, logical, value):
@@ -148,25 +152,40 @@ def check_frozen_data(row, campaign):
             "Data, tokenizer or benchmark fingerprints differ from the frozen state")
 
 
-def load_observations(path, *, manifest_path=DEFAULT_MANIFEST, campaign_state=None, data_id=None):
+def load_observations(path, *, manifest_path=None, campaign_state=None, data_id=None):
     """Read schema v1; report per-row exclusions and infer or pin one frozen data build."""
     raw = Path(path).read_bytes()
     snapshot = json.loads(raw)
-    manifest_raw = Path(manifest_path).read_bytes()
-    require(hashlib.sha256(manifest_raw).hexdigest() == DESIGN_SHA256, "Expected the accepted Stage 1 manifest")
-    manifest = json.loads(manifest_raw)
+    campaign = None
+    if campaign_state is None:
+        manifest_raw = Path(manifest_path or DEFAULT_MANIFEST).read_bytes()
+        manifest_sha = hashlib.sha256(manifest_raw).hexdigest()
+        require(manifest_sha == DESIGN_SHA256, "New Stage 1 designs require --campaign-state")
+        manifest = json.loads(manifest_raw)
+    else:
+        campaign = Campaign(Path(campaign_state).parent)
+        require(Path(campaign_state).resolve() == campaign.state_path and not campaign.state["reduced"]
+                and campaign.state["freeze"], "Incompatible campaign state")
+        manifest_sha = campaign.state["manifest"]["sha256"]
+        approved = campaign.state.get("accepted_manifest_sha256", DESIGN_SHA256)
+        require(manifest_sha == approved and (manifest_path is None or sha256(manifest_path) == approved),
+                "Campaign state does not match the reviewed manifest")
+        manifest = campaign.base_manifest
+        require(campaign.state["campaign_id"] == manifest["campaign_id"]
+                and campaign.state["base_design_id"] == manifest["design_id"]
+                and campaign.state["recipe_id"] == digest(manifest["recipe"]),
+                "Campaign state has a different campaign, design or recipe")
+        validate_settings(campaign.settings, manifest)
     require(isinstance(snapshot, dict) and type(snapshot.get("schema_version")) is int and snapshot["schema_version"] == 1
             and snapshot.get("score_units") == "percentage_points", "Unsupported Task B schema or score units")
     require(snapshot.get("source_order") == manifest["source_order"], "Incompatible source order")
     require(snapshot.get("campaign_id") == manifest["campaign_id"]
-            and snapshot.get("design_id") == manifest["design_id"], "Expected the production campaign and design")
+            and snapshot.get("design_id") == manifest["design_id"],
+            "Expected the production campaign and design; use --campaign-state for a new design")
     parents = {r["parent_id"]: r for r in manifest["parents"]}
     children = {r["experiment_id"]: r for r in manifest["children"]}
     origins = {key: (manifest["design_id"], 0) for key in children}
-    if campaign_state is not None:
-        campaign = Campaign(Path(campaign_state).parent)
-        require(Path(campaign_state).resolve() == campaign.state_path and not campaign.state["reduced"]
-                and campaign.base_manifest == manifest and campaign.state["freeze"], "Incompatible campaign state")
+    if campaign is not None:
         frozen_data = campaign.state["freeze"]["data_id"]
         require(data_id is None or data_id == frozen_data, "Requested data ID differs from frozen state")
         data_id = frozen_data
@@ -185,8 +204,8 @@ def load_observations(path, *, manifest_path=DEFAULT_MANIFEST, campaign_state=No
     for position, row in enumerate(snapshot["observations"]):
         try:
             require(isinstance(row, dict), "Expected an observation object")
-            check_row(row, manifest, attempts, parents, children, origins, registered_batches=campaign_state is not None)
-            if campaign_state is not None:
+            check_row(row, manifest, attempts, parents, children, origins, registered_batches=campaign is not None)
+            if campaign is not None:
                 check_frozen_data(row, campaign)
             eligible.append(row)
         except (ValueError, KeyError, TypeError, AttributeError) as error:
@@ -203,7 +222,9 @@ def load_observations(path, *, manifest_path=DEFAULT_MANIFEST, campaign_state=No
     rows = reconcile_rows(eligible, excluded, data_id, children)
     return ObservationSet(rows, excluded, {"snapshot_sha256": hashlib.sha256(raw).hexdigest(),
                           "campaign_id": manifest["campaign_id"], "design_id": manifest["design_id"],
-                          "recipe_id": digest(manifest["recipe"]), "data_id": data_id,
+                          "manifest_sha256": manifest_sha, "recipe_id": digest(manifest["recipe"]), "data_id": data_id,
+                          "pretraining_scheduling_mode": manifest["recipe"]["pretraining"].get("scheduling_mode", "fetched"),
+                          "pretraining_aliases": campaign.settings["pretraining_aliases"] if campaign else None,
                           "source_order": manifest["source_order"], "synthetic": snapshot.get("synthetic") is True}, children)
 
 

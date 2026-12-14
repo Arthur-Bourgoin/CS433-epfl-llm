@@ -1,4 +1,4 @@
-"""Replication-based variance estimates with explicit historical shrinkage."""
+"""Replication-based variance estimates with configurable regularization."""
 from collections import defaultdict
 from dataclasses import asdict, dataclass
 import math
@@ -12,8 +12,8 @@ from .regression import Variances
 class VariancePolicy:
     mode: str = "shrink"
     reference: Variances = Variances()
-    child_prior_df: float = 12
-    parent_prior_df: float = 12
+    child_prior_df: float = 0
+    parent_prior_df: float = 0
     min_child_df: int = 4
     min_parent_df: int = 2
     min_child_variance: float = 0.01
@@ -46,9 +46,9 @@ def conditional_components(rows, metric):
     return result, incomplete
 
 
-def matched_parent_components(rows, metric, child_variance):
+def matched_parent_components(rows, metric, child_variance, *, common_cells=()):
     groups = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
-    common = {(row["p_id"], row["q_id"]) for row in rows if row["kind"] == "common"}
+    common = set(common_cells) | {(row["p_id"], row["q_id"]) for row in rows if row["kind"] == "common"}
     for row in rows:
         key = row["p_id"], row["q_id"]
         if key in common and row["kind"] in {"common", "repeat"}:
@@ -85,7 +85,7 @@ def summarize(components):
     return {"groups": len(components), "df": df, "raw_pp2": raw, "components": components}
 
 
-def fit_variances(rows, policy=VariancePolicy(), metric="overall"):
+def fit_variances(rows, policy=VariancePolicy(), metric="overall", *, common_cells=()):
     repeats, incomplete = conditional_components(rows, metric)
     child = summarize(repeats)
     child.update(incomplete_repeat_groups=incomplete,
@@ -99,21 +99,21 @@ def fit_variances(rows, policy=VariancePolicy(), metric="overall"):
     if policy.mode == "shrink" and child["df"] >= policy.min_child_df:
         child_value = max(policy.min_child_variance, (policy.child_prior_df * policy.reference.child +
                           child["df"] * child["raw_pp2"]) / (policy.child_prior_df + child["df"]))
-        child["fit_source"] = "regularized_repeats"
+        child["fit_source"] = "regularized_repeats" if policy.child_prior_df else "matched_repeats"
     else:
         child_value = policy.reference.child if policy.mode == "fixed" else max(
             policy.min_child_variance, policy.reference.child)
-        child["fit_source"] = "fixed" if policy.mode == "fixed" else "historical_fallback"
+        child["fit_source"] = "fixed" if policy.mode == "fixed" else "configured_fallback"
 
-    matches, unmatched = matched_parent_components(rows, metric, child_value)
+    matches, unmatched = matched_parent_components(rows, metric, child_value, common_cells=common_cells)
     parent = summarize(matches)
     parent["replicated_p_without_common_q"] = unmatched
     if policy.mode == "shrink" and parent["df"] >= policy.min_parent_df:
         parent_value = max(0., (policy.parent_prior_df * policy.reference.parent +
                            parent["df"] * parent["raw_pp2"]) / (policy.parent_prior_df + parent["df"]))
-        parent["fit_source"] = "regularized_matched_parents"
+        parent["fit_source"] = "regularized_matched_parents" if policy.parent_prior_df else "matched_parents"
     else:
         parent_value = policy.reference.parent
-        parent["fit_source"] = "fixed" if policy.mode == "fixed" else "historical_fallback"
+        parent["fit_source"] = "fixed" if policy.mode == "fixed" else "configured_fallback"
     return Variances(parent_value, child_value), {"policy": asdict(policy), "parent": parent, "child": child,
                                                   "estimated_pp2": {"parent": parent_value, "child": child_value}}

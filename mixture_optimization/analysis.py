@@ -22,7 +22,7 @@ def describe(values):
             **dict(zip(("min", "p10", "median", "p90", "max"), quantiles.tolist()))}
 
 
-def exposures(rows, source_order):
+def exposures(rows, source_order, pretraining_aliases=None):
     buckets = defaultdict(list)
     for row in rows:
         for report, metric, vector, names in (
@@ -30,10 +30,12 @@ def exposures(rows, source_order):
                 ("sft_exposure", "actual_content_proportion", "q", source_order["sft"]),
                 ("sft_exposure", "actual_supervised_proportion", "q", source_order["sft"])):
             records = (row.get(report) or {}).get("sources", {})
-            # Task B records prepared aliases in pretraining; the logical source
-            # prefixes are fixed, including for campaigns with expanded builds.
             for index, name in enumerate(names):
-                keys = [key for key in records if key == name or (vector == "p" and key.startswith(name + "_"))]
+                if vector == "p" and pretraining_aliases is not None:
+                    keys = [pretraining_aliases[name]] if pretraining_aliases[name] in records else []
+                else:
+                    # The legacy export can be inspected without its campaign state.
+                    keys = [key for key in records if key == name or (vector == "p" and key.startswith(name + "_"))]
                 label = f"{report}/{metric}/{name}"
                 value = records[keys[0]].get(metric) if len(keys) == 1 else None
                 if type(value) in (float, int) and np.isfinite(value):
@@ -55,12 +57,12 @@ def domain_summary(rows):
     return {key: describe(values) for key, values in sorted(groups.items())}
 
 
-def sensitivity(dataset, fitted):
+def sensitivity(dataset, fitted, reference):
     p, q, y, groups = dataset.p, dataset.q, dataset.scores(), dataset.groups
     default_mean, default_var = fitted.predict(p, q)
     k = fitted.variances
-    scenarios = {"historical": Variances(), "zero_parent": Variances(0, k.child),
-                 "double_parent": Variances(2*k.parent, k.child),
+    scenarios = {"configured_reference": Variances(**reference), "zero_parent": Variances(0, k.child),
+                 "higher_parent": Variances(max(2*k.parent, reference["parent"]), k.child),
                  "half_child": Variances(k.parent, .5*k.child), "double_child": Variances(k.parent, 2*k.child)}
     results = {}
     base_best = int(np.argmax(default_mean))
@@ -111,7 +113,8 @@ def describe_campaign(dataset, fitted, interval):
             "best_observed_runs": [recipe(i) for i in rank[:10]],
             "best_reportedly_retained_runs": [recipe(i) for i in rank if rows[i].get("checkpoint_payload_retained") is True][:10],
             "highest_fitted_mean_among_observed_mixtures": recipe(expected),
-            "domain_losses": domain_summary(rows), "exposure": exposures(rows, dataset.identity["source_order"]),
+            "domain_losses": domain_summary(rows), "exposure": exposures(
+                rows, dataset.identity["source_order"], dataset.identity.get("pretraining_aliases")),
             "out_of_range_population_means": int(np.count_nonzero((mean < 0) | (mean > 100))),
             "out_of_range_population_intervals": int(np.count_nonzero((mean - radius < 0) | (mean + radius > 100)))}
 
@@ -157,7 +160,9 @@ def report(diag):
     out = ["# Task C — " + ("Synthetic demonstration" if synthetic else "Production observations"), ""]
     if synthetic:
         out += ["These scores come from an artificial Gaussian polynomial and carry no evidence about the LLM.", ""]
-    out += [f"{desc['observations']} compatible observations across {desc['physical_parents']} physical parents, "
+    out += [f"Campaign `{identity['campaign_id']}`, design `{identity['design_id']}`. "
+            f"Pretraining scheduler `{identity['pretraining_scheduling_mode']}`.", "",
+            f"{desc['observations']} compatible observations across {desc['physical_parents']} physical parents, "
             f"{desc['distinct_p']} requested p mixtures and {desc['distinct_q']} requested q mixtures. "
             f"The exclusion ledger contains {len(diag['exclusions'])} records.",
             "", "| Tranche | Planned in available manifest | All compatible | Stage 1 compatible |",
@@ -167,15 +172,17 @@ def report(diag):
     out += ["", f"Fitted model **{diag['model_class']} / {diag['selected_prior']}** "
             f"(GLS feature rank {diag['structure']['gls_whitened']['rank']}/{len(diag['features']['names'])}). "
             "Rank and conditioning describe the design. Priors can regularize directions weakly informed by observations.",
-            "", "## Matched variance estimates in pp²", "", "| Component | Raw | Fitted | Groups | df |",
-            "|---|---:|---:|---:|---:|"]
+            "", "## Matched variance estimates in pp²", "", "| Component | Raw | Fitted | Groups | df | Fit source |",
+            "|---|---:|---:|---:|---:|---|"]
     variance = diag["variance"]
     for key in ("parent", "child"):
         info = variance[key]
         raw = "—" if info["raw_pp2"] is None else f"{info['raw_pp2']:.4f}"
-        out.append(f"| {key} | {raw} | {variance['estimated_pp2'][key]:.4f} | {info['groups']} | {info['df']} |")
+        out.append(f"| {key} | {raw} | {variance['estimated_pp2'][key]:.4f} | {info['groups']} | {info['df']} | "
+                   f"{info['fit_source'].replace('_', ' ')} |")
     out += ["", "Parent contrasts use matched common q and subtract conditional SFT noise. "
-            "Historical shrinkage and the small number of independent parent contrasts limit precision.",
+            "The small number of independent parent contrasts limits precision. "
+            "Prediction intervals condition on the fitted variances and selected model.",
             "", "## Grouped model comparison", "", "| Model / prior | Mean RMSE | p holdout | Parent holdout | q holdout | q on known parent |",
             "|---|---:|---:|---:|---:|---:|"]
     cv = diag["cross_validation"]
@@ -235,7 +242,8 @@ def write_analysis(output, dataset, fitted, structure, estimate, cv, predictions
             paths, status = [], "Install the existing Matplotlib dev dependency to render the validation figure."
     diag = {"schema_version": 1, "observation_identity": dataset.identity, "model_id": fitted.model_id,
             "model_class": fitted.model_class, "selected_prior": selected_prior, "structure": structure,
-            "features": fitted.record()["features"], "variance": estimate, "variance_sensitivity": sensitivity(dataset, fitted),
+            "features": fitted.record()["features"], "variance": estimate,
+            "variance_sensitivity": sensitivity(dataset, fitted, estimate["policy"]["reference"]),
             "cross_validation": cv, "exclusions": dataset.exclusions, "campaign": desc, "plots": paths, "plot_status": status}
     write_json(output / "diagnostics.json", diag)
     if predictions:

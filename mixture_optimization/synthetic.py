@@ -14,7 +14,7 @@ def synthetic_snapshot(seed=4332026):
     rng = np.random.default_rng(seed)
     parents = {row["parent_id"]: row for row in manifest["parents"]}
     mixtures = {row["q_id"]: row for row in manifest["sft_mixtures"]}
-    shifts = {parent: rng.normal(0, np.sqrt(.245)) for parent in parents}
+    shifts = {parent: rng.normal(0, np.sqrt(.4)) for parent in parents}
     identity = {"campaign_id": campaign, "design_id": manifest["design_id"], "source_order": manifest["source_order"]}
     completed = {"slurm_state": "COMPLETED", "runner_status": "completed"}
     snapshot = {"schema_version": 1, **identity, "synthetic": True, "score_units": "percentage_points",
@@ -29,7 +29,7 @@ def synthetic_snapshot(seed=4332026):
         parent_tag, child_tag = (attempt_id(campaign, item, 1) for item in (parent, logical))
         p, q = parents[parent]["p"], child["q"]
         signal = 36 + 3*p[0] - 3*p[1]**2 + 5*q[0] - 4*q[3]**2 + 12*p[1]*q[4] - 7*p[0]*q[2]
-        score = float(signal + shifts[parent] + rng.normal(0, np.sqrt(.538)))
+        score = float(signal + shifts[parent] + rng.normal(0, np.sqrt(.8)))
         subset_scores = dict(zip(SUBSETS, (score - 1.5, score + .5, score + 1.5, score - .5)))
         snapshot["attempts"].append({"attempt_id": child_tag, "logical_id": logical, "training_attempt_id": child_tag,
                                      "parent_attempt_id": parent_tag, "phase": "sft", **completed})

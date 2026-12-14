@@ -7,7 +7,8 @@ import unittest
 
 import numpy as np
 
-from mixture_optimization.campaign import attempt_id
+from mixture_optimization.analysis import exposures
+from mixture_optimization.campaign import append_batch, attempt_id, initialize
 from mixture_optimization.features import feature_matrix
 from mixture_optimization.observations import ObservationSet, load_observations
 from mixture_optimization.regression import (MixtureModel, ParentCovariance, Prior, Variances,
@@ -16,6 +17,8 @@ from mixture_optimization.synthetic import synthetic_snapshot
 from mixture_optimization.validation import (ValidationSettings, cross_validate, fit_fold,
                                              grouped_folds, grouped_predictions)
 from mixture_optimization.variance import VariancePolicy, fit_variances
+from scripts.experiment_checkpoints import read_json, sha256
+from scripts.fit_mixture_model import parser, run
 
 
 class GaussianReferences(unittest.TestCase):
@@ -107,7 +110,7 @@ class GaussianReferences(unittest.TestCase):
             np.testing.assert_allclose(population_mean - conditional_mean, [ -mean, -mean], atol=1e-12)
             _, fresh_var = model.predict(p, q, mode="fresh")
             np.testing.assert_allclose(fresh_var, population_var + self.variances.parent + self.variances.child)
-        with self.assertRaisesRegex(ValueError, "actual pretraining mixture"):
+        with self.assertRaisesRegex(ValueError, "requested pretraining mixture"):
             model.predict(self.p[0], self.q[0], mode="parent_run", parent_attempt_id="a")
 
     def test_zero_parent_variance_recovers_population_mean_and_uncertainty(self):
@@ -133,6 +136,17 @@ class GaussianReferences(unittest.TestCase):
         draws = model.sample_coefficients(np.random.default_rng(716), 60000)
         np.testing.assert_allclose(draws.mean(axis=0), model.mean, atol=.023)
         np.testing.assert_allclose(np.cov(draws, rowvar=False), model.covariance, atol=.045)
+        offsets = model.sample_parent_effect("c", draws, np.random.default_rng(152))
+        mean, var, cross = model.parent_effect("c")
+        self.assertAlmostEqual(offsets.mean(), mean, delta=.025)
+        self.assertAlmostEqual(offsets.var(ddof=1), var, delta=.04)
+        np.testing.assert_allclose(np.cov(draws.T, offsets)[-1, :-1], cross, atol=.045)
+        p = model.parents["c"]["p"]
+        phi = model.transform(p, self.q)
+        parent_draws = draws @ phi.T + offsets[:, None]
+        parent_mean, parent_var = model.predict(p, self.q, mode="parent_mean", parent_attempt_id="c")
+        np.testing.assert_allclose(parent_draws.mean(axis=0), parent_mean, atol=.035)
+        np.testing.assert_allclose(parent_draws.var(axis=0), parent_var, atol=.1)
         np.testing.assert_allclose(model.evaluate_coefficients(self.p, self.q, draws[0]), x @ draws[0])
         repeated = model.evaluate_coefficients(self.p, self.q, draws[0])
         self.assertEqual(repeated[3], model.evaluate_coefficients(self.p[3], self.q[3], draws[0])[0])
@@ -216,6 +230,23 @@ def repeat_row(parent, pid, qid, kind, score, ident):
 
 
 class VarianceAndValidation(unittest.TestCase):
+    def test_real_cli_requires_configured_variance_references(self):
+        args = parser().parse_args(["--observations", "snapshot.json", "--output", "unused"])
+        with self.assertRaisesRegex(ValueError, "Specify --parent-variance and --child-variance"):
+            run(args)
+
+    def test_planned_common_cell_survives_missing_originals(self):
+        rows = [repeat_row("a", "same", "q1", "repeat", 10, "a2"),
+                repeat_row("b", "same", "q1", "repeat", 14, "b2")]
+        policy = VariancePolicy("shrink", Variances(1, 3), min_parent_df=1)
+        _, missing = fit_variances(rows, policy)
+        fit, matched = fit_variances(rows, policy, common_cells={("same", "q1")})
+        self.assertEqual(missing["parent"]["df"], 0)
+        self.assertEqual(matched["parent"]["df"], 1)
+        self.assertEqual(fit.child, 3)
+        self.assertEqual(fit.parent, 5)
+        self.assertEqual(matched["child"]["fit_source"], "configured_fallback")
+
     def test_analytical_estimates_incomplete_groups_and_negative_parent_variance(self):
         rows = [repeat_row("a", "same", "q1", "common", 10, "a1"),
                 repeat_row("a", "same", "q1", "repeat", 12, "a2"),
@@ -399,6 +430,79 @@ class ObservationIngestion(unittest.TestCase):
         self.assertEqual(len(decoded.rows), 1)
         self.assertEqual(decoded.rows[0]["attempt_id"], child["attempt_id"])
         self.assertIs(decoded.rows[0]["checkpoint_payload_retained"], False)
+
+    def test_filtered_export_with_registered_extension_and_exact_aliases(self):
+        from test_mixture_campaign import CampaignTests, FILTERED, FILTERED_SETTINGS
+        from mixture_optimization.campaign_results import observations
+        from scripts.experiment_checkpoints import load_completed
+        from scripts.run_experiment import write_json
+
+        fixture = CampaignTests()
+        self.addCleanup(fixture.doCleanups)
+        fixture.setUp()
+        frozen = copy.deepcopy(fixture.campaign.state["freeze"])
+        campaign = initialize(fixture.root / "filtered", FILTERED, FILTERED_SETTINGS,
+                              manifest_sha256=sha256(FILTERED))
+        aliases = campaign.settings["pretraining_aliases"]
+        frozen.update(data_id="filtered-data", pretrain={alias: alias for alias in aliases.values()})
+        campaign.state["freeze"] = frozen
+        campaign.save()
+        fixture.campaign, fixture.path = campaign, campaign.path
+        fixture.parent, *fixture.children = campaign.selection("production-pilot")
+        parent, = fixture.start([fixture.parent])
+        fixture.complete(parent)
+        child_id = fixture.children[0]
+        child_row = campaign.children[child_id]
+        extra = {**child_row, "experiment_id": "filtered-extension-child", "kind": "repeat",
+                 "repeat_of": child_id, "repetition_index": 2, "tranche": "optional"}
+        batch = {"schema_version": 1, "campaign_id": campaign.state["campaign_id"],
+                 "base_design_id": campaign.state["base_design_id"], "recipe_id": campaign.state["recipe_id"],
+                 "data_id": frozen["data_id"], "batch_id": "verified-extension", "round": 1,
+                 "parents": [], "sft_mixtures": [], "children": [extra]}
+        batch_path = fixture.root / "extension.json"
+        write_json(batch_path, batch)
+        campaign = fixture.campaign = append_batch(campaign, batch_path)
+        for logical in (child_id, extra["experiment_id"]):
+            child, = fixture.start([logical])
+            run = fixture.complete(child)
+            result = read_json(run / "results.json")
+            ref = campaign.attempt_config(child)["checkpoint"]
+            original = load_completed(fixture.base, ref, frozen["tokenizer"], 8)
+            result["parent"] = original.reference(parent["attempt_id"])
+            result["pretrain_exposure"] = {"sources": {aliases["fineweb"]: {"actual_input_proportion": .27}}}
+            write_json(run / "results.json", result)
+
+        export = fixture.path / "observations.json"
+        snapshot = observations(campaign)
+        write_json(export, snapshot)
+        decoded = load_observations(export, campaign_state=campaign.state_path, manifest_path=FILTERED)
+        self.assertEqual(len(decoded.rows), 2)
+        self.assertEqual({row["stage"] for row in decoded.rows}, {1, 2})
+        self.assertEqual(fit_variances(decoded.rows)[1]["child"]["df"], 1)
+        self.assertEqual(decoded.identity["pretraining_scheduling_mode"], "capped_crop_compensated")
+        self.assertEqual(decoded.identity["pretraining_aliases"], aliases)
+        np.testing.assert_array_equal(decoded.p, [campaign.parents[fixture.parent]["p"]] * 2)
+        diagnostics = exposures(decoded.rows, decoded.identity["source_order"], aliases)
+        value = diagnostics["pretrain_exposure/actual_input_proportion/fineweb"]
+        self.assertEqual(value["realized_minus_requested_pp"]["n"], 2)
+        self.assertAlmostEqual(value["realized_minus_requested_pp"]["mean"], 100 * (.27 - decoded.p[0, 0]))
+
+        for key in ("tokenizer_fingerprints", "benchmark_settings"):
+            altered = copy.deepcopy(snapshot)
+            if key == "tokenizer_fingerprints":
+                altered["observations"][0][key]["tokenizer.pkl"] = "incompatible"
+            else:
+                altered["observations"][0][key]["suite_fingerprints"]["math_val.jsonl"] = "incompatible"
+            self.assertEqual(len(self.load(altered, campaign_state=campaign.state_path).rows), 1)
+        altered = copy.deepcopy(snapshot)
+        aliases_in_ledger = altered["observations"][0]["compute_ledger"]["stages"][0]["data"]["pretrain"]
+        aliases_in_ledger[aliases["fineweb"]] = "wrong-build"
+        self.assertEqual(len(self.load(altered, campaign_state=campaign.state_path).rows), 1)
+        altered["campaign_id"] = "joint_mixture"
+        with self.assertRaisesRegex(ValueError, "production campaign"):
+            self.load(altered, campaign_state=campaign.state_path)
+        with self.assertRaisesRegex(ValueError, "require --campaign-state"):
+            self.load(snapshot, manifest_path=FILTERED)
 
 
 if __name__ == "__main__":

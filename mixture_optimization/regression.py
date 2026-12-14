@@ -16,8 +16,8 @@ SCHEMA_VERSION = 1
 
 @dataclass(frozen=True)
 class Variances:
-    parent: float = 0.245
-    child: float = 0.538
+    parent: float = 1.0
+    child: float = 1.0
 
     def __post_init__(self):
         if not (np.isfinite(self.parent) and np.isfinite(self.child) and self.parent >= 0 and self.child > 0):
@@ -143,7 +143,7 @@ class MixtureModel:
             if parent is None:
                 raise ValueError(f"Unknown physical parent {parent_attempt_id}")
             if not np.all(np.abs(p - parent["p"]) <= 1e-12):
-                raise ValueError("Candidates must use the existing parent's actual pretraining mixture")
+                raise ValueError("Candidates must use the existing parent's requested pretraining mixture")
             x = x - parent["h"]
             offset, extra = parent["a"], parent["tau2"]
         if mode == "fresh":
@@ -171,6 +171,17 @@ class MixtureModel:
             raise ValueError("Coefficient sample count must be a positive integer")
         chol = np.linalg.cholesky(self.covariance)
         return self.mean + rng.standard_normal((count, len(self.mean))) @ chol.T
+
+    def sample_parent_effect(self, parent_attempt_id, coefficients, rng):
+        """Draw one conditional parent offset for each supplied coefficient draw."""
+        parent = self.parents.get(parent_attempt_id)
+        if parent is None:
+            raise ValueError(f"Unknown physical parent {parent_attempt_id}")
+        draws = np.asarray(coefficients, dtype=np.float64)
+        if draws.ndim not in (1, 2) or draws.shape[-1] != len(self.mean) or not np.isfinite(draws).all():
+            raise ValueError("Expected finite posterior coefficient draws")
+        conditional_mean = parent["a"] - draws @ np.asarray(parent["h"])
+        return conditional_mean + np.sqrt(parent["tau2"]) * rng.standard_normal(draws.shape[:-1])
 
     def evaluate_coefficients(self, p, q, coefficients):
         """Apply one coherent response surface to all candidates."""
