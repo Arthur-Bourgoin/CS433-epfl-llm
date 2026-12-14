@@ -1,0 +1,131 @@
+{
+  "status": "finished",
+  "identity": {
+    "repo": "HuggingFaceFW/fineweb-edu-classifier",
+    "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+    "files": {
+      "README.md": {
+        "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3",
+        "bytes": 4952
+      },
+      "config.json": {
+        "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af",
+        "bytes": 804
+      },
+      "model.safetensors": {
+        "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc",
+        "bytes": 437955572
+      },
+      "tokenizer.json": {
+        "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+        "bytes": 711649
+      },
+      "tokenizer_config.json": {
+        "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7",
+        "bytes": 1381
+      },
+      "special_tokens_map.json": {
+        "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+        "bytes": 695
+      },
+      "vocab.txt": {
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "bytes": 231508
+      }
+    },
+    "raw_shards": [
+      {
+        "name": "00000.parquet",
+        "bytes": 2147292183,
+        "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+      },
+      {
+        "name": "00001.parquet",
+        "bytes": 2146714409,
+        "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+      },
+      {
+        "name": "00002.parquet",
+        "bytes": 2148105492,
+        "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+      },
+      {
+        "name": "00003.parquet",
+        "bytes": 2147060562,
+        "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+      },
+      {
+        "name": "00004.parquet",
+        "bytes": 2146566804,
+        "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208"
+      },
+      {
+        "name": "00005.parquet",
+        "bytes": 2146969492,
+        "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe"
+      },
+      {
+        "name": "00006.parquet",
+        "bytes": 2147298995,
+        "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd"
+      },
+      {
+        "name": "00007.parquet",
+        "bytes": 2148002325,
+        "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0"
+      }
+    ],
+    "dtype": "float32",
+    "max_length": 512,
+    "truncation": "right_prefix",
+    "batch_size": 32,
+    "partition": 2,
+    "partitions": 8,
+    "seed": 42,
+    "transformers": "4.57.6",
+    "torch": "2.9.1+cu128",
+    "reference_source_fingerprint": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1"
+  },
+  "database": "/vast/alili/cs433-edu/joint8-p8/part-2.sqlite",
+  "documents_scored": 1043397,
+  "new_documents": 1043397,
+  "records_visited_this_run": 8363014,
+  "tokens_scored": 370516302,
+  "padded_token_positions": 534219264,
+  "data_flops": 81130479253025436,
+  "padded_forward_flops_estimate": 116975864976970752,
+  "flops_convention": "Project approximation 2*N*tokens, includes classifier special tokens; attention overhead not included.",
+  "histogram": {
+    "0": 123496,
+    "1": 648885,
+    "2": 211844,
+    "3": 51825,
+    "4": 7296,
+    "5": 51
+  },
+  "threshold_counts": {
+    "1": {
+      "int_score_kept": 919901,
+      "raw_score_kept": 578219
+    },
+    "2": {
+      "int_score_kept": 271016,
+      "raw_score_kept": 127809
+    },
+    "3": {
+      "int_score_kept": 59172,
+      "raw_score_kept": 24408
+    },
+    "4": {
+      "int_score_kept": 7347,
+      "raw_score_kept": 1107
+    }
+  },
+  "scoring_seconds": 8319.268902503001,
+  "documents_per_second": 125.41931415224182,
+  "total_seconds": 8334.415623589002,
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "job_id": "218895",
+  "host": "g100n052"
+}

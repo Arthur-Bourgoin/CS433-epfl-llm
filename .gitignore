@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 wandb/
 results/*
+!results/fineweb_edu/
 !results/*.csv
 !results/*_summary.md
 !results/fineweb_filters_mean.json
@@ -17,6 +18,9 @@ experiments/**/provenance.json
 experiments/**/checkpoint_meta.json
 experiments/**/pretraining_meta.json
 *.pt
+*.safetensors
+*.sqlite
+*.sqlite-journal
 !artifacts/tokenizer/token_bytes.pt
 submission*/
 .env

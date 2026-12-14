@@ -1,0 +1,235 @@
+{
+  "documents": 14817470,
+  "total_tokens": 10336015339,
+  "weighting": "Original FineWeb token_count, full document without cap; not nanochat or classifier tokenization",
+  "deduplication": "content SHA256; original joint8 occurrence retained for cross-group duplicates",
+  "token_weighted_mean_score": 1.389120524391176,
+  "rounded_distribution": [
+    {
+      "score": 0,
+      "tokens": 491408179,
+      "percent": 4.754329041538973
+    },
+    {
+      "score": 1,
+      "tokens": 6265454614,
+      "percent": 60.617698489272726
+    },
+    {
+      "score": 2,
+      "tokens": 2700912788,
+      "percent": 26.131083395444254
+    },
+    {
+      "score": 3,
+      "tokens": 760381241,
+      "percent": 7.35661873614795
+    },
+    {
+      "score": 4,
+      "tokens": 117184049,
+      "percent": 1.1337449215834605
+    },
+    {
+      "score": 5,
+      "tokens": 674468,
+      "percent": 0.0065254160126396845
+    }
+  ],
+  "raw_bins": [
+    {
+      "lower_inclusive": -1.0,
+      "upper_exclusive": -0.75,
+      "tokens": 3271,
+      "percent": 3.164662486188286e-05
+    },
+    {
+      "lower_inclusive": -0.75,
+      "upper_exclusive": -0.5,
+      "tokens": 153729,
+      "percent": 0.0014873139692425528
+    },
+    {
+      "lower_inclusive": -0.5,
+      "upper_exclusive": -0.25,
+      "tokens": 4776335,
+      "percent": 0.0462106028614128
+    },
+    {
+      "lower_inclusive": -0.25,
+      "upper_exclusive": 0.0,
+      "tokens": 37583779,
+      "percent": 0.3636196132390434
+    },
+    {
+      "lower_inclusive": 0.0,
+      "upper_exclusive": 0.25,
+      "tokens": 117324947,
+      "percent": 1.1351080968050409
+    },
+    {
+      "lower_inclusive": 0.25,
+      "upper_exclusive": 0.5,
+      "tokens": 331566118,
+      "percent": 3.207871768039372
+    },
+    {
+      "lower_inclusive": 0.5,
+      "upper_exclusive": 0.75,
+      "tokens": 943731482,
+      "percent": 9.130515494100507
+    },
+    {
+      "lower_inclusive": 0.75,
+      "upper_exclusive": 1.0,
+      "tokens": 1972393518,
+      "percent": 19.08272630515298
+    },
+    {
+      "lower_inclusive": 1.0,
+      "upper_exclusive": 1.25,
+      "tokens": 1944372604,
+      "percent": 18.811626533326297
+    },
+    {
+      "lower_inclusive": 1.25,
+      "upper_exclusive": 1.5,
+      "tokens": 1404957010,
+      "percent": 13.59283015669294
+    },
+    {
+      "lower_inclusive": 1.5,
+      "upper_exclusive": 1.75,
+      "tokens": 1019233415,
+      "percent": 9.860989768022247
+    },
+    {
+      "lower_inclusive": 1.75,
+      "upper_exclusive": 2.0,
+      "tokens": 747040261,
+      "percent": 7.227545978780208
+    },
+    {
+      "lower_inclusive": 2.0,
+      "upper_exclusive": 2.25,
+      "tokens": 539271211,
+      "percent": 5.217399484356551
+    },
+    {
+      "lower_inclusive": 2.25,
+      "upper_exclusive": 2.5,
+      "tokens": 395367901,
+      "percent": 3.8251481642852467
+    },
+    {
+      "lower_inclusive": 2.5,
+      "upper_exclusive": 2.75,
+      "tokens": 291243827,
+      "percent": 2.8177573024787863
+    },
+    {
+      "lower_inclusive": 2.75,
+      "upper_exclusive": 3.0,
+      "tokens": 214770589,
+      "percent": 2.0778857418063668
+    },
+    {
+      "lower_inclusive": 3.0,
+      "upper_exclusive": 3.25,
+      "tokens": 151024973,
+      "percent": 1.4611527561317603
+    },
+    {
+      "lower_inclusive": 3.25,
+      "upper_exclusive": 3.5,
+      "tokens": 103341852,
+      "percent": 0.9998229357310361
+    },
+    {
+      "lower_inclusive": 3.5,
+      "upper_exclusive": 3.75,
+      "tokens": 66009204,
+      "percent": 0.638632991873891
+    },
+    {
+      "lower_inclusive": 3.75,
+      "upper_exclusive": 4.0,
+      "tokens": 34594392,
+      "percent": 0.33469756831211295
+    },
+    {
+      "lower_inclusive": 4.0,
+      "upper_exclusive": 4.25,
+      "tokens": 13203054,
+      "percent": 0.12773833597345827
+    },
+    {
+      "lower_inclusive": 4.25,
+      "upper_exclusive": 4.5,
+      "tokens": 3377399,
+      "percent": 0.03267602542399826
+    },
+    {
+      "lower_inclusive": 4.5,
+      "upper_exclusive": 4.75,
+      "tokens": 601044,
+      "percent": 0.00581504554982743
+    },
+    {
+      "lower_inclusive": 4.75,
+      "upper_exclusive": 5.0,
+      "tokens": 72260,
+      "percent": 0.0006991088696177485
+    },
+    {
+      "lower_inclusive": 5.0,
+      "upper_exclusive": 5.25,
+      "tokens": 1164,
+      "percent": 1.1261593194506771e-05
+    }
+  ],
+  "retention": [
+    {
+      "threshold": 0,
+      "rounded_tokens": 10336015339,
+      "rounded_percent": 100.0,
+      "raw_tokens": 10293498225,
+      "raw_percent": 99.58865082330544
+    },
+    {
+      "threshold": 1,
+      "rounded_tokens": 9844607160,
+      "rounded_percent": 95.24567095846102,
+      "raw_tokens": 6928482160,
+      "raw_percent": 67.03242915920754
+    },
+    {
+      "threshold": 2,
+      "rounded_tokens": 3579152546,
+      "rounded_percent": 34.6279724691883,
+      "raw_tokens": 1812878870,
+      "raw_percent": 17.539436722385847
+    },
+    {
+      "threshold": 3,
+      "rounded_tokens": 878239758,
+      "rounded_percent": 8.49688907374405,
+      "raw_tokens": 372225342,
+      "raw_percent": 3.6012460294588964
+    },
+    {
+      "threshold": 4,
+      "rounded_tokens": 117858517,
+      "rounded_percent": 1.1402703375961003,
+      "raw_tokens": 17254921,
+      "raw_percent": 0.1669397774100962
+    },
+    {
+      "threshold": 5,
+      "rounded_tokens": 674468,
+      "rounded_percent": 0.0065254160126396845,
+      "raw_tokens": 1164,
+      "raw_percent": 1.1261593194506771e-05
+    }
+  ]
+}

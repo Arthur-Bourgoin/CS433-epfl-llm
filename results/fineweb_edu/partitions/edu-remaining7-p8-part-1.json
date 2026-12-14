@@ -1,0 +1,126 @@
+{
+  "status": "finished",
+  "identity": {
+    "repo": "HuggingFaceFW/fineweb-edu-classifier",
+    "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+    "files": {
+      "README.md": {
+        "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3",
+        "bytes": 4952
+      },
+      "config.json": {
+        "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af",
+        "bytes": 804
+      },
+      "model.safetensors": {
+        "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc",
+        "bytes": 437955572
+      },
+      "tokenizer.json": {
+        "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+        "bytes": 711649
+      },
+      "tokenizer_config.json": {
+        "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7",
+        "bytes": 1381
+      },
+      "special_tokens_map.json": {
+        "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+        "bytes": 695
+      },
+      "vocab.txt": {
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "bytes": 231508
+      }
+    },
+    "raw_shards": [
+      {
+        "name": "00008.parquet",
+        "bytes": 2147398331,
+        "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228"
+      },
+      {
+        "name": "00009.parquet",
+        "bytes": 2148338231,
+        "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8"
+      },
+      {
+        "name": "00010.parquet",
+        "bytes": 2147655539,
+        "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c"
+      },
+      {
+        "name": "00011.parquet",
+        "bytes": 2147091724,
+        "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3"
+      },
+      {
+        "name": "00012.parquet",
+        "bytes": 2147653017,
+        "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716"
+      },
+      {
+        "name": "00013.parquet",
+        "bytes": 2148275619,
+        "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993"
+      },
+      {
+        "name": "00014.parquet",
+        "bytes": 574962194,
+        "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e"
+      }
+    ],
+    "dtype": "float32",
+    "max_length": 512,
+    "truncation": "right_prefix",
+    "batch_size": 32,
+    "partition": 1,
+    "partitions": 8,
+    "seed": 42,
+    "transformers": "4.57.6",
+    "torch": "2.9.1+cu128",
+    "reference_source_fingerprint": null
+  },
+  "database": "/vast/alili/cs433-edu/remaining7-p8/part-1.sqlite",
+  "documents_scored": 811302,
+  "new_documents": 811302,
+  "records_visited_this_run": 6505848,
+  "tokens_scored": 289384625,
+  "padded_token_positions": 415386624,
+  "data_flops": 63365399006673250,
+  "padded_forward_flops_estimate": 90955554987743232,
+  "flops_convention": "Project approximation 2*N*tokens, includes classifier special tokens; attention overhead not included.",
+  "histogram": {
+    "0": 94311,
+    "1": 502530,
+    "2": 166960,
+    "3": 41399,
+    "4": 6059,
+    "5": 43
+  },
+  "threshold_counts": {
+    "1": {
+      "int_score_kept": 716991,
+      "raw_score_kept": 454162
+    },
+    "2": {
+      "int_score_kept": 214461,
+      "raw_score_kept": 102025
+    },
+    "3": {
+      "int_score_kept": 47501,
+      "raw_score_kept": 19753
+    },
+    "4": {
+      "int_score_kept": 6102,
+      "raw_score_kept": 896
+    }
+  },
+  "scoring_seconds": 6354.487580852998,
+  "documents_per_second": 127.67386664576571,
+  "total_seconds": 6372.152456181,
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "job_id": "218899",
+  "host": "g100n052"
+}

@@ -1,0 +1,57 @@
+{
+  "unique_documents": 14817470,
+  "cross_group_duplicates": 25773,
+  "duplicate_policy": "Keep original joint8 score when a text hash occurs in both groups",
+  "histogram": {
+    "0": 1744836,
+    "1": 9199183,
+    "2": 3022891,
+    "3": 742837,
+    "4": 106954,
+    "5": 769
+  },
+  "retention": [
+    {
+      "threshold": 0,
+      "rounded_count": 14817470,
+      "rounded_percent": 100.0,
+      "raw_count": 14602104,
+      "raw_percent": 98.54653999636915
+    },
+    {
+      "threshold": 1,
+      "rounded_count": 13072634,
+      "rounded_percent": 88.22446746981772,
+      "raw_count": 8242272,
+      "raw_percent": 55.62536654368121
+    },
+    {
+      "threshold": 2,
+      "rounded_count": 3873451,
+      "rounded_percent": 26.14110910971981,
+      "raw_count": 1833811,
+      "raw_percent": 12.37600616029592
+    },
+    {
+      "threshold": 3,
+      "rounded_count": 850560,
+      "rounded_percent": 5.740251203478056,
+      "raw_count": 351679,
+      "raw_percent": 2.3734078759734287
+    },
+    {
+      "threshold": 4,
+      "rounded_count": 107723,
+      "rounded_percent": 0.7269999534333459,
+      "raw_count": 16566,
+      "raw_percent": 0.1118004625620973
+    },
+    {
+      "threshold": 5,
+      "rounded_count": 769,
+      "rounded_percent": 0.005189819854536571,
+      "raw_count": 3,
+      "raw_percent": 2.0246371344095853e-05
+    }
+  ]
+}

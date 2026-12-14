@@ -1,0 +1,66 @@
+{
+  "registry": "fineweb",
+  "config": "sample-10BT",
+  "start_shard": 8,
+  "num_shards": 7,
+  "catalog_endpoint": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train",
+  "inputs": [
+    {
+      "index": 8,
+      "name": "00008.parquet",
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/8.parquet",
+      "bytes": 2147398331,
+      "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228",
+      "rows": 1034640
+    },
+    {
+      "index": 9,
+      "name": "00009.parquet",
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/9.parquet",
+      "bytes": 2148338231,
+      "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8",
+      "rows": 1038640
+    },
+    {
+      "index": 10,
+      "name": "00010.parquet",
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/10.parquet",
+      "bytes": 2147655539,
+      "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c",
+      "rows": 1035700
+    },
+    {
+      "index": 11,
+      "name": "00011.parquet",
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/11.parquet",
+      "bytes": 2147091724,
+      "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3",
+      "rows": 1033752
+    },
+    {
+      "index": 12,
+      "name": "00012.parquet",
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/12.parquet",
+      "bytes": 2147653017,
+      "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716",
+      "rows": 1034715
+    },
+    {
+      "index": 13,
+      "name": "00013.parquet",
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/13.parquet",
+      "bytes": 2148275619,
+      "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993",
+      "rows": 1046737
+    },
+    {
+      "index": 14,
+      "name": "00014.parquet",
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/14.parquet",
+      "bytes": 574962194,
+      "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e",
+      "rows": 281664
+    }
+  ],
+  "raw_records": 6505848
+}
