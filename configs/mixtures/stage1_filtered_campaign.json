@@ -1,0 +1,26 @@
+{
+  "pretraining_aliases": {
+    "fineweb": "fineweb_edu2_joint15",
+    "finemath": "finemath_joint64",
+    "codeparrot": "codeparrot_joint10"
+  },
+  "prepared_token_target": 4750000000,
+  "sft_top_k": 20,
+  "storage": {
+    "checkpoint_gib": 2.25,
+    "failed_attempt_reserve": 10,
+    "working_reserve_gib": 60
+  },
+  "slurm": {
+    "partition": "champollion",
+    "gpus": 8,
+    "gpu_type": "nvidia_a100-sxm4-80gb",
+    "cpus": 64,
+    "memory": "512G",
+    "parent_time": "04:00:00",
+    "child_time": "01:00:00",
+    "concurrency": 10,
+    "poll_seconds": 30,
+    "exclusive": true
+  }
+}

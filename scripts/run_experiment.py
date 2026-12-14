@@ -375,6 +375,12 @@ class Experiment:
             try:
                 self.call(name, training_command(self.config, name, self.tag, parent))
                 ckpt = read_checkpoint(self.base, source, self.tag, stage["iterations"])
+                if name == "pretraining" and stage["scheduling_mode"] == "capped_crop_compensated":
+                    mode = stage["scheduling_mode"]
+                    if (ckpt.meta.get("user_config", {}).get("scheduling_mode") != mode
+                            or ckpt.meta.get("dataloader_state_dict", {}).get("scheduling_mode") != mode
+                            or "capped_buffered_tokens" not in ckpt.meta.get("pretrain_exposure", {}).get("totals", {})):
+                        raise ValueError("Checkpoint does not confirm capped crop-compensated pretraining")
                 self.record_checkpoint(ckpt, trained=True)
                 require_optimizer(ckpt, self.world)
                 if parent and (ckpt.ledger["stages"][:-1] != parent.ledger["stages"]

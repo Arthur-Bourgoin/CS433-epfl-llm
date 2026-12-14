@@ -40,6 +40,7 @@ class RunnerTest(unittest.TestCase):
         self.calls = []
         self.failure = None
         self.sft_cost_override = None
+        self.omit_capped_metadata = False
         self.arch = asdict(build_model({"depth": 12, "max_seq_len": 1024}).config)
         stack.enter_context(patch.object(runner.Experiment, "call", autospec=True, side_effect=self.call))
 
@@ -99,6 +100,13 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(read_json(directory / "provenance.json")["config"]["pretraining"]["scheduling_mode"],
                          "capped_crop_compensated")
 
+    def test_capped_run_requires_checkpoint_evidence(self):
+        self.omit_capped_metadata = True
+        config = self.config("missing_capped_metadata", "pretrain")
+        config["pretraining"]["scheduling_mode"] = "capped_crop_compensated"
+        with self.assertRaisesRegex(ValueError, "does not confirm capped"):
+            self.execute(config)
+
     def call(self, experiment, stage, command):
         self.calls.append((experiment.eid, stage, command))
         with (experiment.directory / "train.log").open("a") as log:
@@ -130,6 +138,11 @@ class RunnerTest(unittest.TestCase):
                     "user_config": {"num_iterations": stage_config["iterations"]}, "compute_ledger": ledger}
             if is_base:
                 meta["pretrain_exposure"] = {"sources": {"arbitrary.alias": {"actual_input_proportion": 1.0}}}
+                if stage_config["scheduling_mode"] == "capped_crop_compensated" and not self.omit_capped_metadata:
+                    mode = stage_config["scheduling_mode"]
+                    meta["user_config"]["scheduling_mode"] = mode
+                    meta["dataloader_state_dict"] = {"scheduling_mode": mode}
+                    meta["pretrain_exposure"]["totals"] = {"capped_buffered_tokens": 0}
             else:
                 meta["sft_exposure"] = {"sources": {"magicoder_filtered": {"actual_supervised_proportion": 0.8}}}
                 if "--mixture-proportions" in command:

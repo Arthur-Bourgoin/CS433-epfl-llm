@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sqlite3
 import subprocess
 import tempfile
 import unittest
@@ -12,11 +13,15 @@ from unittest.mock import patch
 
 from nanochat.compute import ledger_add_stage, new_ledger
 from scripts.experiment_checkpoints import read_json, sha256, tokenizer_fingerprints
-from scripts.run_experiment import checkpoint_tag_lock, run_experiment, write_json
+from scripts.run_experiment import checkpoint_tag_lock, run_experiment, training_command, write_json
+from scripts.prepare_filtered_pretraining import load_decisions
 from scripts.mixture_campaign import approve, authorize, execute, parser_for_cli, preflight
 from mixture_optimization.campaign import (Campaign, DEFAULT_MANIFEST, DEFAULT_SETTINGS, append_batch,
                                            attempt_id, checkpoint_ref, initialize, validate_manifest)
-from mixture_optimization.campaign_inputs import SUBSETS, measure_capacity, require_checkpoint_space, storage_plan, verify_sft_build
+from mixture_optimization.campaign_inputs import (SUBSETS, build_freeze, measure_capacity, require_checkpoint_space,
+                                                  storage_plan, verify_pretraining_spec, verify_sft_build)
+from mixture_optimization.design import ROOT, digest
+from mixture_optimization.pretraining_filters import fineweb_edu, set_fineweb_decisions
 from mixture_optimization.campaign_retention import maintain_retention
 from mixture_optimization.campaign_results import observations
 from mixture_optimization.campaign_slurm import (Slurm, admit, claim_shared, outstanding, reconcile, refresh, retry,
@@ -25,6 +30,8 @@ from mixture_optimization.campaign_slurm import (Slurm, admit, claim_shared, out
 
 MANIFEST = read_json(DEFAULT_MANIFEST)
 SETTINGS = read_json(DEFAULT_SETTINGS)
+FILTERED = ROOT / "results/mixture_optimization/stage1_filtered/manifest.json"
+FILTERED_SETTINGS = read_json(ROOT / "configs/mixtures/stage1_filtered_campaign.json")
 ARCH = {"n_layer": 12, "n_embd": 768, "sequence_len": 1024, "window_pattern": "L",
         "n_head": 6, "n_kv_head": 6, "vocab_size": 32768}
 
@@ -369,10 +376,129 @@ class CampaignTests(unittest.TestCase):
             load.return_value.get_vocab_size.return_value = 32768
             load.return_value.get_bos_token_id.return_value = 123
             load.return_value.encode.side_effect = lambda texts, prepend, num_threads: [[prepend] + list(text) for text in texts]
-            row = measure_capacity(self.base, [alias])["sources"][alias]
+            row = measure_capacity(self.base, [alias], context=2)["sources"][alias]
         self.assertEqual(row["tokens"], 56)
         self.assertEqual(row["rank_tokens"], [7] * 8)
         self.assertEqual(row["raw_shards"], 1)
+        self.assertEqual(row["capped_tokens"], 48)
+        self.assertEqual(row["rank_capped_tokens"], [6] * 8)
+        manifest_path = root / "manifest.json"
+        changed = read_json(manifest_path)
+        changed["spec"]["num_shards"] = 2
+        write_json(manifest_path, changed)
+        with self.assertRaisesRegex(ValueError, "Invalid build fingerprint"):
+            measure_capacity(self.base, [alias])
+
+    def test_relaunch_preserves_exact_assignments_and_explicit_scheduler(self):
+        manifest = read_json(FILTERED)
+        with self.assertRaisesRegex(ValueError, "manifest bytes differ"):
+            initialize(self.root / "rejected", FILTERED, FILTERED_SETTINGS)
+        new = initialize(self.root / "filtered", FILTERED, FILTERED_SETTINGS, manifest_sha256=sha256(FILTERED))
+        old = initialize(self.root / "historical", DEFAULT_MANIFEST, SETTINGS)
+        self.assertEqual((len(new.parents), len(new.children)), (24, 768))
+        self.assertEqual(manifest["sft_mixtures"], MANIFEST["sft_mixtures"])
+        for field in ("parents", "children"):
+            normalized = json.loads(json.dumps(manifest[field]).replace(manifest["campaign_id"], MANIFEST["campaign_id"]))
+            self.assertEqual(normalized, MANIFEST[field])
+        self.assertNotEqual(new.state["recipe_id"], old.state["recipe_id"])
+        self.assertNotEqual(new.state["campaign_id"], old.state["campaign_id"])
+        parent = next(row for row in new.parents if new.parents[row]["p"] == [.6, .2, .2])
+        path = new.path / "templates/parents" / f"{parent}.json"
+        resolved = run_experiment(path, self.base, dry_run=True)
+        self.assertEqual(resolved["pretraining"]["mixture"],
+                         {"fineweb_edu2_joint15": .6, "finemath_joint64": .2, "codeparrot_joint10": .2})
+        command = training_command(resolved, "pretraining", "filtered")
+        self.assertEqual(command[command.index("--scheduling-mode") + 1], "capped_crop_compensated")
+        self.assertNotIn("scheduling_mode", old.template(next(iter(old.parents)))["pretraining"])
+
+    def test_filtered_input_validation_and_below_target_approval(self):
+        from scripts.prepare_data import SOURCES
+
+        recipe = read_json(FILTERED)["recipe"]
+        sources = {}
+        capacities = {"schema_version": 1, "tokenizer": tokenizer_fingerprints(self.base), "sources": {},
+                      "context_length": 1024}
+        benchmark = {"math_val.jsonl": "math", "code_val.jsonl": "code"}
+        aliases = FILTERED_SETTINGS["pretraining_aliases"]
+        for registry, alias in aliases.items():
+            spec = copy.deepcopy(recipe["reference_data_builds"]["pretraining"][registry])
+            if "filter" in spec:
+                study = read_json(ROOT / spec["notes"]["filter_provenance"]["score_study"])
+                spec["notes"]["score_snapshots"] = {f"{g['name']}/part-{i}.sqlite": "a" * 64
+                                                    for g in study["groups"] for i in range(len(g["partitions"]))}
+            entry = SOURCES[registry]
+            endpoint = f"https://huggingface.co/api/datasets/{entry['repo']}/parquet/{entry['config']}/{entry['split']}"
+            inputs = [{"url": f"{endpoint}/{i}.parquet", "sha256": None} for i in range(spec["num_shards"])]
+            sources[alias] = {"spec": spec, "inputs": inputs, "fingerprint": alias, "counts": {"train": 16},
+                              "decontamination": {"suites": [{"file": k, "sha256": v} for k, v in benchmark.items()]},
+                              "data_flops": float(spec.get("data_flops", 0))}
+            n = 1_000_000_000 if registry == "fineweb" else 600_000_000
+            capacities["sources"][alias] = {"fingerprint": alias, "files": {}, "tokens": n * 8,
+                                             "rank_tokens": [n] * 8, "document_count": 16,
+                                             "raw_shards": spec["num_shards"],
+                                             "capped_tokens": n * 4, "rank_capped_tokens": [n // 2] * 8}
+        alias = aliases["fineweb"]
+        capacities["sources"][alias].update(tokens=80, rank_tokens=[10]*8, capped_tokens=40, rank_capped_tokens=[5]*8)
+        for mutate, error in (
+            (lambda s: s["spec"].update(registry="other"), "Unauthorized"),
+            (lambda s: s["inputs"][0].update(url="https://invalid"), "catalog shard"),
+            (lambda s: s["decontamination"].update(suites=[]), "decontamination"),
+            (lambda s: s["spec"]["notes"]["filter_provenance"].update(raw_threshold=3), "reviewed spec"),
+            (lambda s: s["spec"]["notes"]["filter_provenance"].update(implementation_sha256="changed"),
+             "Filter implementation changed"),
+        ):
+            source = copy.deepcopy(sources[alias])
+            mutate(source)
+            with self.assertRaisesRegex(ValueError, error):
+                verify_pretraining_spec(source, "fineweb", alias, recipe, benchmark)
+        old_recipe = MANIFEST["recipe"]
+        historical_code = aliases["codeparrot"]
+        verify_pretraining_spec(sources[historical_code], "codeparrot", historical_code, old_recipe, benchmark)
+
+        campaign = initialize(self.root / "filtered", FILTERED, FILTERED_SETTINGS,
+                              manifest_sha256=sha256(FILTERED))
+        recorded = next(iter(campaign.manifest["source_masses"]["sft"].values()))
+        capacities["tokenizer"]["tokenizer.pkl"] = recorded["identity"]["tokenizer_sha256"]
+        with patch("torch.version.cuda", "test"), \
+                patch("mixture_optimization.campaign_inputs.HISTORICAL_TOKENIZER_BYTES", capacities["tokenizer"]["token_bytes.pt"]), \
+                patch("mixture_optimization.campaign_inputs.tokenizer_fingerprints", return_value=capacities["tokenizer"]), \
+                patch("mixture_optimization.campaign_inputs.benchmark_identity", return_value=benchmark), \
+                patch("mixture_optimization.campaign_inputs.verify_sft_build", return_value=({}, {})), \
+                patch("mixture_optimization.campaign_inputs.require_checkpoint_space", return_value={}), \
+                patch("mixture_optimization.campaign_inputs.prepared_manifest",
+                      side_effect=lambda base, name, kind: (base, sources[name], {}, {"val/part.parquet": ""})):
+            with self.assertRaisesRegex(ValueError, "below"):
+                build_freeze(campaign, self.base, capacities)
+            freeze = build_freeze(campaign, self.base, capacities, [alias])
+            self.assertTrue(freeze["capacity_reviews"]["fineweb"]["below_target_accepted"])
+            self.assertEqual(freeze["capacity_reviews"]["fineweb"]["capped_tokens"], 40)
+            capacities["sources"][alias]["fingerprint"] = "stale"
+            with self.assertRaisesRegex(ValueError, "current prepared capacity"):
+                build_freeze(campaign, self.base, capacities, [alias])
+
+    def test_fineweb_cache_uses_raw_threshold_and_original_score_for_duplicates(self):
+        lookup = {name: hashlib.sha256(name.encode()).hexdigest() for name in ("below", "equal", "above")}
+        study = {"groups": [], "unique_documents": 3, "raw_threshold_counts": {"2.0": 2}}
+        for group, scores in (("first", {"below": 1.99, "equal": 2.0}), ("second", {"below": 4.0, "above": 2.1})):
+            path = self.root / group / "part-0.sqlite"
+            path.parent.mkdir()
+            identity = {"group": group}
+            with sqlite3.connect(path) as db:
+                db.execute("CREATE TABLE metadata(key, value)")
+                db.execute("INSERT INTO metadata VALUES ('identity', ?)", (json.dumps(identity),))
+                db.execute("CREATE TABLE scores(hash, score)")
+                db.executemany("INSERT INTO scores VALUES (?,?)", [(lookup[key], value) for key, value in scores.items()])
+            study["groups"].append({"name": group, "raw_shards": [],
+                                    "partitions": [{"identity_sha256": digest(identity), "documents": len(scores)}]})
+        decisions, snapshots = load_decisions(self.root, self.base, study, 2.0)
+        self.assertEqual(set(snapshots), {"first/part-0.sqlite", "second/part-0.sqlite"})
+        set_fineweb_decisions(decisions)
+        self.addCleanup(set_fineweb_decisions, None)
+        self.assertFalse(fineweb_edu("below", {}))
+        self.assertTrue(fineweb_edu("equal", {}))
+        self.assertTrue(fineweb_edu("above", {}))
+        with self.assertRaisesRegex(ValueError, "No archived FineWeb score"):
+            fineweb_edu("missing", {})
 
     def test_incompatible_cache_reports_source_and_context(self):
         spec = {"registry": "mbpp"}

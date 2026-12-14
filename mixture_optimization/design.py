@@ -72,6 +72,22 @@ def reference_recipe(path, *, default_scheduling_mode=None):
     return recipe
 
 
+def campaign_recipe(config, *, default_scheduling_mode=None):
+    """Resolve the reference recipe and bind the selected catalog builds, if specified."""
+    data_config = config.get("pretraining_data_config")
+    recipe = reference_recipe(config["reference_config"], default_scheduling_mode=default_scheduling_mode)
+    if data_config:
+        builds = read_json(ROOT / data_config)["pretrain"]
+        aliases = {spec["registry"]: alias for alias, spec in builds.items()}
+        if len(builds) != len(P_SOURCES) or set(aliases) != set(P_SOURCES):
+            raise ValueError("Expected exactly one build of each approved pretraining registry")
+        if recipe["pretraining"].get("scheduling_mode") != "capped_crop_compensated":
+            raise ValueError("The new campaign requires explicit capped_crop_compensated scheduling")
+        recipe["pretraining_aliases"] = aliases
+        recipe["reference_data_builds"]["pretraining"] = {name: builds[aliases[name]] for name in P_SOURCES}
+    return recipe
+
+
 def source_masses(context, pretraining_counts=None):
     """Reuse saved SFT summaries and verify existing local caches when present."""
     from scripts.compute_sft_token_masses import load_cached_token_masses

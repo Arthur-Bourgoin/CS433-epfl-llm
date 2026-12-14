@@ -12,7 +12,7 @@ From the repository root, an environment with PyTorch, NumPy and the existing Ma
 python -m scripts.generate_mixture_design
 ```
 
-New designs default to the separate `results/mixture_optimization/stage1_capped` directory and record capped compensation in their recipe identity. An explicit scheduler in the reference config overrides this default. The accepted Stage 1 archive below retains its fetched scheduler and original hash. The existing campaign deployment command still accepts only that frozen manifest.
+New designs default to the separate `results/mixture_optimization/stage1_capped` directory and record capped compensation in their recipe identity. An explicit scheduler in the reference config overrides this default for design-only runs. The accepted Stage 1 archive below retains its fetched scheduler and original hash. Deployment of the [filtered Stage 1 relaunch](FILTERED_MIXTURE_CAMPAIGN.md) takes a separate reviewed manifest checksum and binds the approved prepared builds.
 
 The project's Python 3.10 virtual environment had the planner and NumPy 2.2.6. System Python 3.12 had Matplotlib. Generate a fresh design without plots or redraw the accepted archive's existing figures with:
 

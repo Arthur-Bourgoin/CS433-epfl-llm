@@ -25,6 +25,9 @@ results/sft/plots/*
 !results/mixture_optimization/
 results/mixture_optimization/*
 !results/mixture_optimization/stage1/
+!results/mixture_optimization/stage1_filtered/
+results/mixture_optimization/stage1_filtered/*
+!results/mixture_optimization/stage1_filtered/manifest.json
 !results/stage1_cluster/
 !results/stage1_pilots/
 !results/stage1_campaign/

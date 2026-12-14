@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from mixture_optimization.design import ROOT, build_design, design_analysis, read_json, reference_recipe, source_masses
+from mixture_optimization.design import ROOT, build_design, campaign_recipe, design_analysis, read_json, source_masses
 from mixture_optimization.reporting import write_artifacts, write_plots
 
 
@@ -28,7 +28,7 @@ def main():
         from nanochat.dataloader import DEFAULT_PRETRAIN_SCHEDULING_MODE
 
         config = read_json(args.config)
-        recipe = reference_recipe(config["reference_config"], default_scheduling_mode=DEFAULT_PRETRAIN_SCHEDULING_MODE)
+        recipe = campaign_recipe(config, default_scheduling_mode=DEFAULT_PRETRAIN_SCHEDULING_MODE)
         masses = source_masses(recipe["architecture"]["context_length"], config.get("pretraining_token_masses"))
         manifest = build_design(config, recipe, masses)
         if manifest_path.exists() and read_json(manifest_path)["design_id"] != manifest["design_id"]:

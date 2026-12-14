@@ -11,7 +11,7 @@ from filelock import FileLock
 
 from scripts.experiment_checkpoints import load_completed, read_json, safe_name, sha256
 from scripts.run_experiment import write_json
-from .design import P_SOURCES, Q_SOURCES, ROOT, digest, reference_recipe
+from .design import P_SOURCES, Q_SOURCES, ROOT, campaign_recipe, digest, reference_recipe
 from .sampling import lattice_id, simplex, simplex_key
 
 
@@ -101,7 +101,7 @@ def validate_manifest(manifest, *, strict=False):
                  and original["q_id"] == row["q_id"] and original["parent_id"] == row["parent_id"]),
                 f"Invalid child repetition {cid}")
     if strict:
-        require(manifest["stage"] == 1 and manifest["design_id"] == design_identity(manifest) == DESIGN_ID,
+        require(manifest["stage"] == 1 and manifest["design_id"] == design_identity(manifest),
                 "This command requires the accepted Stage 1 design")
         cfg = manifest["config"]
         require(len(parents) == 24 and len({p["p_id"] for p in parents.values()}) == 21,
@@ -175,6 +175,9 @@ def validate_settings(settings, manifest):
     require(set(aliases) == set(P_SOURCES) and len(set(aliases.values())) == 3, "Invalid pretraining alias mapping")
     for alias in aliases.values():
         safe_name(alias)
+    if "pretraining_aliases" in manifest["recipe"]:
+        require(aliases == manifest["recipe"]["pretraining_aliases"],
+                "Campaign aliases differ from the approved design")
     resources = settings["slurm"]
     require(resources["gpus"] == manifest["recipe"]["runtime"]["num_gpus"] == 8,
             "The reviewed recipe requires eight GPUs/ranks")
@@ -375,15 +378,25 @@ class Campaign:
         return attempt
 
 
-def initialize(path, manifest_path, settings, *, smoke=False):
+def initialize(path, manifest_path, settings, *, smoke=False, manifest_sha256=None):
     path = Path(path).resolve()
     settings = operational_settings(settings)
     path.mkdir(parents=True, exist_ok=True)
     with FileLock(str(path / ".campaign.lock")):
-        require(sha256(manifest_path) == DESIGN_SHA256, "The accepted Stage 1 manifest bytes differ")
+        manifest_sha = sha256(manifest_path)
+        require(manifest_sha == (manifest_sha256 or DESIGN_SHA256), "The accepted Stage 1 manifest bytes differ")
         manifest = read_json(manifest_path)
         validate_manifest(manifest, strict=True)
-        require(manifest["recipe"] == reference_recipe(manifest["recipe"]["reference_config"]["path"]),
+        if manifest_sha == DESIGN_SHA256:
+            require(manifest["design_id"] == DESIGN_ID, "The historical Stage 1 identity differs")
+            expected_recipe = reference_recipe(manifest["recipe"]["reference_config"]["path"])
+        else:
+            require(path != DEFAULT_CAMPAIGN.resolve()
+                    and manifest["campaign_id"] != read_json(DEFAULT_MANIFEST)["campaign_id"],
+                    "Use a distinct campaign ID and path for the new design")
+            expected_recipe = campaign_recipe(manifest["config"], default_scheduling_mode="capped_crop_compensated")
+            require("pretraining_aliases" in expected_recipe, "New Stage 1 manifests must bind their prepared builds")
+        require(manifest["recipe"] == expected_recipe,
                 "Accepted recipe differs from the current official reference plan")
         validate_settings(settings, manifest)
         deployed = smoke_manifest(manifest) if smoke else manifest
@@ -402,7 +415,7 @@ def initialize(path, manifest_path, settings, *, smoke=False):
             write_json(state_path, {"schema_version": 1, "campaign_id": deployed["campaign_id"],
                                     "base_design_id": manifest["design_id"], "reduced": smoke,
                                     "manifest": {"path": "manifest.json", "sha256": sha256(snapshot)},
-                                    "accepted_manifest_sha256": sha256(manifest_path),
+                                    "accepted_manifest_sha256": manifest_sha,
                                     "recipe_id": digest(deployed["recipe"]), "settings": settings,
                                     "requests": {}, "attempts": [], "extensions": [], "freeze": None,
                                     "pilot_approved_at": None,

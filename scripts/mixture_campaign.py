@@ -36,6 +36,7 @@ def parser_for_cli():
 
     setup = sub("prepare", "Validate the accepted manifest and write configuration templates")
     setup.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    setup.add_argument("--manifest-sha256", help="Reviewed file SHA-256 for a new Stage 1 design")
     setup.add_argument("--settings", type=Path, default=DEFAULT_SETTINGS)
     setup.add_argument("--smoke", action="store_true", help="Create an isolated four-step pilot")
     inputs = sub("capacity", "Measure prepared pretraining BOS-inclusive capacity")
@@ -138,7 +139,8 @@ def execute(args):
     if action == "prepare":
         if args.smoke and args.campaign == DEFAULT_CAMPAIGN:
             raise ValueError("Choose a separate --campaign path for the reduced pilot")
-        campaign = initialize(args.campaign, args.manifest, read_json(args.settings), smoke=args.smoke)
+        campaign = initialize(args.campaign, args.manifest, read_json(args.settings), smoke=args.smoke,
+                              manifest_sha256=args.manifest_sha256)
         return {"campaign": str(campaign.path), "design_id": campaign.state["base_design_id"],
                 "parents": len(campaign.parents), "children": len(campaign.children),
                 "child_tranches": dict(Counter(c["tranche"] for c in campaign.children.values())),
@@ -151,7 +153,8 @@ def execute(args):
     if action == "capacity":
         require(args.threads > 0, "Tokenizer thread count must be positive")
         aliases = args.aliases or list(campaign.settings["pretraining_aliases"].values())
-        report = measure_capacity(shared_base(), aliases, args.threads)
+        report = measure_capacity(shared_base(), aliases, args.threads,
+                                  context=campaign.manifest["recipe"]["architecture"]["context_length"])
         write_json(args.output, report)
         return {"report": str(args.output), "tokens": {k: v["tokens"] for k, v in report["sources"].items()}}
     if action in {"launch", "retry"}:

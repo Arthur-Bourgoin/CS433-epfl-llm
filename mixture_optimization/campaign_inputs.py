@@ -1,9 +1,11 @@
 """Read-only input checks and the approved pretraining capacity measurement."""
 import hashlib
+from importlib.util import find_spec
 from importlib.metadata import version
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -117,7 +119,79 @@ def prepared_manifest(base, alias, kind):
     return directory, manifest, files, outputs
 
 
-def measure_capacity(base, aliases, threads=4):
+def verify_filter_spec(spec):
+    """Verify the code and declared dependencies that the pipeline fingerprints in its spec."""
+    selector = spec.get("filter")
+    require(isinstance(selector, str) and re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*:[A-Za-z_]\w*", selector),
+            "Expected an official module:function selection hook")
+    notes = spec.get("notes")
+    require(isinstance(notes, dict) and isinstance(notes.get("filter_provenance"), dict),
+            "A filtered pretraining build needs notes.filter_provenance")
+    provenance = notes["filter_provenance"]
+    module, _, _ = selector.partition(":")
+    try:
+        implementation = find_spec(module)
+    except ModuleNotFoundError:
+        implementation = None
+    require(implementation and implementation.origin, f"Missing filter implementation: {module}")
+    path = Path(implementation.origin).resolve()
+    require(path.is_relative_to(ROOT.resolve()) and path.is_file()
+            and sha256(path) == provenance.get("implementation_sha256"),
+            f"Filter implementation changed: {module}; update provenance and build under a fresh alias")
+    dependencies = provenance.get("dependencies", {})
+    require(isinstance(dependencies, dict), "Invalid filter dependency identities")
+    for relative, expected in dependencies.items():
+        path = (ROOT / relative).resolve()
+        require(path.is_relative_to(ROOT.resolve()) and path.is_file() and sha256(path) == expected,
+                f"Filter dependency changed: {relative}")
+    if "score_study" in provenance:
+        require(provenance["score_study"] in dependencies, "The score study must be a fingerprinted dependency")
+    return provenance
+
+
+def verify_pretraining_spec(source, registry, alias, recipe, benchmark_fingerprints):
+    from scripts.prepare_data import SOURCES
+
+    spec = source["spec"]
+    require(registry in SOURCES and spec.get("registry") == registry, f"Unauthorized pretraining registry for {alias}")
+    require(type(spec.get("num_shards")) is int and spec["num_shards"] == len(source["inputs"]) > 0,
+            f"Actual approved input shard count does not match the spec for {alias}")
+    entry = SOURCES[registry]
+    endpoint = f"https://huggingface.co/api/datasets/{entry['repo']}/parquet/{entry['config']}/{entry['split']}"
+    require([row.get("url") for row in source["inputs"]] ==
+            [f"{endpoint}/{i}.parquet" for i in range(spec["num_shards"])],
+            f"Unexpected catalog shard URLs or ordering for {alias}")
+    expected = recipe["reference_data_builds"]["pretraining"][registry]
+    if "filter" in spec:
+        require(set(spec) <= {"registry", "num_shards", "filter", "data_flops", "notes", "seed", "val_docs"},
+                f"Unsupported pretraining filter specification for {alias}")
+        provenance = verify_filter_spec(spec)
+        notes = spec["notes"].copy()
+        if "score_study" in provenance:
+            study = read_json(ROOT / provenance["score_study"])
+            expected_snapshots = {f"{group['name']}/part-{i}.sqlite" for group in study["groups"]
+                                  for i in range(len(group["partitions"]))}
+            snapshots = notes.pop("score_snapshots", {})
+            require(isinstance(snapshots, dict) and set(snapshots) == expected_snapshots
+                    and all(isinstance(s, str) and re.fullmatch(r"[a-f0-9]{64}", s) for s in snapshots.values()),
+                    f"Missing verified score snapshot identities for {alias}")
+            require(source.get("data_flops") == float(study["data_flops"])
+                    and spec.get("data_flops") == study["data_flops"], f"Wrong scoring FLOPs for {alias}")
+        require({**spec, "notes": notes} == expected, f"Prepared filter differs from the reviewed spec for {alias}")
+    else:
+        require(set(spec) == {"registry", "num_shards"}, f"Unexpected unfiltered catalog spec for {alias}")
+        if alias in P_SOURCES:
+            require(alias == registry and spec == expected, f"Use a fresh alias for an expanded build of {registry}")
+    if "pretraining_aliases" in recipe:
+        require(alias == recipe["pretraining_aliases"][registry], f"Wrong alias for {registry}")
+        if "filter" not in spec:
+            require(spec == expected, f"Prepared source differs from the reviewed spec for {alias}")
+    suite = source.get("decontamination", {}).get("suites", [])
+    require({entry["file"]: entry["sha256"] for entry in suite} == benchmark_fingerprints,
+            f"Expected the official benchmark decontamination build for {alias}")
+
+
+def measure_capacity(base, aliases, threads=4, *, context=1024):
     """Stream prepared Parquets and count exactly one official BOS per document."""
     import pyarrow.parquet as pq
     from nanochat.tokenizer import RustBPETokenizer
@@ -126,11 +200,12 @@ def measure_capacity(base, aliases, threads=4):
     fingerprints = tokenizer_fingerprints(base)
     tokenizer = RustBPETokenizer.from_directory(str(base / "tokenizer"))
     require(tokenizer.get_vocab_size() == 32768, "Expected the official 32768-token tokenizer")
-    report = {"schema_version": 1, "tokenizer": fingerprints,
+    report = {"schema_version": 1, "tokenizer": fingerprints, "context_length": context,
               "convention": "sum(len(official tokenizer encode(document, prepend=BOS))) over prepared train rows",
               "sources": {}}
     for alias, (directory, manifest, files, outputs) in prepared.items():
         tokens = [0] * 8
+        capped_tokens = [0] * 8
         docs = [0] * 8
         for relative, expected in outputs.items():
             path = directory / relative
@@ -138,6 +213,7 @@ def measure_capacity(base, aliases, threads=4):
             is_train = relative.startswith("train/")
             content = hashlib.sha256()
             for group in range(wrapped.num_row_groups):
+                group_offset = 0
                 for batch in wrapped.iter_batches(batch_size=512, row_groups=[group], columns=["text"]):
                     texts = batch.column(0).to_pylist()
                     for text in texts:
@@ -145,9 +221,11 @@ def measure_capacity(base, aliases, threads=4):
                     if is_train:
                         ids = tokenizer.encode(texts, prepend=tokenizer.get_bos_token_id(), num_threads=threads)
                         for offset, row in enumerate(ids):
-                            rank = ((group % 8) if wrapped.num_row_groups >= 8 else offset % 8)
+                            rank = group % 8 if wrapped.num_row_groups >= 8 else (group_offset + offset) % 8
                             docs[rank] += 1
                             tokens[rank] += len(row)
+                            capped_tokens[rank] += min(len(row), context + 1)
+                        group_offset += len(ids)
             require(content.hexdigest() == expected, f"Prepared content hash changed: {path}")
         require(sum(docs) == manifest["counts"]["train"] and min(tokens) > 0, f"Invalid train counts for {alias}")
         require(all(stamp(base / name) == value for name, value in files.items()), f"Build changed while counting {alias}")
@@ -156,6 +234,7 @@ def measure_capacity(base, aliases, threads=4):
             "document_count": sum(docs), "val_document_count": manifest["counts"]["val"],
             "parquet_parts": sum(name.startswith("train/") for name in outputs), "tokens": sum(tokens),
             "rank_tokens": tokens, "rank_documents": docs, "files": files,
+            "capped_tokens": sum(capped_tokens), "rank_capped_tokens": capped_tokens,
         }
         print(f"{alias}: {sum(docs):,} prepared train documents, {sum(tokens):,} BOS-inclusive tokens", file=sys.stderr)
     require(tokenizer_fingerprints(base) == fingerprints, "Tokenizer changed while counting")
@@ -216,25 +295,23 @@ def build_freeze(campaign, base, capacities, accept_below=()):
     freeze["capacity_reviews"] = {}
     for registry, alias in aliases.items():
         _, source, files, outputs = prepared_manifest(base, alias, "pretrain")
-        spec = source["spec"]
-        require(set(spec) == {"registry", "num_shards"} and spec["registry"] == registry,
-                f"Expected an unfiltered catalog build for {alias}")
-        require(type(spec["num_shards"]) is int and spec["num_shards"] == len(source["inputs"]) > 0,
-                f"Actual approved input shard count does not match the spec for {alias}")
-        if alias in P_SOURCES:
-            require(alias == registry and spec == recipe["reference_data_builds"]["pretraining"][registry],
-                    f"Use a fresh alias for an expanded build of {registry}")
-        suite = source.get("decontamination", {}).get("suites", [])
-        require({entry["file"]: entry["sha256"] for entry in suite} == freeze["benchmark_fingerprints"],
-                f"Expected the official benchmark decontamination build for {alias}")
+        verify_pretraining_spec(source, registry, alias, recipe, freeze["benchmark_fingerprints"])
         measured = capacities["sources"].get(alias, {})
         require(measured.get("fingerprint") == source["fingerprint"] and measured.get("files") == files
                 and measured.get("document_count") == source["counts"]["train"]
+                and measured.get("raw_shards") == source["spec"]["num_shards"]
                 and measured.get("tokens", 0) > 0 and len(measured.get("rank_tokens", [])) == 8,
                 f"Measure the current prepared capacity for {alias}")
         total = measured["tokens"]
         require(sum(measured["rank_tokens"]) == total and min(measured["rank_tokens"]) > 0,
                 f"Invalid per-rank capacity for {alias}")
+        capped = measured.get("capped_tokens")
+        rank_capped = measured.get("rank_capped_tokens")
+        if capped is not None:
+            require(capacities.get("context_length") == recipe["architecture"]["context_length"]
+                    and isinstance(rank_capped, list) and len(rank_capped) == 8
+                    and all(0 < c <= n for c, n in zip(rank_capped, measured["rank_tokens"]))
+                    and sum(rank_capped) == capped, f"Invalid capped capacity for {alias}")
         require(total >= target or alias in accept_below,
                 f"{alias} has {total:,} tokens below {target:,}. Review before explicitly accepting.")
         require(any(name.startswith("val/") and name.endswith(".parquet") for name in outputs),
@@ -251,6 +328,12 @@ def build_freeze(campaign, base, capacities, accept_below=()):
                                             / (8 * min(measured["rank_tokens"])),
             } for row in campaign.parents.values()},
         }
+        if capped is not None:
+            review = freeze["capacity_reviews"][registry]
+            review.update(capped_tokens=capped, rank_capped_tokens=rank_capped)
+            for demand in review["parent_demands"].values():
+                demand.update(capped_pass_lower_bound=demand["positions"] / capped,
+                              worst_rank_capped_pass_lower_bound=demand["positions"] / (8 * min(rank_capped)))
     context = recipe["architecture"]["context_length"]
     for alias in Q_SOURCES:
         verified, files = verify_sft_build(base, alias, context, recipe["reference_data_builds"]["sft"][alias], recorded[alias])

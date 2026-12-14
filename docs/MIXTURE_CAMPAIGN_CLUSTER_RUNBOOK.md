@@ -1,5 +1,7 @@
 # Stage 1 cluster runbook
 
+For the capped-compensation campaign with educationally filtered FineWeb, use the [filtered Stage 1 runbook](FILTERED_MIXTURE_CAMPAIGN.md).
+
 Use the reviewed checkout and exact Stage 1 manifest supplied by Arthur. The design ID is `stage1-7f42caebd263fbb02c53`. Its manifest SHA-256 is `74208ef213c021e834da1227dde178af6753d84b0429e5b3c8d1d5920ff1d305`. Run the controller from a persistent login session and use the same user, checkout path and shared data root through the campaign. The commands below require review and active execution on the cluster.
 
 ## 1. Environment and storage
