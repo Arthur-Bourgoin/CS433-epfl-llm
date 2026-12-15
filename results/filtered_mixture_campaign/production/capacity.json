@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "tokenizer": {
+    "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+    "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "context_length": 1024,
+  "convention": "sum(len(official tokenizer encode(document, prepend=BOS))) over prepared train rows",
+  "sources": {
+    "fineweb_edu2_joint15": {
+      "fingerprint": "bce9082211f57abceb5142e2c687fc1f13505df5559d54718d384f6b7f78777e",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 15,
+        "filter": "mixture_optimization.pretraining_filters:fineweb_edu",
+        "data_flops": 1156178986715775614,
+        "notes": {
+          "filter_provenance": {
+            "raw_threshold": 2.0,
+            "implementation_sha256": "cc156f72c9314fb163f5ac8a8fe74867c142e6f6fb12f6cc0818ddeb4c80a74a",
+            "score_study": "configs/data/fineweb_edu_score_study.json",
+            "dependencies": {
+              "configs/data/fineweb_edu_score_study.json": "0478d6a71996418f5d65fec5dbf7b725331aa317eed28e473a84946fc338ccaa",
+              "scripts/prepare_filtered_pretraining.py": "4880a9c9163cc59e23803dd120558c6701d9ae001aa7821d830d0f8b05496bed"
+            }
+          },
+          "score_snapshots": {
+            "joint8-p8/part-0.sqlite": "45a467a7b6d0953bb78c7905337ba01f43176b935c5051cbeae39e3cfe2d7368",
+            "joint8-p8/part-1.sqlite": "45c10335b30e5b161e3d73513528d43ffc1ea5b66a1b7a2def159c3d86b5295d",
+            "joint8-p8/part-2.sqlite": "886944b3dbd8d2ab67bd2cc6f8cc47935e7238cd757f6dddef9e18f344b08105",
+            "joint8-p8/part-3.sqlite": "9314acd14294b4e585ed570b976f7378c5a601eaf2c9c8d344bc7098512d25ff",
+            "joint8-p8/part-4.sqlite": "87840d12548119f0aab6e6e141e685313e5117f064c6d47a5e28a03261077163",
+            "joint8-p8/part-5.sqlite": "f0abf4b403be05aa1bed299f72dd3153fc6a4d9d13f98169e28b533a1fb83de6",
+            "joint8-p8/part-6.sqlite": "432ff9572d3e92a3dfb6e7390e872c3ede3ad43ab2aa0f174f62ace981eabc5c",
+            "joint8-p8/part-7.sqlite": "7e55b7b28e2945bd8ef7a7de7475b4e92e0ae32c354e082a2ffb9cf31173ffae",
+            "remaining7-p8/part-0.sqlite": "6195efabd9c62b6e46646355d3b9f1f05efac1e3bf425a3ffb55d517bb5917cc",
+            "remaining7-p8/part-1.sqlite": "a13ef634bad2cc870dee01a54adfd3d4bca411374f64c52eebbe911cea458829",
+            "remaining7-p8/part-2.sqlite": "72f7c2ecc4583b5ddd4dcf67977ac083a3f5535d7f7aca0f86b80109f59563ae",
+            "remaining7-p8/part-3.sqlite": "1d734252655a061a7909b79bb0f8fc2fd87fa894f4232bb7c8713da01f9ba28a",
+            "remaining7-p8/part-4.sqlite": "c7969c9b8d2401dd131a1e6938ed0bbc2c782db52545c598c7d39f26e41d697d",
+            "remaining7-p8/part-5.sqlite": "d8d9e52024b587874c35f9de489d66c2ecb8492644f1209b8d454b6b06ef40dc",
+            "remaining7-p8/part-6.sqlite": "ae004e0a25196073e3bd2acf7882a0d91cd2bdad2c050fc07c71146b0350ecfd",
+            "remaining7-p8/part-7.sqlite": "2013bb11b12fd935f7a08d3ac5ffa5dc142bfbf97493820c74685f5972dde524"
+          }
+        }
+      },
+      "raw_shards": 15,
+      "document_count": 1831789,
+      "val_document_count": 2000,
+      "parquet_parts": 10,
+      "tokens": 1819857733,
+      "rank_tokens": [
+        232767940,
+        232940515,
+        233288592,
+        227650310,
+        223979063,
+        224200943,
+        222604079,
+        222426291
+      ],
+      "rank_documents": [
+        234496,
+        234496,
+        234496,
+        228160,
+        225280,
+        225280,
+        225280,
+        224301
+      ],
+      "files": {
+        "data/fineweb_edu2_joint15/manifest.json": [
+          7408,
+          1797220365392847526
+        ],
+        "data/fineweb_edu2_joint15/train/part_00000.parquet": [
+          538474978,
+          1797219728486768167
+        ],
+        "data/fineweb_edu2_joint15/train/part_00001.parquet": [
+          537292311,
+          1797219820925939928
+        ],
+        "data/fineweb_edu2_joint15/train/part_00002.parquet": [
+          537357964,
+          1797219874734622506
+        ],
+        "data/fineweb_edu2_joint15/train/part_00003.parquet": [
+          538219029,
+          1797219967539799461
+        ],
+        "data/fineweb_edu2_joint15/train/part_00004.parquet": [
+          537513302,
+          1797220021302487418
+        ],
+        "data/fineweb_edu2_joint15/train/part_00005.parquet": [
+          542447836,
+          1797220114785687867
+        ],
+        "data/fineweb_edu2_joint15/train/part_00006.parquet": [
+          540747791,
+          1797220170155385704
+        ],
+        "data/fineweb_edu2_joint15/train/part_00007.parquet": [
+          540103587,
+          1797220265391586125
+        ],
+        "data/fineweb_edu2_joint15/train/part_00008.parquet": [
+          539770372,
+          1797220331470419634
+        ],
+        "data/fineweb_edu2_joint15/train/part_00009.parquet": [
+          84213541,
+          1797220334135453251
+        ],
+        "data/fineweb_edu2_joint15/val/part_00000.parquet": [
+          5331592,
+          1797219673581076654
+        ]
+      },
+      "capped_tokens": 1149042326,
+      "rank_capped_tokens": [
+        147024359,
+        146884541,
+        146965092,
+        143185152,
+        141570176,
+        141302951,
+        141262704,
+        140847351
+      ]
+    },
+    "finemath_joint64": {
+      "fingerprint": "73b432ece2dec77ae67593a05370fd0bd9bc698228dbb0d2b6410d9ff922b243",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 64
+      },
+      "raw_shards": 64,
+      "document_count": 6697418,
+      "val_document_count": 2000,
+      "parquet_parts": 34,
+      "tokens": 11126488759,
+      "rank_tokens": [
+        1424368282,
+        1420812366,
+        1423292332,
+        1387831194,
+        1366330954,
+        1369402763,
+        1369369232,
+        1365081636
+      ],
+      "rank_documents": [
+        857088,
+        857088,
+        857088,
+        833856,
+        823296,
+        823296,
+        823296,
+        822410
+      ],
+      "files": {
+        "data/finemath_joint64/manifest.json": [
+          22797,
+          1797222756474192120
+        ],
+        "data/finemath_joint64/train/part_00000.parquet": [
+          518507496,
+          1797220008290319195
+        ],
+        "data/finemath_joint64/train/part_00001.parquet": [
+          516241133,
+          1797220078135222160
+        ],
+        "data/finemath_joint64/train/part_00002.parquet": [
+          512224424,
+          1797220147121095397
+        ],
+        "data/finemath_joint64/train/part_00003.parquet": [
+          515804094,
+          1797220218706997611
+        ],
+        "data/finemath_joint64/train/part_00004.parquet": [
+          519730044,
+          1797220288745880713
+        ],
+        "data/finemath_joint64/train/part_00005.parquet": [
+          516806666,
+          1797220358876765335
+        ],
+        "data/finemath_joint64/train/part_00006.parquet": [
+          517419002,
+          1797220428122638793
+        ],
+        "data/finemath_joint64/train/part_00007.parquet": [
+          515384182,
+          1797220496203497556
+        ],
+        "data/finemath_joint64/train/part_00008.parquet": [
+          514369991,
+          1797220566843388147
+        ],
+        "data/finemath_joint64/train/part_00009.parquet": [
+          514175833,
+          1797220638189287538
+        ],
+        "data/finemath_joint64/train/part_00010.parquet": [
+          518708173,
+          1797221137941607311
+        ],
+        "data/finemath_joint64/train/part_00011.parquet": [
+          518344943,
+          1797221180099139059
+        ],
+        "data/finemath_joint64/train/part_00012.parquet": [
+          516935932,
+          1797221248860006368
+        ],
+        "data/finemath_joint64/train/part_00013.parquet": [
+          519089895,
+          1797221317016872997
+        ],
+        "data/finemath_joint64/train/part_00014.parquet": [
+          516899047,
+          1797221386263762693
+        ],
+        "data/finemath_joint64/train/part_00015.parquet": [
+          514849424,
+          1797221453801644797
+        ],
+        "data/finemath_joint64/train/part_00016.parquet": [
+          519697137,
+          1797221521608523546
+        ],
+        "data/finemath_joint64/train/part_00017.parquet": [
+          519341420,
+          1797221589714385109
+        ],
+        "data/finemath_joint64/train/part_00018.parquet": [
+          516287362,
+          1797221657872247671
+        ],
+        "data/finemath_joint64/train/part_00019.parquet": [
+          520151198,
+          1797221725282100766
+        ],
+        "data/finemath_joint64/train/part_00020.parquet": [
+          518272957,
+          1797221794391975377
+        ],
+        "data/finemath_joint64/train/part_00021.parquet": [
+          516701422,
+          1797221864248862098
+        ],
+        "data/finemath_joint64/train/part_00022.parquet": [
+          514922503,
+          1797221907253408256
+        ],
+        "data/finemath_joint64/train/part_00023.parquet": [
+          516376686,
+          1797221976475286846
+        ],
+        "data/finemath_joint64/train/part_00024.parquet": [
+          517060790,
+          1797222045661164662
+        ],
+        "data/finemath_joint64/train/part_00025.parquet": [
+          516767888,
+          1797222117246072916
+        ],
+        "data/finemath_joint64/train/part_00026.parquet": [
+          521485848,
+          1797222186497951570
+        ],
+        "data/finemath_joint64/train/part_00027.parquet": [
+          517112713,
+          1797222254784818276
+        ],
+        "data/finemath_joint64/train/part_00028.parquet": [
+          518414486,
+          1797222323601691747
+        ],
+        "data/finemath_joint64/train/part_00029.parquet": [
+          513626067,
+          1797222391895558580
+        ],
+        "data/finemath_joint64/train/part_00030.parquet": [
+          518518272,
+          1797222462372453252
+        ],
+        "data/finemath_joint64/train/part_00031.parquet": [
+          514885544,
+          1797222535826386777
+        ],
+        "data/finemath_joint64/train/part_00032.parquet": [
+          517635077,
+          1797222607713300545
+        ],
+        "data/finemath_joint64/train/part_00033.parquet": [
+          254387382,
+          1797222616677414528
+        ],
+        "data/finemath_joint64/val/part_00000.parquet": [
+          4936127,
+          1797219964817764940
+        ]
+      },
+      "capped_tokens": 5279331110,
+      "rank_capped_tokens": [
+        675486424,
+        675472608,
+        675669142,
+        657514333,
+        648999387,
+        649016316,
+        648842104,
+        648330796
+      ]
+    },
+    "codeparrot_joint10": {
+      "fingerprint": "e67c4bd81119e01576468f54c20847cb4e98ffe19672b1924d3a625809b7f2ec",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "raw_shards": 10,
+      "document_count": 470278,
+      "val_document_count": 2000,
+      "parquet_parts": 3,
+      "tokens": 2381840413,
+      "rank_tokens": [
+        306317640,
+        311125700,
+        312310412,
+        296332560,
+        289080403,
+        288847071,
+        289772360,
+        288054267
+      ],
+      "rank_documents": [
+        60416,
+        60416,
+        60416,
+        59008,
+        57990,
+        57344,
+        57344,
+        57344
+      ],
+      "files": {
+        "data/codeparrot_joint10/manifest.json": [
+          3111,
+          1797085272128110823
+        ],
+        "data/codeparrot_joint10/train/part_00000.parquet": [
+          735949298,
+          1797085105218966049
+        ],
+        "data/codeparrot_joint10/train/part_00001.parquet": [
+          734260087,
+          1797085217506408934
+        ],
+        "data/codeparrot_joint10/train/part_00002.parquet": [
+          260687874,
+          1797085247826798551
+        ],
+        "data/codeparrot_joint10/val/part_00000.parquet": [
+          6979851,
+          1797084996970579968
+        ]
+      },
+      "capped_tokens": 442956933,
+      "rank_capped_tokens": [
+        56936591,
+        56948548,
+        56922183,
+        55531942,
+        54583970,
+        54027296,
+        53963942,
+        54042461
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "README.md": "45624a9b0dced39bb9984bb2feccf61ac67c3ba252c7e1ecc368bea84da8e9d6",
+  "collection-recovery.json": "753e93a3b6f03f75865a548ebfab235c695956e5af9455860a1261de04628b79",
+  "production/all-autonomous-review.json": "0030bce5127166a013c7fd2e077c3da914f893b88141e5506372a25d225f1075",
+  "production/campaign.json": "06a71f945325a7090823cfa9859361ea0cf77cb4565aaee49af69be2c20e668c",
+  "production/capacity.json": "0b26aba867285c1f3dfadff632684added7f3c7446253eb34bb7aa849e913fa0",
+  "production/observations.json": "c3a44c05c67d4f214f4845468f1dc162ac402ea17c86d395c6663a0dd9a86062",
+  "production/preflight-review.json": "f46de8b91971e557eacb8484d9c85216bcce999009419ee6cac0a3dd482e66d6",
+  "production/production-pilot-autonomous-review.json": "0391c5db9d8d3e31777510b4b0f2c91fbc57cc34de72e69336fd09fc7d93ae59",
+  "scores.csv": "5affea5a1171c4723260ef833c981a29fee2e7f49c74aaebdb057264ae68f703",
+  "smoke/all-autonomous-review.json": "5c3408f4bca62ab570f18f1c8d5db70535d005646bfe80f84a315fe2059dd412",
+  "smoke/campaign.json": "8abc097fb960f9a91d907bac924c5beacadd0e1af2208cee5972801ee2ff1364",
+  "smoke/manifest.json": "85f9ac20bf9eadcca1f2badde18bead8fb8e1eba9308fb59bce9b758e4b19848",
+  "smoke/observations.json": "d2e7533513be99b46481fdbdec6a118e4dc4ca8295a6966b50361de849c57c7f",
+  "smoke/preflight-review.json": "c28d83b2bcbe4ab5cec73928b5f7a877ced4cab6d5660042b329193b970e735c",
+  "summary.json": "35a2d660e4c91d02a1f69c0967a3220aaca2a7f95d0453d3d0eae5771c2090ef",
+  "workflow.json": "c3c1c4ffb8da9e3d6a65b630bd0212189170644df7ce677179f431a3bc294b68"
+}

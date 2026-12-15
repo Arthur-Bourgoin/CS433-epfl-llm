@@ -1,0 +1,81 @@
+{
+  "backup": "/nfs/alili/CS433-filtered-mixture/results.nfs-before-vast",
+  "output": "/vast/alili/cs433-stage1-filtered/checkout-results",
+  "recoveries": [
+    {
+      "logical_id": "joint_mixture_filtered-P-3-2-0-r01-q-9efbd402e3836301830c-r01",
+      "failed_job": "219628",
+      "operation": "eval:joint_mixture_filtered-f935b0cb7c3af575f2a6-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-4-1-r01-q-601d6fdfc31ab27d1fc5-r01",
+      "failed_job": "219629",
+      "operation": "eval:joint_mixture_filtered-40e174150fd843700fcf-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-3-2-0-r01-q-7801ae413bcb0ac463c3-r01",
+      "failed_job": "219630",
+      "operation": "eval:joint_mixture_filtered-e89312988d7c322a9a3f-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-3-2-0-r01-q-942b79ece8f99d6a9258-r01",
+      "failed_job": "219631",
+      "operation": "eval:joint_mixture_filtered-4e82742a0c7da75b2401-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-0-0-r01-q-7801ae413bcb0ac463c3-r01",
+      "failed_job": "219632",
+      "operation": "eval:joint_mixture_filtered-dfe454439e00a8d07f2c-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-0-0-r01-q-76361ee2453234284a10-r02",
+      "failed_job": "219633",
+      "operation": "eval:joint_mixture_filtered-8fa2e1055e0793ba5852-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-1-3-r02-q-5a16264e44f211e14290-r01",
+      "failed_job": "219634",
+      "operation": "eval:joint_mixture_filtered-96857a6232cb5355683f-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-4-r01-q-76361ee2453234284a10-r01",
+      "failed_job": "219635",
+      "operation": "eval:joint_mixture_filtered-ee2369a3030123b4309d-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-2-3-0-r01-q-7801ae413bcb0ac463c3-r01",
+      "failed_job": "219636",
+      "operation": "eval:joint_mixture_filtered-14b6fc7335e14f4476ba-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-1-3-r02-q-d88f8856b37de03c2aa1-r01",
+      "failed_job": "219637",
+      "operation": "eval:joint_mixture_filtered-8f68d45bbc4d83876116-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-2-3-0-r01-q-6309e185178d5c59f8d8-r01",
+      "failed_job": "219638",
+      "operation": "eval:joint_mixture_filtered-95b663359f9d9dc6875b-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-3-1-r01-q-cf145d2c5147da49c708-r01",
+      "failed_job": "219640",
+      "operation": "eval:joint_mixture_filtered-3dbce968b7cc36318536-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-4-1-0-r01-q-49616bf4891c62352ce1-r01",
+      "failed_job": "219641",
+      "operation": "eval:joint_mixture_filtered-200dff9333bd1e0b2703-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-3-0-2-r01-q-6309e185178d5c59f8d8-r01",
+      "failed_job": "219642",
+      "operation": "eval:joint_mixture_filtered-363ec12d2bb31f0012dd-a01"
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-4-r01-q-a99242f77cf1b5ba3a5d-r01",
+      "failed_job": "219643",
+      "operation": "eval:joint_mixture_filtered-fbf69a17fe4509ac6421-a01"
+    }
+  ]
+}

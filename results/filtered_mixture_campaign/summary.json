@@ -1,0 +1,71 @@
+{
+  "campaign_id": "joint_mixture_filtered",
+  "design_id": "stage1-2fe5b0541c1773027fa8",
+  "parents": 24,
+  "valid_sft_observations": 768,
+  "mandatory": 648,
+  "optional": 120,
+  "best_observation": {
+    "logical_experiment_id": "joint_mixture_filtered-P-1-1-3-r01-q-4a8396369515e7c474c6-r01",
+    "p": [
+      0.2,
+      0.2,
+      0.6
+    ],
+    "q": [
+      0.014495523992048292,
+      0.17841766977464094,
+      2.0080848878612596e-08,
+      0.6630664845518779,
+      0.14379045056255257,
+      0.00022985103803150724
+    ],
+    "scores_pp": {
+      "mbpp_easy": 10.989010989010989,
+      "python_math": 54.0,
+      "arithmetic": 60.5,
+      "gsm8k_easy": 17.006802721088434,
+      "overall": 35.62395342752486
+    }
+  },
+  "attempts_by_phase_and_state": {
+    "pretrain:COMPLETED": 24,
+    "sft:COMPLETED": 753,
+    "sft:FAILED": 18,
+    "eval:FAILED": 1,
+    "eval:COMPLETED": 15
+  },
+  "historical_noncompleted_attempts": 19,
+  "exclusions": 19,
+  "source_order": {
+    "pretraining": [
+      "fineweb",
+      "finemath",
+      "codeparrot"
+    ],
+    "sft": [
+      "gsm8k",
+      "tinygsm",
+      "metamathqa",
+      "mbpp",
+      "magicoder_filtered",
+      "smoltalk_filtered"
+    ]
+  },
+  "exploration_compute": {
+    "recorded_training_flops": 1.1667244125993409e+20,
+    "flops_by_stage": {
+      "base_train": 7.055654393001856e+19,
+      "sft": 4.611589732991553e+19
+    },
+    "unique_stage_count": 792,
+    "experiments_without_complete_ledger_ids": [],
+    "experiments_with_possibly_uncheckpointed_training": [
+      "joint_mixture_filtered-14368a94ef4cc6dcc6a6-a01",
+      "joint_mixture_filtered-657c0bf4880ee108dae0-a01",
+      "joint_mixture_filtered-cc8a9d8689ea5f5ef032-a01"
+    ],
+    "conflicting_stage_uids": [],
+    "failed_training_attempts_without_result": []
+  }
+}
