@@ -32,6 +32,7 @@ results/mixture_optimization/stage1_filtered/*
 !results/stage1_pilots/
 !results/stage1_campaign/
 !results/filtered_mixture_campaign/
+!results/adaptive_mixture_round1/
 !results/crop_compensation/
 results/crop_compensation/*
 !results/crop_compensation/sampling.json

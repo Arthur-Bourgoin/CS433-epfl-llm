@@ -1,0 +1,645 @@
+{
+  "stage": "finished",
+  "jobs": [
+    "219794"
+  ],
+  "review": {
+    "extension_sha256": "d4160c96a1b95cef9db2afafdbba22783004c40882a17c8199aac18b18bd67d6",
+    "model": "separable/strong",
+    "mean_cv_rmse_pp": 3.409,
+    "interval_coverage_range": [
+      0.357,
+      0.513
+    ],
+    "methods": [
+      0.25,
+      0.25,
+      0.5
+    ],
+    "confirmation_source": "observed",
+    "rationale": "Poor interval calibration: prioritize empirical local exploration and confirmations; retain model-led probes.",
+    "incremental_flops": 21001753496144314368
+  },
+  "progress": [
+    {
+      "logical_id": "joint_mixture_filtered-P-0-19-1-r01",
+      "parent_id": null,
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-a52aac8a51d8b0856c6a-a01",
+      "job_id": "219799",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "pretraining_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-9-1-r01",
+      "parent_id": null,
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-662ab1de87be2661af46-a01",
+      "job_id": "219795",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "pretraining_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-5-3-12-r01",
+      "parent_id": null,
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-5d549396c8eeca1a33ac-a01",
+      "job_id": "219797",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "pretraining_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-19-0-r01",
+      "parent_id": null,
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-d365b6c8aa39b041b7b7-a01",
+      "job_id": "219800",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "pretraining_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-1-3-r03",
+      "parent_id": null,
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-35ea23a96f4846899f3b-a01",
+      "job_id": "219796",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "pretraining_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r02",
+      "parent_id": null,
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-e2609a07c46a4a5f9748-a01",
+      "job_id": "219798",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "pretraining_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-19-1-r01-q-2c7c42e8904dfaca3358-r01",
+      "parent_id": "joint_mixture_filtered-P-0-19-1-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-af9d880493c1e7ae3c5e-a01",
+      "job_id": "219843",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-19-1-r01-q-76361ee2453234284a10-r01",
+      "parent_id": "joint_mixture_filtered-P-0-19-1-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-322f5e0d1bdb995dd63a-a01",
+      "job_id": "219841",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-19-1-r01-q-fed8c4d60089b3db3088-r01",
+      "parent_id": "joint_mixture_filtered-P-0-19-1-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-97490d67f0741e568026-a01",
+      "job_id": "219842",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-9-1-r01-q-a5922ce671e53f6e22e4-r01",
+      "parent_id": "joint_mixture_filtered-P-0-9-1-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-48a93092cf365b864ab1-a01",
+      "job_id": "219850",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-9-1-r01-q-76361ee2453234284a10-r01",
+      "parent_id": "joint_mixture_filtered-P-0-9-1-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-f388a915063c9cf75126-a01",
+      "job_id": "219845",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-9-1-r01-q-fed8c4d60089b3db3088-r01",
+      "parent_id": "joint_mixture_filtered-P-0-9-1-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-9dc1495b2d68c5c18891-a01",
+      "job_id": "219851",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-5-3-12-r01-q-4a8396369515e7c474c6-r01",
+      "parent_id": "joint_mixture_filtered-P-5-3-12-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-23781678b52a12fb59a7-a01",
+      "job_id": "219852",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-5-3-12-r01-q-76361ee2453234284a10-r01",
+      "parent_id": "joint_mixture_filtered-P-5-3-12-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-536b0ba170d21bffb255-a01",
+      "job_id": "219855",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-5-3-12-r01-q-fed8c4d60089b3db3088-r01",
+      "parent_id": "joint_mixture_filtered-P-5-3-12-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-c2cb6b0d96f53fd78260-a01",
+      "job_id": "219856",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-19-0-r01-q-5e5931737f259dc6f57f-r01",
+      "parent_id": "joint_mixture_filtered-P-1-19-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-c46cb3714a32a7012177-a01",
+      "job_id": "219847",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-19-0-r01-q-76361ee2453234284a10-r01",
+      "parent_id": "joint_mixture_filtered-P-1-19-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-e15552291f6146af1023-a01",
+      "job_id": "219846",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-19-0-r01-q-fed8c4d60089b3db3088-r01",
+      "parent_id": "joint_mixture_filtered-P-1-19-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-42146bd458e6e1f657df-a01",
+      "job_id": "219849",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-40a623c99d05ad2224ef-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-8f4b5625f1c58dbc98d1-a01",
+      "job_id": "219811",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-da3530a0fcc93ccb9a56-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-38ca378402f6d67545dd-a01",
+      "job_id": "219827",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-08683f7887c7ce68f2ed-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-6709ec3cb4a75690c5c5-a01",
+      "job_id": "219809",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-16e2c53b9c5ff9f4dc20-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-52d7aa3c97c27f628342-a01",
+      "job_id": "219807",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-d61a56da8fa2802633b0-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-4e6393a3568dd28f37c2-a01",
+      "job_id": "219831",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-f849ff53b8ae81b7dc0b-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-2991476d65950115314f-a01",
+      "job_id": "219840",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-cfd0ca2f027449a10920-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-3ebed17bf7bd68888093-a01",
+      "job_id": "219836",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-c6debf6c89c8f04928a9-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-f04ba612872cfffe2534-a01",
+      "job_id": "219817",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-2c7c42e8904dfaca3358-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-d37a8c8caeaeb68351db-a01",
+      "job_id": "219816",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-72cc505743a09b3a99ff-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-07e6281df84498e51b24-a01",
+      "job_id": "219839",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-a5922ce671e53f6e22e4-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-e8d761ddaed686b900cc-a01",
+      "job_id": "219805",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-66a2dca2b4a71427f653-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-40f2bbbb70780492cdab-a01",
+      "job_id": "219829",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-bf70de1901890ba90c4f-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-de9f88a353ee99ccb41f-a01",
+      "job_id": "219802",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-696cc468f79b7e67c5fe-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-32caa7639bb4f4a221fd-a01",
+      "job_id": "219838",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-9744589820f15741227e-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-8bbbde0ee0d98c63e013-a01",
+      "job_id": "219822",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-919c44223eaea2239b93-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-011fae62076b94aaf960-a01",
+      "job_id": "219835",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-1-3-r01-q-3dde35b3d5853e6c96b0-r01",
+      "parent_id": "joint_mixture_filtered-P-1-1-3-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-cfa90ad10b9685caeeb5-a01",
+      "job_id": "219803",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-e362a33f75e466bc07e2-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-f173755eac050ec0c8ec-a01",
+      "job_id": "219820",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-3-2-0-r01-q-9f8e42f7f3e5153b5da5-r01",
+      "parent_id": "joint_mixture_filtered-P-3-2-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-26888be1ed552f62fc50-a01",
+      "job_id": "219814",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-3-2-0-r01-q-118d3c1f3fb5441ff6cb-r01",
+      "parent_id": "joint_mixture_filtered-P-3-2-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-413cb950e5f0a4d447dc-a01",
+      "job_id": "219819",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-3-1-r02-q-961743b9df5d397a2229-r01",
+      "parent_id": "joint_mixture_filtered-P-1-3-1-r02",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-d09f526568046cb9ae88-a01",
+      "job_id": "219833",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-3-2-r01-q-c61da6643b2f9dc569fd-r01",
+      "parent_id": "joint_mixture_filtered-P-0-3-2-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-d6d7106346a8d01ea1e5-a01",
+      "job_id": "219828",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-1-3-r01-q-cf7a03085c3f1d64e6dd-r01",
+      "parent_id": "joint_mixture_filtered-P-1-1-3-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-d1aae8d175b90145365e-a01",
+      "job_id": "219824",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-4-r01-q-70070243e03bc3e03e17-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-4-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-60b422e941022500718c-a01",
+      "job_id": "219804",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-b784db63a76116d27e58-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-249df17d19abfe16ba42-a01",
+      "job_id": "219808",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-3-2-r01-q-e1df9c6b00f85329699f-r01",
+      "parent_id": "joint_mixture_filtered-P-0-3-2-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-e13b7feafa5393686f9c-a01",
+      "job_id": "219801",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-1-3-r01-q-cdca94750cc75d13c70c-r01",
+      "parent_id": "joint_mixture_filtered-P-1-1-3-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-f9cd0982247fea4a668a-a01",
+      "job_id": "219815",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-2-3-0-r01-q-c6b3fe1050a3c25b33fc-r01",
+      "parent_id": "joint_mixture_filtered-P-2-3-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-fd146cc8c9420b37da68-a01",
+      "job_id": "219823",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-3-2-0-r01-q-c61da6643b2f9dc569fd-r01",
+      "parent_id": "joint_mixture_filtered-P-3-2-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-29a6e6fef67b30b03af1-a01",
+      "job_id": "219810",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-4-1-r01-q-e7bc67c5ba1450321dee-r01",
+      "parent_id": "joint_mixture_filtered-P-0-4-1-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-c79fccf19a0c2185e64a-a01",
+      "job_id": "219818",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-3-2-0-r01-q-e6dabf301d9d19179694-r01",
+      "parent_id": "joint_mixture_filtered-P-3-2-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-53f317606725bd5869e8-a01",
+      "job_id": "219834",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-4-0-r01-q-a4e7c39ea9980ef7c532-r01",
+      "parent_id": "joint_mixture_filtered-P-1-4-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-2036cd792ee204181874-a01",
+      "job_id": "219825",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-1-3-r01-q-4a8396369515e7c474c6-r02",
+      "parent_id": "joint_mixture_filtered-P-1-1-3-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-898ed8198d153989d673-a01",
+      "job_id": "219821",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-5e5931737f259dc6f57f-r02",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-a94934de1392d1186a4d-a01",
+      "job_id": "219837",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-4-1-r01-q-bda6c306b3196bf33e42-r02",
+      "parent_id": "joint_mixture_filtered-P-0-4-1-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-867d4e6cb6f58c4cfcce-a01",
+      "job_id": "219830",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-1-3-r01-q-8bef0f8cd8c664b77107-r02",
+      "parent_id": "joint_mixture_filtered-P-1-1-3-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-79e07caa5cd2068ae138-a01",
+      "job_id": "219806",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-4-1-r01-q-5e5931737f259dc6f57f-r02",
+      "parent_id": "joint_mixture_filtered-P-0-4-1-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-25e01a4e62d157f0ab8f-a01",
+      "job_id": "219813",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-713c017fedd650fbdeff-r02",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-a48961520ec59adbd73f-a01",
+      "job_id": "219826",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-4-1-r01-q-81f5f5d32ea145079673-r02",
+      "parent_id": "joint_mixture_filtered-P-0-4-1-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-c2810a4633e1ea084810-a01",
+      "job_id": "219812",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r01-q-81f5f5d32ea145079673-r02",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r01",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-a00f385ae74e3802ed82-a01",
+      "job_id": "219832",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-1-3-r03-q-4a8396369515e7c474c6-r01",
+      "parent_id": "joint_mixture_filtered-P-1-1-3-r03",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-cee17473a079c69af430-a01",
+      "job_id": "219854",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-1-1-3-r03-q-76361ee2453234284a10-r01",
+      "parent_id": "joint_mixture_filtered-P-1-1-3-r03",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-820ab41daa0608b78b61-a01",
+      "job_id": "219853",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r02-q-5e5931737f259dc6f57f-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r02",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-f417f8526f521c33f9d8-a01",
+      "job_id": "219848",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    },
+    {
+      "logical_id": "joint_mixture_filtered-P-0-1-0-r02-q-76361ee2453234284a10-r01",
+      "parent_id": "joint_mixture_filtered-P-0-1-0-r02",
+      "status": "completed",
+      "attempt_id": "joint_mixture_filtered-2f8abe35c250e45e8d29-a01",
+      "job_id": "219844",
+      "slurm_state": "COMPLETED",
+      "runner_stage": "sft_domain_loss",
+      "issues": []
+    }
+  ]
+}

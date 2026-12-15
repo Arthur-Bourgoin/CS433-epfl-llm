@@ -1,0 +1,134 @@
+{
+  "status": "finished",
+  "batch_id": "adaptive-r01",
+  "round": 1,
+  "new_parent_executions": 6,
+  "new_sft_executions": 56,
+  "round_failures": 0,
+  "cumulative_parents": 30,
+  "cumulative_valid_sft": 824,
+  "source_order": {
+    "pretraining": [
+      "fineweb",
+      "finemath",
+      "codeparrot"
+    ],
+    "sft": [
+      "gsm8k",
+      "tinygsm",
+      "metamathqa",
+      "mbpp",
+      "magicoder_filtered",
+      "smoltalk_filtered"
+    ]
+  },
+  "best": {
+    "logical_experiment_id": "joint_mixture_filtered-P-0-1-0-r01-q-c6debf6c89c8f04928a9-r01",
+    "p": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "q": [
+      0.005,
+      0.4064351593227594,
+      0.3561617151689594,
+      0.22606199977401442,
+      0.006341125734266798,
+      0.0
+    ],
+    "scores_pp": {
+      "mbpp_easy": 9.89010989010989,
+      "python_math": 63.5,
+      "arithmetic": 31.0,
+      "gsm8k_easy": 45.57823129251701,
+      "overall": 37.49208529565672
+    }
+  },
+  "previous_best_pp": 35.62395342752486,
+  "improvement_pp": 1.8681318681318615,
+  "cost": {
+    "incremental_flops": 21001753496144314368,
+    "lineage_flops_per_child": 2999902738399100928,
+    "pretraining_flops_per_job": 2939855997084106752,
+    "sft_flops_per_job": 60046741314994176,
+    "parent_to_sft_flop_ratio": 48.95945945945946,
+    "parents": 6,
+    "children": 56,
+    "timing": {
+      "median_parent_seconds": 2522.737263727,
+      "parent_samples": 24,
+      "median_child_seconds": 194.87148625700138,
+      "child_samples": 753,
+      "job_slot_hours": 7.235896336876133,
+      "allocated_gpu_hours": 57.88717069500906,
+      "concurrency_assumption": 15,
+      "serial_phase_wave_hours": 0.9172842246541683
+    }
+  },
+  "surrogate": {
+    "model": "separable",
+    "prior": "strong",
+    "observations": 768,
+    "grouped_validation": {
+      "p_id": {
+        "rmse_pp": 3.2698604494918966,
+        "spearman": 0.8904209686108416,
+        "top_observed_region": {
+          "threshold_pp": 26.722704081632653,
+          "n": 77,
+          "rmse_pp": 4.257075315878133,
+          "mean_residual_pp": 2.5948373521710875,
+          "observed_top_recall": 0.6363636363636364
+        },
+        "coverage": 0.46875,
+        "n": 768
+      },
+      "parent_attempt_id": {
+        "rmse_pp": 3.201636183926908,
+        "spearman": 0.8963071090939052,
+        "top_observed_region": {
+          "threshold_pp": 26.722704081632653,
+          "n": 77,
+          "rmse_pp": 4.03376671534786,
+          "mean_residual_pp": 2.196679622862493,
+          "observed_top_recall": 0.6103896103896104
+        },
+        "coverage": 0.5130208333333334,
+        "n": 768
+      },
+      "q_id": {
+        "rmse_pp": 3.7567905648927638,
+        "spearman": 0.8558884872500426,
+        "top_observed_region": {
+          "threshold_pp": 26.722704081632653,
+          "n": 77,
+          "rmse_pp": 4.339554065111644,
+          "mean_residual_pp": 2.2683282336706583,
+          "observed_top_recall": 0.5974025974025974
+        },
+        "coverage": 0.3567708333333333,
+        "n": 768
+      }
+    },
+    "variances_pp2": {
+      "parent": 0.1421342584211941,
+      "child": 0.8764883546264083
+    },
+    "variance_sources": {
+      "parent": "matched_parents",
+      "child": "matched_repeats"
+    },
+    "gls_rank": 26,
+    "gls_columns": 26,
+    "gls_condition": 38.36667466031599,
+    "warnings": [
+      "p_id coverage 46.9% is below its 90% nominal target",
+      "parent_attempt_id coverage 51.3% is below its 90% nominal target",
+      "q_id coverage 35.7% is below its 90% nominal target",
+      "At most three independent parent variance contrasts support this fit"
+    ]
+  },
+  "analysis_code_revision": "fdeb888",
+  "controller_job": "219794"
+}
