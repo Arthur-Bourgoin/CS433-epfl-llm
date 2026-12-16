@@ -1,0 +1,25 @@
+{
+  "q": [
+    0.014494082093394447,
+    0.17839992221353096,
+    2.0078851396563514e-08,
+    0.6631,
+    0.1437761474399324,
+    0.00022982817429077564
+  ],
+  "category": "explicit_confirmation",
+  "mbpp": 0.6631,
+  "q_id": "q-618411978b5254f8957b",
+  "parent": "fm25-0-90-10",
+  "slot": 16,
+  "tag": "final-fm25-0-90-10-s16-confirm01",
+  "steps": [
+    50,
+    100
+  ],
+  "detailed": false,
+  "status": "ready",
+  "prior_final": null,
+  "reason_if_repeated": null,
+  "repeat_of": "final-fm25-0-90-10-s16"
+}

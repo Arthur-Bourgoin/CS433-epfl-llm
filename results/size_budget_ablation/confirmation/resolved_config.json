@@ -1,0 +1,86 @@
+{
+  "architecture": {
+    "depth": 12,
+    "width": 768,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "context_length": 1024,
+    "window_pattern": "L"
+  },
+  "seed": 42,
+  "evaluation": {
+    "suite": "data/val",
+    "batch_size": 256,
+    "loss_sources": {
+      "fineweb": "fineweb_edu2_joint15",
+      "finemath": "finemath_joint64",
+      "codeparrot": "codeparrot_joint10"
+    },
+    "loss_tokens_per_source": 524288,
+    "loss_device_batch_size": 4,
+    "loss_num_gpus": 8
+  },
+  "runtime": {
+    "partition": "champollion",
+    "num_gpus": 8,
+    "time_limit": "01:00:00"
+  },
+  "rl": {
+    "enabled": false
+  },
+  "experiment_id": "final-fm25-0-90-10-s16-confirm01",
+  "mode": "sft",
+  "keep_pretraining_checkpoint": true,
+  "keep_sft_checkpoint": true,
+  "output_tag": "final-fm25-0-90-10-s16-confirm01",
+  "checkpoint": {
+    "experiment_id": "final-fm25-0-90-10-parent",
+    "source": "base",
+    "tag": "final-fm25-0-90-10-parent",
+    "step": 7246
+  },
+  "sft": {
+    "repeat_to_iterations": true,
+    "iterations": 148,
+    "target_budget_fraction": 0.02,
+    "batch_tokens": 524288,
+    "device_batch_size": 16,
+    "load_optimizer": 1,
+    "optimization": {
+      "init_lr_frac": 0.8,
+      "warmup_ratio": 0.0,
+      "warmdown_ratio": 0.5,
+      "final_lr_frac": 0.0
+    },
+    "eval_every": 200,
+    "eval_tokens": 524288,
+    "save_every": -1,
+    "batch_size": 512,
+    "gradient_accumulation_steps": 4,
+    "planned_tokens": 77594624,
+    "planned_flops": 60046741314994176,
+    "pool_margin": 1.1,
+    "mixture_mode": "requested_content_token_proportions",
+    "candidate_pool_target_tokens": 85437440,
+    "mixture_proportions": {
+      "gsm8k": 0.014494082093394447,
+      "tinygsm": 0.17839992221353096,
+      "metamathqa": 2.0078851396563514e-08,
+      "mbpp": 0.6631,
+      "magicoder_filtered": 0.1437761474399324,
+      "smoltalk_filtered": 0.00022982817429077564
+    },
+    "save_steps": [
+      50,
+      100
+    ]
+  },
+  "planned_compute": {
+    "total_flops": 2.999902738399101e+18,
+    "inherited_flops": 2.939855997084107e+18,
+    "additional_training_flops": 60046741314994176,
+    "flops_per_token": 773851824,
+    "matrix_params": 110100936,
+    "total_params": 286261730
+  }
+}

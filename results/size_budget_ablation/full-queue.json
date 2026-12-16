@@ -1,0 +1,297 @@
+{
+  "lanes": [
+    {
+      "tail": "221943",
+      "jobs": [
+        "221920",
+        "221928",
+        "221943"
+      ]
+    },
+    {
+      "tail": "221944",
+      "jobs": [
+        "221913",
+        "221929",
+        "221944"
+      ]
+    },
+    {
+      "tail": "221945",
+      "jobs": [
+        "221917",
+        "221930",
+        "221945"
+      ]
+    },
+    {
+      "tail": "221946",
+      "jobs": [
+        "221910",
+        "221931",
+        "221946"
+      ]
+    },
+    {
+      "tail": "221947",
+      "jobs": [
+        "221908",
+        "221932",
+        "221947"
+      ]
+    },
+    {
+      "tail": "221933",
+      "jobs": [
+        "221918",
+        "221933"
+      ]
+    },
+    {
+      "tail": "221934",
+      "jobs": [
+        "221921",
+        "221934"
+      ]
+    },
+    {
+      "tail": "221935",
+      "jobs": [
+        "221912",
+        "221935"
+      ]
+    },
+    {
+      "tail": "221936",
+      "jobs": [
+        "221907",
+        "221936"
+      ]
+    },
+    {
+      "tail": "221937",
+      "jobs": [
+        "221909",
+        "221937"
+      ]
+    },
+    {
+      "tail": "221938",
+      "jobs": [
+        "221919",
+        "221938"
+      ]
+    },
+    {
+      "tail": "221939",
+      "jobs": [
+        "221915",
+        "221939"
+      ]
+    },
+    {
+      "tail": "221940",
+      "jobs": [
+        "221911",
+        "221940"
+      ]
+    },
+    {
+      "tail": "221941",
+      "jobs": [
+        "221916",
+        "221941"
+      ]
+    },
+    {
+      "tail": "221942",
+      "jobs": [
+        "221914",
+        "221942"
+      ]
+    }
+  ],
+  "queued": [
+    {
+      "job": "221928",
+      "tag": "sb-parent-f0e7a7888201458e",
+      "dependencies": [
+        "afterany:221920"
+      ],
+      "lane": 0
+    },
+    {
+      "job": "221929",
+      "tag": "sb-top1-d12-sft05",
+      "dependencies": [
+        "afterany:221913",
+        "afterok:221920"
+      ],
+      "lane": 1
+    },
+    {
+      "job": "221930",
+      "tag": "sb-top1-d12-sft08",
+      "dependencies": [
+        "afterany:221917",
+        "afterok:221913"
+      ],
+      "lane": 2
+    },
+    {
+      "job": "221931",
+      "tag": "sb-top1-d12-sft10",
+      "dependencies": [
+        "afterany:221910",
+        "afterok:221917"
+      ],
+      "lane": 3
+    },
+    {
+      "job": "221932",
+      "tag": "sb-top1-d10-sft02",
+      "dependencies": [
+        "afterany:221908",
+        "afterok:221910"
+      ],
+      "lane": 4
+    },
+    {
+      "job": "221933",
+      "tag": "sb-top1-d14-sft02",
+      "dependencies": [
+        "afterany:221918",
+        "afterok:221908"
+      ],
+      "lane": 5
+    },
+    {
+      "job": "221934",
+      "tag": "sb-top2-d12-sft05",
+      "dependencies": [
+        "afterany:221921",
+        "afterok:221918"
+      ],
+      "lane": 6
+    },
+    {
+      "job": "221935",
+      "tag": "sb-top2-d12-sft08",
+      "dependencies": [
+        "afterany:221912",
+        "afterok:221921"
+      ],
+      "lane": 7
+    },
+    {
+      "job": "221936",
+      "tag": "sb-top2-d12-sft10",
+      "dependencies": [
+        "afterany:221907",
+        "afterok:221912"
+      ],
+      "lane": 8
+    },
+    {
+      "job": "221937",
+      "tag": "sb-top2-d10-sft02",
+      "dependencies": [
+        "afterany:221909",
+        "afterok:221907"
+      ],
+      "lane": 9
+    },
+    {
+      "job": "221938",
+      "tag": "sb-top2-d14-sft02",
+      "dependencies": [
+        "afterany:221919",
+        "afterok:221909"
+      ],
+      "lane": 10
+    },
+    {
+      "job": "221939",
+      "tag": "sb-top3-d12-sft05",
+      "dependencies": [
+        "afterany:221915",
+        "afterok:221919"
+      ],
+      "lane": 11
+    },
+    {
+      "job": "221940",
+      "tag": "sb-top3-d12-sft08",
+      "dependencies": [
+        "afterany:221911",
+        "afterok:221928"
+      ],
+      "lane": 12
+    },
+    {
+      "job": "221941",
+      "tag": "sb-top3-d12-sft10",
+      "dependencies": [
+        "afterany:221916",
+        "afterok:221915"
+      ],
+      "lane": 13
+    },
+    {
+      "job": "221942",
+      "tag": "sb-top4-d12-sft05",
+      "dependencies": [
+        "afterany:221914",
+        "afterok:221919"
+      ],
+      "lane": 14
+    },
+    {
+      "job": "221943",
+      "tag": "sb-top4-d12-sft08",
+      "dependencies": [
+        "afterany:221928",
+        "afterok:221928"
+      ],
+      "lane": 0
+    },
+    {
+      "job": "221944",
+      "tag": "sb-top4-d12-sft10",
+      "dependencies": [
+        "afterany:221929",
+        "afterok:221915"
+      ],
+      "lane": 1
+    },
+    {
+      "job": "221945",
+      "tag": "sb-top5-d12-sft05",
+      "dependencies": [
+        "afterany:221930",
+        "afterok:221911"
+      ],
+      "lane": 2
+    },
+    {
+      "job": "221946",
+      "tag": "sb-top5-d12-sft08",
+      "dependencies": [
+        "afterany:221931",
+        "afterok:221916"
+      ],
+      "lane": 3
+    },
+    {
+      "job": "221947",
+      "tag": "sb-top5-d12-sft10",
+      "dependencies": [
+        "afterany:221932",
+        "afterok:221914"
+      ],
+      "lane": 4
+    }
+  ],
+  "max_simultaneous_gpu_jobs": 15,
+  "note": "Pending jobs are queued, not node reservations. Original parent failure cancels dependent SFT."
+}

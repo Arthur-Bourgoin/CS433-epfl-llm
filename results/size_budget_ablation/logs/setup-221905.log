@@ -1,0 +1,75 @@
+[38;2;100;100;100m[[38;2;0;178;135mHPE[m[38;2;180;180;180mSLURM[m[38;2;100;100;100m][m Job 221905 is ready.
+[38;2;100;100;100m[[38;2;0;178;135mHPE[m[38;2;180;180;180mSLURM[m[38;2;100;100;100m][m Sample hostfiles have been created as /home/alili/hostfile.jobid-221905[.compact|.uniq].
+test_all_allocations_within_strict_budget (test_size_budget.BudgetTests.test_all_allocations_within_strict_budget) ... ok
+test_size_changes_affordable_tokens (test_size_budget.BudgetTests.test_size_changes_affordable_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.075s
+
+OK
+{
+  "parents": 16,
+  "children": 19,
+  "horizons": [
+    {
+      "depth": 10,
+      "width": 640,
+      "flops_per_token": 499386264,
+      "pretrain_steps": 11228,
+      "sft_steps": 229,
+      "pretrain_flops": 2939739948812599296,
+      "sft_flops": 59957289657827328,
+      "total_flops": 2999697238470426624,
+      "requested_sft_fraction": 0.02,
+      "actual_sft_fraction": 0.019987780396264292
+    },
+    {
+      "depth": 14,
+      "width": 896,
+      "flops_per_token": 1139543640,
+      "pretrain_steps": 4920,
+      "sft_steps": 100,
+      "pretrain_flops": 2939449355167334400,
+      "sft_flops": 59744905592832000,
+      "total_flops": 2999194260760166400,
+      "requested_sft_fraction": 0.02,
+      "actual_sft_fraction": 0.0199203187250996
+    },
+    {
+      "depth": 12,
+      "width": 768,
+      "flops_per_token": 773851824,
+      "pretrain_steps": 7024,
+      "sft_steps": 369,
+      "pretrain_flops": 2849785885111615488,
+      "sft_flops": 149711132062384128,
+      "total_flops": 2999497017173999616,
+      "requested_sft_fraction": 0.05,
+      "actual_sft_fraction": 0.04991207899364263
+    },
+    {
+      "depth": 12,
+      "width": 768,
+      "flops_per_token": 773851824,
+      "pretrain_steps": 6802,
+      "sft_steps": 591,
+      "pretrain_flops": 2759715773139124224,
+      "sft_flops": 239781244034875392,
+      "total_flops": 2999497017173999616,
+      "requested_sft_fraction": 0.08,
+      "actual_sft_fraction": 0.07994048424185039
+    },
+    {
+      "depth": 12,
+      "width": 768,
+      "flops_per_token": 773851824,
+      "pretrain_steps": 6654,
+      "sft_steps": 739,
+      "pretrain_flops": 2699669031824130048,
+      "sft_flops": 299827985349869568,
+      "total_flops": 2999497017173999616,
+      "requested_sft_fraction": 0.1,
+      "actual_sft_fraction": 0.0999594210739889
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "snapshot": "20261216T224246Z",
+  "status": "partial",
+  "parent_states": {
+    "completed": 15,
+    "submitted": 1
+  },
+  "child_states": {
+    "completed": 17,
+    "submitted": 2
+  },
+  "completed_sft": 17,
+  "best_new_completed_score_pp": 44.186616954474104,
+  "best_reference_score_pp": 48.77675300889587,
+  "confirmation_score_pp": 45.291208791208796,
+  "confirmation_delta_pp": -3.485544217687071,
+  "confirmation_interpretation": "Same-parent same-seed SFT repeat; not an independent parent or cross-seed replication."
+}
