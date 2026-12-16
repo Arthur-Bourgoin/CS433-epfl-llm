@@ -1,0 +1,63 @@
+{
+  "experiment_id": "final-finemath-25-0-100-0-s01",
+  "spec": "sft:final-finemath-25-0-100-0-s01:148",
+  "num_gpus": 8,
+  "files": {
+    "meta_000148.json": {
+      "size": 10153,
+      "mtime_ns": 1797431896249240513
+    },
+    "model_000148.pt": {
+      "size": 792761399,
+      "mtime_ns": 1797431896242863676
+    },
+    "optim_000148_rank0.pt": {
+      "size": 165231157,
+      "mtime_ns": 1797431896374822262
+    },
+    "optim_000148_rank1.pt": {
+      "size": 165231157,
+      "mtime_ns": 1797431895500525259
+    },
+    "optim_000148_rank2.pt": {
+      "size": 165231157,
+      "mtime_ns": 1797431895449163002
+    },
+    "optim_000148_rank3.pt": {
+      "size": 165231157,
+      "mtime_ns": 1797431895450279334
+    },
+    "optim_000148_rank4.pt": {
+      "size": 165231157,
+      "mtime_ns": 1797431895685265634
+    },
+    "optim_000148_rank5.pt": {
+      "size": 165231157,
+      "mtime_ns": 1797431895599297480
+    },
+    "optim_000148_rank6.pt": {
+      "size": 165231157,
+      "mtime_ns": 1797431895625273535
+    },
+    "optim_000148_rank7.pt": {
+      "size": 165231157,
+      "mtime_ns": 1797431895680354464
+    }
+  },
+  "metadata_sha256": "6d5a8a1d63a4760a7c1b3489594f7fa7928050edac2bb64d9c2f3845dfcc01ad",
+  "tokenizer_fingerprints": {
+    "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+    "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "parent": {
+    "experiment_id": "overnight-finemath-25-0-100-0-parent",
+    "source": "base",
+    "tag": "overnight-finemath-25-0-100-0-parent",
+    "step": 7246,
+    "stage_uids": [
+      "a17650a0b9f147499c11664b93bee0b4"
+    ],
+    "metadata_sha256": "335de7f49e7b2c8a04892ce30d5da1a06de11e0636b29530ca861e38da80d5c4",
+    "training_world_size": 8
+  }
+}

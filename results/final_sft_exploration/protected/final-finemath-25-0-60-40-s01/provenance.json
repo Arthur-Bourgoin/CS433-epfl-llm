@@ -1,0 +1,186 @@
+{
+  "tag": "final-finemath-25-0-60-40-s01",
+  "parent": "finemath-25-0-60-40",
+  "category": "strong",
+  "q": [
+    0.025,
+    0.35,
+    0.4,
+    0.005,
+    0.07,
+    0.15
+  ],
+  "job": "220967",
+  "slurm_status": "completed",
+  "status": "completed",
+  "benchmarks": {
+    "mbpp_easy": 0.0989010989010989,
+    "python_math": 0.62,
+    "arithmetic": 0.155,
+    "gsm8k_easy": 0.3741496598639456,
+    "overall": 0.3120126896912611
+  },
+  "error": null,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "dbf99242e18d4a37bae444cf51683304",
+        "stage": "base_train",
+        "flops": 2.939855997084107e+18,
+        "finished_at": "2026-12-16T01:28:25+00:00",
+        "run": "dummy",
+        "model_tag": "overnight-finemath-25-0-60-40-parent",
+        "step": 7246,
+        "tokens": 3798990848,
+        "mixture": {
+          "overnight_finemath_25": 0.6,
+          "codeparrot_joint10": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "overnight_finemath_25": "dcef4f98d69744fa75fbb20a88bfa5cf56181c452fdb21a59c805d075902d6dc",
+            "codeparrot_joint10": "e67c4bd81119e01576468f54c20847cb4e98ffe19672b1924d3a625809b7f2ec"
+          }
+        }
+      },
+      {
+        "uid": "fb26509f0bcf4ed2a743bd387d35132b",
+        "stage": "sft",
+        "flops": 6.004674131499418e+16,
+        "finished_at": "2026-12-16T14:39:40+00:00",
+        "run": "dummy",
+        "model_tag": "final-finemath-25-0-60-40-s01",
+        "step": 148,
+        "tokens": 77594624,
+        "mixture": "gsm8k:1.6938523845889708,tinygsm:0.18156356548800406,metamathqa:0.6466337773454143,mbpp:5.986367713004484,magicoder_filtered:0.23318456818388822,smoltalk_filtered:0.039783852595788684",
+        "parent": "base:overnight-finemath-25-0-60-40-parent:7246",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "tinygsm": "f7253d358440d3ef82aa0a6ed747c9dd78f1e1d93600ac40ec7dc317adc0e29f",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "magicoder_filtered": "8cae9c5628d222335e04700719c8a900a6cca19b46b513801fec6f9ac8f203db",
+            "smoltalk_filtered": "907d105219d17c03bc7230258893e6b147a501c8f2ae8492111d44b062aeafcd"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.999902738399101e+18
+  },
+  "sft_exposure": {
+    "scope": "current_sft_stage",
+    "executed_optimizer_steps": 148,
+    "non_padding_input_tokens": 75550956,
+    "supervised_targets": 53406342,
+    "padding_input_positions": 2043668,
+    "packing_efficiency": 0.973662247528901,
+    "supervision_density": 0.7068916771880425,
+    "sources": {
+      "gsm8k": {
+        "non_padding_input_tokens": 1884913,
+        "supervised_targets": 1109751,
+        "conversation_occurrences": 10565,
+        "truncated_occurrences": 0,
+        "retained_packed_content_tokens": 1886048,
+        "actual_content_proportion": 0.02494889674195519,
+        "actual_supervised_proportion": 0.020779386088640932,
+        "prepared_conversations": 7100,
+        "effective_conversation_passes": 1.4880281690140844
+      },
+      "tinygsm": {
+        "non_padding_input_tokens": 26495568,
+        "supervised_targets": 18847169,
+        "conversation_occurrences": 109284,
+        "truncated_occurrences": 4,
+        "retained_packed_content_tokens": 26496203,
+        "actual_content_proportion": 0.35069798454965945,
+        "actual_supervised_proportion": 0.3529013277112295,
+        "prepared_conversations": 679132,
+        "effective_conversation_passes": 0.16091717074147588
+      },
+      "metamathqa": {
+        "non_padding_input_tokens": 30194106,
+        "supervised_targets": 21495548,
+        "conversation_occurrences": 133065,
+        "truncated_occurrences": 0,
+        "retained_packed_content_tokens": 30200595,
+        "actual_content_proportion": 0.3996522029449899,
+        "actual_supervised_proportion": 0.40249055065407774,
+        "prepared_conversations": 233209,
+        "effective_conversation_passes": 0.5705826104481388
+      },
+      "mbpp": {
+        "non_padding_input_tokens": 374222,
+        "supervised_targets": 227395,
+        "conversation_occurrences": 2334,
+        "truncated_occurrences": 0,
+        "retained_packed_content_tokens": 374598,
+        "actual_content_proportion": 0.004953239771049356,
+        "actual_supervised_proportion": 0.004257827656498174,
+        "prepared_conversations": 446,
+        "effective_conversation_passes": 5.233183856502242
+      },
+      "magicoder_filtered": {
+        "non_padding_input_tokens": 5304466,
+        "supervised_targets": 2684283,
+        "conversation_occurrences": 7781,
+        "truncated_occurrences": 756,
+        "retained_packed_content_tokens": 5305233,
+        "actual_content_proportion": 0.07021044181095472,
+        "actual_supervised_proportion": 0.050261502650752604,
+        "prepared_conversations": 37648,
+        "effective_conversation_passes": 0.20667764555886103
+      },
+      "smoltalk_filtered": {
+        "non_padding_input_tokens": 11297681,
+        "supervised_targets": 9042196,
+        "conversation_occurrences": 15947,
+        "truncated_occurrences": 6581,
+        "retained_packed_content_tokens": 11304487,
+        "actual_content_proportion": 0.14953723418139142,
+        "actual_supervised_proportion": 0.16930940523880103,
+        "prepared_conversations": 453427,
+        "effective_conversation_passes": 0.0351699391522781
+      }
+    }
+  },
+  "curve": {
+    "horizon": 148,
+    "schedule_note": "Intermediate points from one 148-step LR schedule; not independent shorter runs.",
+    "points": [
+      {
+        "step": 50,
+        "score": 0.2639586603872318,
+        "budget": {
+          "budget_flops": 3e+18,
+          "pretrain_flops": 2.939855997084107e+18,
+          "sft_flops": 2.02860612550656e+16,
+          "rl_flops": 0.0,
+          "total_flops": 2.9601420583391724e+18,
+          "fraction_of_budget": 0.9867140194463908,
+          "within_budget": true,
+          "data_flops": 0.0
+        },
+        "metadata_sha256": "e214275915550108791d032e38a38daf3174caf409f50416696621233dc34960"
+      },
+      {
+        "step": 100,
+        "score": 0.29522305075876504,
+        "budget": {
+          "budget_flops": 3e+18,
+          "pretrain_flops": 2.939855997084107e+18,
+          "sft_flops": 4.05721225101312e+16,
+          "rl_flops": 0.0,
+          "total_flops": 2.980428119594238e+18,
+          "fraction_of_budget": 0.993476039864746,
+          "within_budget": true,
+          "data_flops": 0.0
+        },
+        "metadata_sha256": "a374c34ff6c1dca00632f9d3745a35d51cf33f89960556be1fd675993bf0622f"
+      }
+    ],
+    "final_score": 0.3120126896912611
+  }
+}

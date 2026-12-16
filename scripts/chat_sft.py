@@ -76,12 +76,15 @@ parser.add_argument("--val-every", type=int, default=0, help="score on the valid
 parser.add_argument("--val-max-problems", type=int, default=400, help="number of validation-suite problems used during training (random subset)")
 parser.add_argument("--val-suite", type=str, default="data/val", help="validation suite directory")
 parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoint every N steps (-1 = only at the end)")
+parser.add_argument("--save-steps", type=int, nargs="*", default=[], help="Additional snapshot steps; does not alter the training horizon or LR schedule")
 # Data mixture
 mixture_mode = parser.add_mutually_exclusive_group()
 mixture_mode.add_argument("--mixture", help="SFT repetition weights over built sources (default: gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1)")
 mixture_mode.add_argument("--mixture-proportions", help="Requested SFT content-token proportions (requires --num-iterations > 0)")
 parser.add_argument("--pool-margin", type=float, default=1.10, help="Candidate pool multiplier in proportion mode")
 args = parser.parse_args()
+if any(step <= 0 or step >= args.num_iterations for step in args.save_steps):
+    parser.error("--save-steps must be positive and below --num-iterations")
 if args.repeat_to_iterations and args.num_iterations <= 0:
     parser.error("--repeat-to-iterations requires --num-iterations > 0")
 if args.mixture_proportions is not None and args.num_iterations <= 0:
@@ -443,7 +446,7 @@ while True:
         model.train()
 
     # save checkpoint at the end of the run, or every save_every steps (all ranks participate so each saves its optimizer shard)
-    if last_step or (args.save_every > 0 and step > 0 and step % args.save_every == 0):
+    if last_step or step in args.save_steps or (args.save_every > 0 and step > 0 and step % args.save_every == 0):
         output_dirname = args.output_tag or args.model_tag or f"d{depth}" # e.g. d12
         checkpoint_dir = os.path.join(base_dir, "chatsft_checkpoints", output_dirname)
         ledger = ledger_add_stage(ledger_from_meta({"compute_ledger": parent_ledger}), "sft", flops_so_far,

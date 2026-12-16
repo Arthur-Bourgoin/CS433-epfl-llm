@@ -216,6 +216,8 @@ def training_command(config, stage_name, tag, parent=None):
             values["pool_margin"] = stage["pool_margin"]
         if stage.get("repeat_to_iterations"):
             extra.append("--repeat-to-iterations")
+        if stage.get("save_steps"):
+            extra += ["--save-steps", *map(str, stage["save_steps"])]
     return launch(config["runtime"]["num_gpus"]) + ["-m", module, "--"] + flags(values) + extra
 
 

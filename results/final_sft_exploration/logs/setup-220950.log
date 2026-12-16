@@ -1,0 +1,19 @@
+[38;2;100;100;100m[[38;2;0;178;135mHPE[m[38;2;180;180;180mSLURM[m[38;2;100;100;100m][m Job 220950 is ready.
+[38;2;100;100;100m[[38;2;0;178;135mHPE[m[38;2;180;180;180mSLURM[m[38;2;100;100;100m][m Sample hostfiles have been created as /home/alili/hostfile.jobid-220950[.compact|.uniq].
+test_explicit_save_steps_leave_schedule_unchanged (test_final_campaign.FinalCampaignTests.test_explicit_save_steps_leave_schedule_unchanged) ... ok
+test_mbpp_preserves_nonmbpp_ratios (test_final_campaign.FinalCampaignTests.test_mbpp_preserves_nonmbpp_ratios) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+Traceback (most recent call last):
+  File "/nfs/alili/CS433-final-exploration/runs/final_campaign.py", line 372, in <module>
+    {'setup':setup,'controller':controller,'worker':lambda:worker(a.directory)}[a.mode]()
+  File "/nfs/alili/CS433-final-exploration/runs/final_campaign.py", line 167, in setup
+    for slot,row in enumerate(parent_recipes(shared,q03,selector,allowed,index)):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nfs/alili/CS433-final-exploration/runs/final_campaign.py", line 88, in parent_recipes
+    assert len(local)==8;rows+=local
+           ^^^^^^^^^^^^^
+AssertionError

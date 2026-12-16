@@ -34,6 +34,8 @@ results/mixture_optimization/stage1_filtered/*
 !results/filtered_mixture_campaign/
 !results/adaptive_mixture_round1/
 !results/overnight_controlled/
+!results/final_sft_exploration/
+results/final_sft_exploration/**/*.pt
 results/overnight_controlled/**/*.parquet
 results/overnight_controlled/**/*.sqlite
 results/overnight_controlled/**/*.pt
