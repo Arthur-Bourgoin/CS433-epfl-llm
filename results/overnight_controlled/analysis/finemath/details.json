@@ -1,0 +1,869 @@
+{
+  "source": "finemath",
+  "threshold_details": [
+    {
+      "threshold": null,
+      "tied_documents": null,
+      "tied_capped_tokens": null,
+      "rank_max_min_ratio": 1.0421672796798627,
+      "length_quantiles": {
+        "0.25": 574.0,
+        "0.5": 930.0,
+        "0.75": 1679.0,
+        "0.9": 3142.0,
+        "0.95": 5001.0,
+        "0.99": 12111.0
+      },
+      "prepared_part_distribution": {
+        "train/part_00000.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157785156
+        },
+        "train/part_00001.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157489375
+        },
+        "train/part_00002.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157400661
+        },
+        "train/part_00003.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157654816
+        },
+        "train/part_00004.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157791483
+        },
+        "train/part_00005.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157736766
+        },
+        "train/part_00006.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157852851
+        },
+        "train/part_00007.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157563865
+        },
+        "train/part_00008.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157546026
+        },
+        "train/part_00009.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157566735
+        },
+        "train/part_00010.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157579086
+        },
+        "train/part_00011.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157725080
+        },
+        "train/part_00012.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157675893
+        },
+        "train/part_00013.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157843721
+        },
+        "train/part_00014.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157787299
+        },
+        "train/part_00015.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157410128
+        },
+        "train/part_00016.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157556937
+        },
+        "train/part_00017.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157570453
+        },
+        "train/part_00018.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157674077
+        },
+        "train/part_00019.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157802978
+        },
+        "train/part_00020.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157553487
+        },
+        "train/part_00021.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157821704
+        },
+        "train/part_00022.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157819974
+        },
+        "train/part_00023.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157736943
+        },
+        "train/part_00024.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157455326
+        },
+        "train/part_00025.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157630062
+        },
+        "train/part_00026.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157674543
+        },
+        "train/part_00027.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157613951
+        },
+        "train/part_00028.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157589094
+        },
+        "train/part_00029.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157522632
+        },
+        "train/part_00030.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157794739
+        },
+        "train/part_00031.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157535028
+        },
+        "train/part_00032.parquet": {
+          "documents": 200000,
+          "capped_tokens": 157689813
+        },
+        "train/part_00033.parquet": {
+          "documents": 97418,
+          "capped_tokens": 76880428
+        }
+      }
+    },
+    {
+      "threshold": 3.5625,
+      "tied_documents": 139710,
+      "tied_capped_tokens": 108434695,
+      "rank_max_min_ratio": 1.0413812255039099,
+      "length_quantiles": {
+        "0.25": 576.0,
+        "0.5": 931.0,
+        "0.75": 1676.0,
+        "0.9": 3129.0,
+        "0.95": 4974.0,
+        "0.99": 12043.0
+      },
+      "prepared_part_distribution": {
+        "train/part_00000.parquet": {
+          "documents": 182468,
+          "capped_tokens": 144122873
+        },
+        "train/part_00001.parquet": {
+          "documents": 182256,
+          "capped_tokens": 143692801
+        },
+        "train/part_00002.parquet": {
+          "documents": 182436,
+          "capped_tokens": 143845219
+        },
+        "train/part_00003.parquet": {
+          "documents": 182308,
+          "capped_tokens": 143947869
+        },
+        "train/part_00004.parquet": {
+          "documents": 182615,
+          "capped_tokens": 144279305
+        },
+        "train/part_00005.parquet": {
+          "documents": 182329,
+          "capped_tokens": 143976181
+        },
+        "train/part_00006.parquet": {
+          "documents": 182726,
+          "capped_tokens": 144447362
+        },
+        "train/part_00007.parquet": {
+          "documents": 182430,
+          "capped_tokens": 143838145
+        },
+        "train/part_00008.parquet": {
+          "documents": 182306,
+          "capped_tokens": 143752318
+        },
+        "train/part_00009.parquet": {
+          "documents": 182431,
+          "capped_tokens": 143910790
+        },
+        "train/part_00010.parquet": {
+          "documents": 182147,
+          "capped_tokens": 143648492
+        },
+        "train/part_00011.parquet": {
+          "documents": 182363,
+          "capped_tokens": 144042282
+        },
+        "train/part_00012.parquet": {
+          "documents": 182506,
+          "capped_tokens": 144071004
+        },
+        "train/part_00013.parquet": {
+          "documents": 182627,
+          "capped_tokens": 144302495
+        },
+        "train/part_00014.parquet": {
+          "documents": 182637,
+          "capped_tokens": 144315706
+        },
+        "train/part_00015.parquet": {
+          "documents": 182274,
+          "capped_tokens": 143630198
+        },
+        "train/part_00016.parquet": {
+          "documents": 182322,
+          "capped_tokens": 143745929
+        },
+        "train/part_00017.parquet": {
+          "documents": 182554,
+          "capped_tokens": 144024100
+        },
+        "train/part_00018.parquet": {
+          "documents": 182454,
+          "capped_tokens": 144041741
+        },
+        "train/part_00019.parquet": {
+          "documents": 182509,
+          "capped_tokens": 144226359
+        },
+        "train/part_00020.parquet": {
+          "documents": 182354,
+          "capped_tokens": 143804600
+        },
+        "train/part_00021.parquet": {
+          "documents": 182280,
+          "capped_tokens": 144028704
+        },
+        "train/part_00022.parquet": {
+          "documents": 182310,
+          "capped_tokens": 144024002
+        },
+        "train/part_00023.parquet": {
+          "documents": 182591,
+          "capped_tokens": 144190289
+        },
+        "train/part_00024.parquet": {
+          "documents": 182262,
+          "capped_tokens": 143699395
+        },
+        "train/part_00025.parquet": {
+          "documents": 182321,
+          "capped_tokens": 143933052
+        },
+        "train/part_00026.parquet": {
+          "documents": 182433,
+          "capped_tokens": 144000378
+        },
+        "train/part_00027.parquet": {
+          "documents": 182345,
+          "capped_tokens": 143884429
+        },
+        "train/part_00028.parquet": {
+          "documents": 182609,
+          "capped_tokens": 144010686
+        },
+        "train/part_00029.parquet": {
+          "documents": 182634,
+          "capped_tokens": 144067696
+        },
+        "train/part_00030.parquet": {
+          "documents": 182335,
+          "capped_tokens": 144046549
+        },
+        "train/part_00031.parquet": {
+          "documents": 182458,
+          "capped_tokens": 143935203
+        },
+        "train/part_00032.parquet": {
+          "documents": 182292,
+          "capped_tokens": 143969854
+        },
+        "train/part_00033.parquet": {
+          "documents": 88712,
+          "capped_tokens": 70127907
+        }
+      }
+    },
+    {
+      "threshold": 3.6875,
+      "tied_documents": 123480,
+      "tied_capped_tokens": 95712398,
+      "rank_max_min_ratio": 1.0427697316571984,
+      "length_quantiles": {
+        "0.25": 580.0,
+        "0.5": 935.0,
+        "0.75": 1674.0,
+        "0.9": 3126.0,
+        "0.95": 4955.0,
+        "0.99": 11970.0
+      },
+      "prepared_part_distribution": {
+        "train/part_00000.parquet": {
+          "documents": 151089,
+          "capped_tokens": 119788286
+        },
+        "train/part_00001.parquet": {
+          "documents": 150965,
+          "capped_tokens": 119345927
+        },
+        "train/part_00002.parquet": {
+          "documents": 150770,
+          "capped_tokens": 119315158
+        },
+        "train/part_00003.parquet": {
+          "documents": 150765,
+          "capped_tokens": 119477437
+        },
+        "train/part_00004.parquet": {
+          "documents": 151242,
+          "capped_tokens": 119928741
+        },
+        "train/part_00005.parquet": {
+          "documents": 150728,
+          "capped_tokens": 119458817
+        },
+        "train/part_00006.parquet": {
+          "documents": 151322,
+          "capped_tokens": 120056994
+        },
+        "train/part_00007.parquet": {
+          "documents": 150598,
+          "capped_tokens": 119138948
+        },
+        "train/part_00008.parquet": {
+          "documents": 150810,
+          "capped_tokens": 119350821
+        },
+        "train/part_00009.parquet": {
+          "documents": 150929,
+          "capped_tokens": 119384691
+        },
+        "train/part_00010.parquet": {
+          "documents": 150699,
+          "capped_tokens": 119200910
+        },
+        "train/part_00011.parquet": {
+          "documents": 150697,
+          "capped_tokens": 119426860
+        },
+        "train/part_00012.parquet": {
+          "documents": 150775,
+          "capped_tokens": 119484146
+        },
+        "train/part_00013.parquet": {
+          "documents": 151099,
+          "capped_tokens": 119754817
+        },
+        "train/part_00014.parquet": {
+          "documents": 151098,
+          "capped_tokens": 119713200
+        },
+        "train/part_00015.parquet": {
+          "documents": 150915,
+          "capped_tokens": 119293680
+        },
+        "train/part_00016.parquet": {
+          "documents": 150955,
+          "capped_tokens": 119456340
+        },
+        "train/part_00017.parquet": {
+          "documents": 151368,
+          "capped_tokens": 119823233
+        },
+        "train/part_00018.parquet": {
+          "documents": 150951,
+          "capped_tokens": 119592317
+        },
+        "train/part_00019.parquet": {
+          "documents": 151440,
+          "capped_tokens": 120086289
+        },
+        "train/part_00020.parquet": {
+          "documents": 150838,
+          "capped_tokens": 119375610
+        },
+        "train/part_00021.parquet": {
+          "documents": 150758,
+          "capped_tokens": 119619287
+        },
+        "train/part_00022.parquet": {
+          "documents": 150658,
+          "capped_tokens": 119408385
+        },
+        "train/part_00023.parquet": {
+          "documents": 150870,
+          "capped_tokens": 119557455
+        },
+        "train/part_00024.parquet": {
+          "documents": 151003,
+          "capped_tokens": 119500370
+        },
+        "train/part_00025.parquet": {
+          "documents": 151119,
+          "capped_tokens": 119675249
+        },
+        "train/part_00026.parquet": {
+          "documents": 150643,
+          "capped_tokens": 119375269
+        },
+        "train/part_00027.parquet": {
+          "documents": 150644,
+          "capped_tokens": 119283090
+        },
+        "train/part_00028.parquet": {
+          "documents": 151172,
+          "capped_tokens": 119619541
+        },
+        "train/part_00029.parquet": {
+          "documents": 151224,
+          "capped_tokens": 119727315
+        },
+        "train/part_00030.parquet": {
+          "documents": 150935,
+          "capped_tokens": 119699658
+        },
+        "train/part_00031.parquet": {
+          "documents": 151249,
+          "capped_tokens": 119590425
+        },
+        "train/part_00032.parquet": {
+          "documents": 150915,
+          "capped_tokens": 119664920
+        },
+        "train/part_00033.parquet": {
+          "documents": 73296,
+          "capped_tokens": 58152587
+        }
+      }
+    },
+    {
+      "threshold": 3.921875,
+      "tied_documents": 101870,
+      "tied_capped_tokens": 78642656,
+      "rank_max_min_ratio": 1.0445097204375553,
+      "length_quantiles": {
+        "0.25": 595.0,
+        "0.5": 945.0,
+        "0.75": 1680.0,
+        "0.9": 3174.0,
+        "0.95": 5018.0,
+        "0.99": 12110.0
+      },
+      "prepared_part_distribution": {
+        "train/part_00000.parquet": {
+          "documents": 99740,
+          "capped_tokens": 79897894
+        },
+        "train/part_00001.parquet": {
+          "documents": 99539,
+          "capped_tokens": 79445938
+        },
+        "train/part_00002.parquet": {
+          "documents": 99781,
+          "capped_tokens": 79818997
+        },
+        "train/part_00003.parquet": {
+          "documents": 99904,
+          "capped_tokens": 80028346
+        },
+        "train/part_00004.parquet": {
+          "documents": 100410,
+          "capped_tokens": 80451932
+        },
+        "train/part_00005.parquet": {
+          "documents": 99556,
+          "capped_tokens": 79804457
+        },
+        "train/part_00006.parquet": {
+          "documents": 100396,
+          "capped_tokens": 80387252
+        },
+        "train/part_00007.parquet": {
+          "documents": 99899,
+          "capped_tokens": 79966422
+        },
+        "train/part_00008.parquet": {
+          "documents": 99524,
+          "capped_tokens": 79590179
+        },
+        "train/part_00009.parquet": {
+          "documents": 99819,
+          "capped_tokens": 79823533
+        },
+        "train/part_00010.parquet": {
+          "documents": 99745,
+          "capped_tokens": 79637424
+        },
+        "train/part_00011.parquet": {
+          "documents": 99672,
+          "capped_tokens": 79927052
+        },
+        "train/part_00012.parquet": {
+          "documents": 99732,
+          "capped_tokens": 79945434
+        },
+        "train/part_00013.parquet": {
+          "documents": 99975,
+          "capped_tokens": 80114420
+        },
+        "train/part_00014.parquet": {
+          "documents": 100103,
+          "capped_tokens": 80107345
+        },
+        "train/part_00015.parquet": {
+          "documents": 99742,
+          "capped_tokens": 79697610
+        },
+        "train/part_00016.parquet": {
+          "documents": 99903,
+          "capped_tokens": 79951114
+        },
+        "train/part_00017.parquet": {
+          "documents": 100356,
+          "capped_tokens": 80229399
+        },
+        "train/part_00018.parquet": {
+          "documents": 99766,
+          "capped_tokens": 79824581
+        },
+        "train/part_00019.parquet": {
+          "documents": 99941,
+          "capped_tokens": 80093279
+        },
+        "train/part_00020.parquet": {
+          "documents": 100066,
+          "capped_tokens": 79994023
+        },
+        "train/part_00021.parquet": {
+          "documents": 99935,
+          "capped_tokens": 80230856
+        },
+        "train/part_00022.parquet": {
+          "documents": 99498,
+          "capped_tokens": 79694562
+        },
+        "train/part_00023.parquet": {
+          "documents": 99658,
+          "capped_tokens": 79713180
+        },
+        "train/part_00024.parquet": {
+          "documents": 100100,
+          "capped_tokens": 80014385
+        },
+        "train/part_00025.parquet": {
+          "documents": 99940,
+          "capped_tokens": 80050435
+        },
+        "train/part_00026.parquet": {
+          "documents": 99693,
+          "capped_tokens": 79789615
+        },
+        "train/part_00027.parquet": {
+          "documents": 99751,
+          "capped_tokens": 79833234
+        },
+        "train/part_00028.parquet": {
+          "documents": 100290,
+          "capped_tokens": 80202893
+        },
+        "train/part_00029.parquet": {
+          "documents": 100172,
+          "capped_tokens": 80106085
+        },
+        "train/part_00030.parquet": {
+          "documents": 100083,
+          "capped_tokens": 80208909
+        },
+        "train/part_00031.parquet": {
+          "documents": 99813,
+          "capped_tokens": 79781004
+        },
+        "train/part_00032.parquet": {
+          "documents": 99719,
+          "capped_tokens": 79939938
+        },
+        "train/part_00033.parquet": {
+          "documents": 48419,
+          "capped_tokens": 38846974
+        }
+      }
+    },
+    {
+      "threshold": 4.21875,
+      "tied_documents": 141964,
+      "tied_capped_tokens": 110825534,
+      "rank_max_min_ratio": 1.0465627965795856,
+      "length_quantiles": {
+        "0.25": 636.0,
+        "0.5": 989.0,
+        "0.75": 1753.0,
+        "0.9": 3327.0,
+        "0.95": 5293.0,
+        "0.99": 12644.0
+      },
+      "prepared_part_distribution": {
+        "train/part_00000.parquet": {
+          "documents": 50825,
+          "capped_tokens": 42003607
+        },
+        "train/part_00001.parquet": {
+          "documents": 50629,
+          "capped_tokens": 41678997
+        },
+        "train/part_00002.parquet": {
+          "documents": 50792,
+          "capped_tokens": 41867908
+        },
+        "train/part_00003.parquet": {
+          "documents": 50876,
+          "capped_tokens": 42076105
+        },
+        "train/part_00004.parquet": {
+          "documents": 51116,
+          "capped_tokens": 42287915
+        },
+        "train/part_00005.parquet": {
+          "documents": 50947,
+          "capped_tokens": 42030439
+        },
+        "train/part_00006.parquet": {
+          "documents": 51219,
+          "capped_tokens": 42255231
+        },
+        "train/part_00007.parquet": {
+          "documents": 50930,
+          "capped_tokens": 42010646
+        },
+        "train/part_00008.parquet": {
+          "documents": 50831,
+          "capped_tokens": 41959548
+        },
+        "train/part_00009.parquet": {
+          "documents": 50817,
+          "capped_tokens": 41945592
+        },
+        "train/part_00010.parquet": {
+          "documents": 51018,
+          "capped_tokens": 41992827
+        },
+        "train/part_00011.parquet": {
+          "documents": 51013,
+          "capped_tokens": 42035053
+        },
+        "train/part_00012.parquet": {
+          "documents": 51200,
+          "capped_tokens": 42329510
+        },
+        "train/part_00013.parquet": {
+          "documents": 51113,
+          "capped_tokens": 42262916
+        },
+        "train/part_00014.parquet": {
+          "documents": 51109,
+          "capped_tokens": 42164194
+        },
+        "train/part_00015.parquet": {
+          "documents": 50903,
+          "capped_tokens": 42022539
+        },
+        "train/part_00016.parquet": {
+          "documents": 51042,
+          "capped_tokens": 42118929
+        },
+        "train/part_00017.parquet": {
+          "documents": 51245,
+          "capped_tokens": 42327074
+        },
+        "train/part_00018.parquet": {
+          "documents": 50931,
+          "capped_tokens": 42027688
+        },
+        "train/part_00019.parquet": {
+          "documents": 51143,
+          "capped_tokens": 42254247
+        },
+        "train/part_00020.parquet": {
+          "documents": 50906,
+          "capped_tokens": 41985605
+        },
+        "train/part_00021.parquet": {
+          "documents": 50883,
+          "capped_tokens": 42103682
+        },
+        "train/part_00022.parquet": {
+          "documents": 51176,
+          "capped_tokens": 42331542
+        },
+        "train/part_00023.parquet": {
+          "documents": 50888,
+          "capped_tokens": 42006926
+        },
+        "train/part_00024.parquet": {
+          "documents": 51289,
+          "capped_tokens": 42336587
+        },
+        "train/part_00025.parquet": {
+          "documents": 50897,
+          "capped_tokens": 42025242
+        },
+        "train/part_00026.parquet": {
+          "documents": 50869,
+          "capped_tokens": 42038614
+        },
+        "train/part_00027.parquet": {
+          "documents": 50905,
+          "capped_tokens": 41938185
+        },
+        "train/part_00028.parquet": {
+          "documents": 50871,
+          "capped_tokens": 41969607
+        },
+        "train/part_00029.parquet": {
+          "documents": 51134,
+          "capped_tokens": 42142438
+        },
+        "train/part_00030.parquet": {
+          "documents": 50999,
+          "capped_tokens": 42174488
+        },
+        "train/part_00031.parquet": {
+          "documents": 50870,
+          "capped_tokens": 41952950
+        },
+        "train/part_00032.parquet": {
+          "documents": 50753,
+          "capped_tokens": 41988281
+        },
+        "train/part_00033.parquet": {
+          "documents": 24637,
+          "capped_tokens": 20426306
+        }
+      }
+    }
+  ],
+  "capacity_matched_thresholds": [
+    {
+      "share": 0.6,
+      "headroom": 1.0,
+      "target": 2279394508.7999997,
+      "threshold": 4.0,
+      "achievable": true,
+      "actual_capped_tokens": 2295518358,
+      "actual_retention": 0.43481234841510064,
+      "actual_exposure": 0.9929759441287813
+    },
+    {
+      "share": 0.6,
+      "headroom": 1.15,
+      "target": 2621303685.1199994,
+      "threshold": 3.921875,
+      "achievable": true,
+      "actual_capped_tokens": 2677148701,
+      "actual_retention": 0.5070999801336575,
+      "actual_exposure": 0.8514261863558694
+    },
+    {
+      "share": 0.8,
+      "headroom": 1.0,
+      "target": 3039192678.4,
+      "threshold": 3.84375,
+      "achievable": true,
+      "actual_capped_tokens": 3094528481,
+      "actual_retention": 0.586159196406228,
+      "actual_exposure": 0.9821181795741243
+    },
+    {
+      "share": 0.8,
+      "headroom": 1.15,
+      "target": 3495071580.16,
+      "threshold": 3.765625,
+      "achievable": true,
+      "actual_capped_tokens": 3534308054,
+      "actual_retention": 0.6694613352258559,
+      "actual_exposure": 0.8599116522851916
+    },
+    {
+      "share": 0.9,
+      "headroom": 1.0,
+      "target": 3419091763.2000003,
+      "threshold": 3.78125,
+      "achievable": true,
+      "actual_capped_tokens": 3444469187,
+      "actual_retention": 0.6524442425055624,
+      "actual_exposure": 0.9926324137560067
+    },
+    {
+      "share": 0.9,
+      "headroom": 1.15,
+      "target": 3931955527.68,
+      "threshold": 3.6875,
+      "achievable": true,
+      "actual_capped_tokens": 4003326773,
+      "actual_retention": 0.7583018927183751,
+      "actual_exposure": 0.8540626226816385
+    },
+    {
+      "share": 0.95,
+      "headroom": 1.0,
+      "target": 3609041305.6,
+      "threshold": 3.75,
+      "achievable": true,
+      "actual_capped_tokens": 3625784577,
+      "actual_retention": 0.6867886293648288,
+      "actual_exposure": 0.995382165971412
+    },
+    {
+      "share": 0.95,
+      "headroom": 1.15,
+      "target": 4150397501.4399996,
+      "threshold": 3.65625,
+      "achievable": true,
+      "actual_capped_tokens": 4199391542,
+      "actual_retention": 0.7954400764986306,
+      "actual_exposure": 0.8594200539540926
+    },
+    {
+      "share": 1.0,
+      "headroom": 1.0,
+      "target": 3798990848.0,
+      "threshold": 3.71875,
+      "achievable": true,
+      "actual_capped_tokens": 3812207828,
+      "actual_retention": 0.7221005367098484,
+      "actual_exposure": 0.9965329854519148
+    },
+    {
+      "share": 1.0,
+      "headroom": 1.15,
+      "target": 4368839475.2,
+      "threshold": 3.625,
+      "achievable": true,
+      "actual_capped_tokens": 4400022647,
+      "actual_retention": 0.8334432062170846,
+      "actual_exposure": 0.8634025669368333
+    }
+  ],
+  "zero_share_exposure": 0,
+  "raw_shard_note": "Raw inputs and row counts/hashes in report.json; exact scoring-shard association lives in original archives."
+}

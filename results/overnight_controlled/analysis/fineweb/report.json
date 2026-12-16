@@ -1,0 +1,1901 @@
+{
+  "source": "fineweb",
+  "alias": "fineweb_edu2_joint15",
+  "tokenizer": {
+    "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+    "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "cap": 1025,
+  "T": 3798990848,
+  "convention": "official BOS-inclusive length; capped=min(length,1025); prepared reference train only",
+  "rank_convention": "reference prepared row-group rank; filtered rebuild can redistribute, exact capacities measured separately",
+  "inputs": [
+    {
+      "bytes": 2147292183,
+      "name": "00000.parquet",
+      "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+    },
+    {
+      "bytes": 2146714409,
+      "name": "00001.parquet",
+      "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+    },
+    {
+      "bytes": 2148105492,
+      "name": "00002.parquet",
+      "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+    },
+    {
+      "bytes": 2147060562,
+      "name": "00003.parquet",
+      "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+    },
+    {
+      "bytes": 2146566804,
+      "name": "00004.parquet",
+      "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208"
+    },
+    {
+      "bytes": 2146969492,
+      "name": "00005.parquet",
+      "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe"
+    },
+    {
+      "bytes": 2147298995,
+      "name": "00006.parquet",
+      "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd"
+    },
+    {
+      "bytes": 2148002325,
+      "name": "00007.parquet",
+      "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0"
+    },
+    {
+      "bytes": 2147398331,
+      "name": "00008.parquet",
+      "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228"
+    },
+    {
+      "bytes": 2148338231,
+      "name": "00009.parquet",
+      "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8"
+    },
+    {
+      "bytes": 2147655539,
+      "name": "00010.parquet",
+      "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c"
+    },
+    {
+      "bytes": 2147091724,
+      "name": "00011.parquet",
+      "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3"
+    },
+    {
+      "bytes": 2147653017,
+      "name": "00012.parquet",
+      "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716"
+    },
+    {
+      "bytes": 2148275619,
+      "name": "00013.parquet",
+      "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993"
+    },
+    {
+      "bytes": 574962194,
+      "name": "00014.parquet",
+      "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e"
+    }
+  ],
+  "scores": [
+    {
+      "path": "/vast/alili/cs433-edu/joint8-p8/part-0.sqlite",
+      "sha256": "45a467a7b6d0953bb78c7905337ba01f43176b935c5051cbeae39e3cfe2d7368",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 0,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147292183,
+            "name": "00000.parquet",
+            "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+          },
+          {
+            "bytes": 2146714409,
+            "name": "00001.parquet",
+            "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+          },
+          {
+            "bytes": 2148105492,
+            "name": "00002.parquet",
+            "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+          },
+          {
+            "bytes": 2147060562,
+            "name": "00003.parquet",
+            "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+          },
+          {
+            "bytes": 2146566804,
+            "name": "00004.parquet",
+            "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208"
+          },
+          {
+            "bytes": 2146969492,
+            "name": "00005.parquet",
+            "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe"
+          },
+          {
+            "bytes": 2147298995,
+            "name": "00006.parquet",
+            "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd"
+          },
+          {
+            "bytes": 2148002325,
+            "name": "00007.parquet",
+            "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0"
+          }
+        ],
+        "reference_source_fingerprint": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/joint8-p8/part-1.sqlite",
+      "sha256": "45c10335b30e5b161e3d73513528d43ffc1ea5b66a1b7a2def159c3d86b5295d",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 1,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147292183,
+            "name": "00000.parquet",
+            "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+          },
+          {
+            "bytes": 2146714409,
+            "name": "00001.parquet",
+            "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+          },
+          {
+            "bytes": 2148105492,
+            "name": "00002.parquet",
+            "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+          },
+          {
+            "bytes": 2147060562,
+            "name": "00003.parquet",
+            "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+          },
+          {
+            "bytes": 2146566804,
+            "name": "00004.parquet",
+            "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208"
+          },
+          {
+            "bytes": 2146969492,
+            "name": "00005.parquet",
+            "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe"
+          },
+          {
+            "bytes": 2147298995,
+            "name": "00006.parquet",
+            "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd"
+          },
+          {
+            "bytes": 2148002325,
+            "name": "00007.parquet",
+            "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0"
+          }
+        ],
+        "reference_source_fingerprint": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/joint8-p8/part-2.sqlite",
+      "sha256": "886944b3dbd8d2ab67bd2cc6f8cc47935e7238cd757f6dddef9e18f344b08105",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 2,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147292183,
+            "name": "00000.parquet",
+            "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+          },
+          {
+            "bytes": 2146714409,
+            "name": "00001.parquet",
+            "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+          },
+          {
+            "bytes": 2148105492,
+            "name": "00002.parquet",
+            "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+          },
+          {
+            "bytes": 2147060562,
+            "name": "00003.parquet",
+            "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+          },
+          {
+            "bytes": 2146566804,
+            "name": "00004.parquet",
+            "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208"
+          },
+          {
+            "bytes": 2146969492,
+            "name": "00005.parquet",
+            "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe"
+          },
+          {
+            "bytes": 2147298995,
+            "name": "00006.parquet",
+            "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd"
+          },
+          {
+            "bytes": 2148002325,
+            "name": "00007.parquet",
+            "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0"
+          }
+        ],
+        "reference_source_fingerprint": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/joint8-p8/part-3.sqlite",
+      "sha256": "9314acd14294b4e585ed570b976f7378c5a601eaf2c9c8d344bc7098512d25ff",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 3,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147292183,
+            "name": "00000.parquet",
+            "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+          },
+          {
+            "bytes": 2146714409,
+            "name": "00001.parquet",
+            "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+          },
+          {
+            "bytes": 2148105492,
+            "name": "00002.parquet",
+            "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+          },
+          {
+            "bytes": 2147060562,
+            "name": "00003.parquet",
+            "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+          },
+          {
+            "bytes": 2146566804,
+            "name": "00004.parquet",
+            "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208"
+          },
+          {
+            "bytes": 2146969492,
+            "name": "00005.parquet",
+            "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe"
+          },
+          {
+            "bytes": 2147298995,
+            "name": "00006.parquet",
+            "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd"
+          },
+          {
+            "bytes": 2148002325,
+            "name": "00007.parquet",
+            "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0"
+          }
+        ],
+        "reference_source_fingerprint": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/joint8-p8/part-4.sqlite",
+      "sha256": "87840d12548119f0aab6e6e141e685313e5117f064c6d47a5e28a03261077163",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 4,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147292183,
+            "name": "00000.parquet",
+            "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+          },
+          {
+            "bytes": 2146714409,
+            "name": "00001.parquet",
+            "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+          },
+          {
+            "bytes": 2148105492,
+            "name": "00002.parquet",
+            "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+          },
+          {
+            "bytes": 2147060562,
+            "name": "00003.parquet",
+            "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+          },
+          {
+            "bytes": 2146566804,
+            "name": "00004.parquet",
+            "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208"
+          },
+          {
+            "bytes": 2146969492,
+            "name": "00005.parquet",
+            "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe"
+          },
+          {
+            "bytes": 2147298995,
+            "name": "00006.parquet",
+            "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd"
+          },
+          {
+            "bytes": 2148002325,
+            "name": "00007.parquet",
+            "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0"
+          }
+        ],
+        "reference_source_fingerprint": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/joint8-p8/part-5.sqlite",
+      "sha256": "f0abf4b403be05aa1bed299f72dd3153fc6a4d9d13f98169e28b533a1fb83de6",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 5,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147292183,
+            "name": "00000.parquet",
+            "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+          },
+          {
+            "bytes": 2146714409,
+            "name": "00001.parquet",
+            "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+          },
+          {
+            "bytes": 2148105492,
+            "name": "00002.parquet",
+            "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+          },
+          {
+            "bytes": 2147060562,
+            "name": "00003.parquet",
+            "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+          },
+          {
+            "bytes": 2146566804,
+            "name": "00004.parquet",
+            "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208"
+          },
+          {
+            "bytes": 2146969492,
+            "name": "00005.parquet",
+            "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe"
+          },
+          {
+            "bytes": 2147298995,
+            "name": "00006.parquet",
+            "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd"
+          },
+          {
+            "bytes": 2148002325,
+            "name": "00007.parquet",
+            "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0"
+          }
+        ],
+        "reference_source_fingerprint": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/joint8-p8/part-6.sqlite",
+      "sha256": "432ff9572d3e92a3dfb6e7390e872c3ede3ad43ab2aa0f174f62ace981eabc5c",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 6,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147292183,
+            "name": "00000.parquet",
+            "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+          },
+          {
+            "bytes": 2146714409,
+            "name": "00001.parquet",
+            "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+          },
+          {
+            "bytes": 2148105492,
+            "name": "00002.parquet",
+            "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+          },
+          {
+            "bytes": 2147060562,
+            "name": "00003.parquet",
+            "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+          },
+          {
+            "bytes": 2146566804,
+            "name": "00004.parquet",
+            "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208"
+          },
+          {
+            "bytes": 2146969492,
+            "name": "00005.parquet",
+            "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe"
+          },
+          {
+            "bytes": 2147298995,
+            "name": "00006.parquet",
+            "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd"
+          },
+          {
+            "bytes": 2148002325,
+            "name": "00007.parquet",
+            "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0"
+          }
+        ],
+        "reference_source_fingerprint": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/joint8-p8/part-7.sqlite",
+      "sha256": "7e55b7b28e2945bd8ef7a7de7475b4e92e0ae32c354e082a2ffb9cf31173ffae",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 7,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147292183,
+            "name": "00000.parquet",
+            "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+          },
+          {
+            "bytes": 2146714409,
+            "name": "00001.parquet",
+            "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+          },
+          {
+            "bytes": 2148105492,
+            "name": "00002.parquet",
+            "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+          },
+          {
+            "bytes": 2147060562,
+            "name": "00003.parquet",
+            "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+          },
+          {
+            "bytes": 2146566804,
+            "name": "00004.parquet",
+            "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208"
+          },
+          {
+            "bytes": 2146969492,
+            "name": "00005.parquet",
+            "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe"
+          },
+          {
+            "bytes": 2147298995,
+            "name": "00006.parquet",
+            "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd"
+          },
+          {
+            "bytes": 2148002325,
+            "name": "00007.parquet",
+            "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0"
+          }
+        ],
+        "reference_source_fingerprint": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/remaining7-p8/part-0.sqlite",
+      "sha256": "6195efabd9c62b6e46646355d3b9f1f05efac1e3bf425a3ffb55d517bb5917cc",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 0,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147398331,
+            "name": "00008.parquet",
+            "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228"
+          },
+          {
+            "bytes": 2148338231,
+            "name": "00009.parquet",
+            "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8"
+          },
+          {
+            "bytes": 2147655539,
+            "name": "00010.parquet",
+            "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c"
+          },
+          {
+            "bytes": 2147091724,
+            "name": "00011.parquet",
+            "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3"
+          },
+          {
+            "bytes": 2147653017,
+            "name": "00012.parquet",
+            "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716"
+          },
+          {
+            "bytes": 2148275619,
+            "name": "00013.parquet",
+            "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993"
+          },
+          {
+            "bytes": 574962194,
+            "name": "00014.parquet",
+            "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e"
+          }
+        ],
+        "reference_source_fingerprint": null,
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/remaining7-p8/part-1.sqlite",
+      "sha256": "a13ef634bad2cc870dee01a54adfd3d4bca411374f64c52eebbe911cea458829",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 1,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147398331,
+            "name": "00008.parquet",
+            "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228"
+          },
+          {
+            "bytes": 2148338231,
+            "name": "00009.parquet",
+            "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8"
+          },
+          {
+            "bytes": 2147655539,
+            "name": "00010.parquet",
+            "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c"
+          },
+          {
+            "bytes": 2147091724,
+            "name": "00011.parquet",
+            "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3"
+          },
+          {
+            "bytes": 2147653017,
+            "name": "00012.parquet",
+            "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716"
+          },
+          {
+            "bytes": 2148275619,
+            "name": "00013.parquet",
+            "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993"
+          },
+          {
+            "bytes": 574962194,
+            "name": "00014.parquet",
+            "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e"
+          }
+        ],
+        "reference_source_fingerprint": null,
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/remaining7-p8/part-2.sqlite",
+      "sha256": "72f7c2ecc4583b5ddd4dcf67977ac083a3f5535d7f7aca0f86b80109f59563ae",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 2,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147398331,
+            "name": "00008.parquet",
+            "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228"
+          },
+          {
+            "bytes": 2148338231,
+            "name": "00009.parquet",
+            "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8"
+          },
+          {
+            "bytes": 2147655539,
+            "name": "00010.parquet",
+            "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c"
+          },
+          {
+            "bytes": 2147091724,
+            "name": "00011.parquet",
+            "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3"
+          },
+          {
+            "bytes": 2147653017,
+            "name": "00012.parquet",
+            "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716"
+          },
+          {
+            "bytes": 2148275619,
+            "name": "00013.parquet",
+            "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993"
+          },
+          {
+            "bytes": 574962194,
+            "name": "00014.parquet",
+            "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e"
+          }
+        ],
+        "reference_source_fingerprint": null,
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/remaining7-p8/part-3.sqlite",
+      "sha256": "1d734252655a061a7909b79bb0f8fc2fd87fa894f4232bb7c8713da01f9ba28a",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 3,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147398331,
+            "name": "00008.parquet",
+            "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228"
+          },
+          {
+            "bytes": 2148338231,
+            "name": "00009.parquet",
+            "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8"
+          },
+          {
+            "bytes": 2147655539,
+            "name": "00010.parquet",
+            "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c"
+          },
+          {
+            "bytes": 2147091724,
+            "name": "00011.parquet",
+            "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3"
+          },
+          {
+            "bytes": 2147653017,
+            "name": "00012.parquet",
+            "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716"
+          },
+          {
+            "bytes": 2148275619,
+            "name": "00013.parquet",
+            "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993"
+          },
+          {
+            "bytes": 574962194,
+            "name": "00014.parquet",
+            "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e"
+          }
+        ],
+        "reference_source_fingerprint": null,
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/remaining7-p8/part-4.sqlite",
+      "sha256": "c7969c9b8d2401dd131a1e6938ed0bbc2c782db52545c598c7d39f26e41d697d",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 4,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147398331,
+            "name": "00008.parquet",
+            "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228"
+          },
+          {
+            "bytes": 2148338231,
+            "name": "00009.parquet",
+            "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8"
+          },
+          {
+            "bytes": 2147655539,
+            "name": "00010.parquet",
+            "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c"
+          },
+          {
+            "bytes": 2147091724,
+            "name": "00011.parquet",
+            "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3"
+          },
+          {
+            "bytes": 2147653017,
+            "name": "00012.parquet",
+            "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716"
+          },
+          {
+            "bytes": 2148275619,
+            "name": "00013.parquet",
+            "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993"
+          },
+          {
+            "bytes": 574962194,
+            "name": "00014.parquet",
+            "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e"
+          }
+        ],
+        "reference_source_fingerprint": null,
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/remaining7-p8/part-5.sqlite",
+      "sha256": "d8d9e52024b587874c35f9de489d66c2ecb8492644f1209b8d454b6b06ef40dc",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 5,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147398331,
+            "name": "00008.parquet",
+            "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228"
+          },
+          {
+            "bytes": 2148338231,
+            "name": "00009.parquet",
+            "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8"
+          },
+          {
+            "bytes": 2147655539,
+            "name": "00010.parquet",
+            "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c"
+          },
+          {
+            "bytes": 2147091724,
+            "name": "00011.parquet",
+            "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3"
+          },
+          {
+            "bytes": 2147653017,
+            "name": "00012.parquet",
+            "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716"
+          },
+          {
+            "bytes": 2148275619,
+            "name": "00013.parquet",
+            "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993"
+          },
+          {
+            "bytes": 574962194,
+            "name": "00014.parquet",
+            "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e"
+          }
+        ],
+        "reference_source_fingerprint": null,
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/remaining7-p8/part-6.sqlite",
+      "sha256": "ae004e0a25196073e3bd2acf7882a0d91cd2bdad2c050fc07c71146b0350ecfd",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 6,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147398331,
+            "name": "00008.parquet",
+            "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228"
+          },
+          {
+            "bytes": 2148338231,
+            "name": "00009.parquet",
+            "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8"
+          },
+          {
+            "bytes": 2147655539,
+            "name": "00010.parquet",
+            "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c"
+          },
+          {
+            "bytes": 2147091724,
+            "name": "00011.parquet",
+            "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3"
+          },
+          {
+            "bytes": 2147653017,
+            "name": "00012.parquet",
+            "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716"
+          },
+          {
+            "bytes": 2148275619,
+            "name": "00013.parquet",
+            "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993"
+          },
+          {
+            "bytes": 574962194,
+            "name": "00014.parquet",
+            "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e"
+          }
+        ],
+        "reference_source_fingerprint": null,
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    },
+    {
+      "path": "/vast/alili/cs433-edu/remaining7-p8/part-7.sqlite",
+      "sha256": "2013bb11b12fd935f7a08d3ac5ffa5dc142bfbf97493820c74685f5972dde524",
+      "identity": {
+        "batch_size": 32,
+        "dtype": "float32",
+        "files": {
+          "README.md": {
+            "bytes": 4952,
+            "sha256": "8b2310b700196d853ca4e1fda89a667fe99a32bd21f850d9445482f563f475c3"
+          },
+          "config.json": {
+            "bytes": 804,
+            "sha256": "5efd3893506c5696b90dec74133583568d558a10ed4ab30febccdd5be3ef25af"
+          },
+          "model.safetensors": {
+            "bytes": 437955572,
+            "sha256": "27fbfe65ce71c3fc50df7b71246c83fe9b6da329f9572d957a9355f7d290a1bc"
+          },
+          "special_tokens_map.json": {
+            "bytes": 695,
+            "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+          },
+          "tokenizer.json": {
+            "bytes": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          "tokenizer_config.json": {
+            "bytes": 1381,
+            "sha256": "0e83e9d7206b3ade43f8f2aeef523cf5d5b4a25b67af21b273de21972c0f58b7"
+          },
+          "vocab.txt": {
+            "bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        },
+        "max_length": 512,
+        "partition": 7,
+        "partitions": 8,
+        "raw_shards": [
+          {
+            "bytes": 2147398331,
+            "name": "00008.parquet",
+            "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228"
+          },
+          {
+            "bytes": 2148338231,
+            "name": "00009.parquet",
+            "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8"
+          },
+          {
+            "bytes": 2147655539,
+            "name": "00010.parquet",
+            "sha256": "69565902f5ac299767d62efb4320377870451072641af58fc320657d9afa5b5c"
+          },
+          {
+            "bytes": 2147091724,
+            "name": "00011.parquet",
+            "sha256": "221ab32081d0a1b712e31b099912a3ea41bf3af568ddb6ce808adc3938a32ab3"
+          },
+          {
+            "bytes": 2147653017,
+            "name": "00012.parquet",
+            "sha256": "34caf1a6bf36a635f58a5bab69c8e34c383dba15aab19d92de852188ba395716"
+          },
+          {
+            "bytes": 2148275619,
+            "name": "00013.parquet",
+            "sha256": "48aa6144f665f98139a14cbc1cc28b976c895efc4e4c1df381cff362dbe96993"
+          },
+          {
+            "bytes": 574962194,
+            "name": "00014.parquet",
+            "sha256": "7168f92a680b3e28155a6b654ebf235b19bf4d2ab35f91dbab3fb47cbd629a8e"
+          }
+        ],
+        "reference_source_fingerprint": null,
+        "repo": "HuggingFaceFW/fineweb-edu-classifier",
+        "revision": "284663cbb2dabf9bda30d8f8cc49601251ee1631",
+        "seed": 42,
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "truncation": "right_prefix"
+      }
+    }
+  ],
+  "prepared_fingerprint": "bce9082211f57abceb5142e2c687fc1f13505df5559d54718d384f6b7f78777e",
+  "records_sha256": "201f0671424a590222419f0b76c4d835f2cc74ee4c46c1eae4db2882e1c49396",
+  "reference_documents": 1831789,
+  "reference_tokens": 1819857733,
+  "reference_capped_tokens": 1149042326,
+  "length_quantiles": {
+    "0.0": 39.0,
+    "0.25": 338.0,
+    "0.5": 604.0,
+    "0.75": 1047.0,
+    "0.9": 1837.0,
+    "0.95": 2792.0,
+    "0.99": 7630.0,
+    "1.0": 164192.0
+  },
+  "score_quantiles": {
+    "0.0": 2.000000238418579,
+    "0.25": 2.1911487579345703,
+    "0.5": 2.452843189239502,
+    "0.75": 2.8612945079803467,
+    "0.9": 3.2979289054870606,
+    "0.95": 3.555113935470581,
+    "0.99": 3.9794571590423566,
+    "1.0": 5.082855701446533
+  },
+  "thresholds": [
+    {
+      "threshold": 2,
+      "documents": 1831789,
+      "tokens": 1819857733,
+      "capped_tokens": 1149042326,
+      "capped_retention": 1.0,
+      "rank_capped_tokens_reference_layout": [
+        147024359,
+        146884541,
+        146965092,
+        143185152,
+        141570176,
+        141302951,
+        141262704,
+        140847351
+      ],
+      "worst_rank_usable_proxy": 1126778808,
+      "exposure": [
+        {
+          "share": 0.05,
+          "nominal_lower_bound": 0.16531117966841546,
+          "worst_rank_lower_bound": 0.1685774892564362
+        },
+        {
+          "share": 0.1,
+          "nominal_lower_bound": 0.33062235933683093,
+          "worst_rank_lower_bound": 0.3371549785128724
+        },
+        {
+          "share": 0.2,
+          "nominal_lower_bound": 0.6612447186736619,
+          "worst_rank_lower_bound": 0.6743099570257448
+        }
+      ]
+    },
+    {
+      "threshold": 2.25,
+      "documents": 1255700,
+      "tokens": 1281063661,
+      "capped_tokens": 797351157,
+      "capped_retention": 0.693926706578083,
+      "rank_capped_tokens_reference_layout": [
+        101976110,
+        101995636,
+        101899994,
+        99469907,
+        98072967,
+        97925412,
+        97972795,
+        98038336
+      ],
+      "worst_rank_usable_proxy": 783403296,
+      "exposure": [
+        {
+          "share": 0.05,
+          "nominal_lower_bound": 0.23822570611758703,
+          "worst_rank_lower_bound": 0.24246712181307953
+        },
+        {
+          "share": 0.1,
+          "nominal_lower_bound": 0.47645141223517407,
+          "worst_rank_lower_bound": 0.48493424362615906
+        },
+        {
+          "share": 0.2,
+          "nominal_lower_bound": 0.9529028244703481,
+          "worst_rank_lower_bound": 0.9698684872523181
+        }
+      ]
+    },
+    {
+      "threshold": 2.5,
+      "documents": 849641,
+      "tokens": 885059860,
+      "capped_tokens": 545234625,
+      "capped_retention": 0.47451222001372995,
+      "rank_capped_tokens_reference_layout": [
+        69630254,
+        69778814,
+        69770388,
+        67846244,
+        66968435,
+        67220215,
+        66840813,
+        67179462
+      ],
+      "worst_rank_usable_proxy": 534726504,
+      "exposure": [
+        {
+          "share": 0.05,
+          "nominal_lower_bound": 0.34838129071498347,
+          "worst_rank_lower_bound": 0.3552274685827056
+        },
+        {
+          "share": 0.1,
+          "nominal_lower_bound": 0.6967625814299669,
+          "worst_rank_lower_bound": 0.7104549371654112
+        },
+        {
+          "share": 0.2,
+          "nominal_lower_bound": 1.3935251628599339,
+          "worst_rank_lower_bound": 1.4209098743308224
+        }
+      ]
+    },
+    {
+      "threshold": 2.75,
+      "documents": 559596,
+      "tokens": 592507333,
+      "capped_tokens": 362820317,
+      "capped_retention": 0.3157588791903215,
+      "rank_capped_tokens_reference_layout": [
+        46407222,
+        46403975,
+        46240506,
+        45086584,
+        44566820,
+        44834480,
+        44501540,
+        44779190
+      ],
+      "worst_rank_usable_proxy": 356012320,
+      "exposure": [
+        {
+          "share": 0.05,
+          "nominal_lower_bound": 0.5235361238053271,
+          "worst_rank_lower_bound": 0.5335476659908849
+        },
+        {
+          "share": 0.1,
+          "nominal_lower_bound": 1.0470722476106542,
+          "worst_rank_lower_bound": 1.0670953319817698
+        },
+        {
+          "share": 0.2,
+          "nominal_lower_bound": 2.0941444952213084,
+          "worst_rank_lower_bound": 2.1341906639635395
+        }
+      ]
+    },
+    {
+      "threshold": 3,
+      "documents": 351299,
+      "tokens": 376141987,
+      "capped_tokens": 230154053,
+      "capped_retention": 0.2003007615926587,
+      "rank_capped_tokens_reference_layout": [
+        29377498,
+        29546022,
+        29354843,
+        28625072,
+        28337677,
+        28426871,
+        28140769,
+        28345301
+      ],
+      "worst_rank_usable_proxy": 225126152,
+      "exposure": [
+        {
+          "share": 0.05,
+          "nominal_lower_bound": 0.8253147833985787,
+          "worst_rank_lower_bound": 0.8437471200591569
+        },
+        {
+          "share": 0.1,
+          "nominal_lower_bound": 1.6506295667971573,
+          "worst_rank_lower_bound": 1.6874942401183137
+        },
+        {
+          "share": 0.2,
+          "nominal_lower_bound": 3.3012591335943147,
+          "worst_rank_lower_bound": 3.3749884802366275
+        }
+      ]
+    },
+    {
+      "threshold": 3.25,
+      "documents": 205687,
+      "tokens": 223856497,
+      "capped_tokens": 136056765,
+      "capped_retention": 0.11840883657753092,
+      "rank_capped_tokens_reference_layout": [
+        17273036,
+        17501805,
+        17271681,
+        16923008,
+        16782242,
+        17034593,
+        16514742,
+        16755658
+      ],
+      "worst_rank_usable_proxy": 132117936,
+      "exposure": [
+        {
+          "share": 0.05,
+          "nominal_lower_bound": 1.396105091871029,
+          "worst_rank_lower_bound": 1.4377271409992358
+        },
+        {
+          "share": 0.1,
+          "nominal_lower_bound": 2.792210183742058,
+          "worst_rank_lower_bound": 2.8754542819984716
+        },
+        {
+          "share": 0.2,
+          "nominal_lower_bound": 5.584420367484116,
+          "worst_rank_lower_bound": 5.750908563996943
+        }
+      ]
+    },
+    {
+      "threshold": 3.5,
+      "documents": 107608,
+      "tokens": 119452641,
+      "capped_tokens": 71772332,
+      "capped_retention": 0.062462739949581285,
+      "rank_capped_tokens_reference_layout": [
+        9045354,
+        9229528,
+        9221897,
+        8790016,
+        8862557,
+        8904067,
+        8821147,
+        8897766
+      ],
+      "worst_rank_usable_proxy": 70320128,
+      "exposure": [
+        {
+          "share": 0.05,
+          "nominal_lower_bound": 2.646556648040919,
+          "worst_rank_lower_bound": 2.7012115563839703
+        },
+        {
+          "share": 0.1,
+          "nominal_lower_bound": 5.293113296081838,
+          "worst_rank_lower_bound": 5.4024231127679405
+        },
+        {
+          "share": 0.2,
+          "nominal_lower_bound": 10.586226592163676,
+          "worst_rank_lower_bound": 10.804846225535881
+        }
+      ]
+    }
+  ],
+  "capacity_matched_thresholds": [
+    {
+      "share": 0.05,
+      "headroom": 1.0,
+      "target": 189949542.4,
+      "threshold": 3.0967652797698975
+    },
+    {
+      "share": 0.05,
+      "headroom": 1.15,
+      "target": 218441973.76,
+      "threshold": 3.027043342590332
+    },
+    {
+      "share": 0.1,
+      "headroom": 1.0,
+      "target": 379899084.8,
+      "threshold": 2.722620725631714
+    },
+    {
+      "share": 0.1,
+      "headroom": 1.15,
+      "target": 436883947.52,
+      "threshold": 2.6385514736175537
+    },
+    {
+      "share": 0.2,
+      "headroom": 1.0,
+      "target": 759798169.6,
+      "threshold": 2.2824013233184814
+    },
+    {
+      "share": 0.2,
+      "headroom": 1.15,
+      "target": 873767895.04,
+      "threshold": 2.18808913230896
+    }
+  ],
+  "histogram": [
+    {
+      "lower": 2.0,
+      "upper": 2.25,
+      "documents": 576089,
+      "tokens": 538794072,
+      "capped_tokens": 351691169
+    },
+    {
+      "lower": 2.25,
+      "upper": 2.5,
+      "documents": 406059,
+      "tokens": 396003801,
+      "capped_tokens": 252116532
+    },
+    {
+      "lower": 2.5,
+      "upper": 2.75,
+      "documents": 290045,
+      "tokens": 292552527,
+      "capped_tokens": 182414308
+    },
+    {
+      "lower": 2.75,
+      "upper": 3.0,
+      "documents": 208297,
+      "tokens": 216365346,
+      "capped_tokens": 132666264
+    },
+    {
+      "lower": 3.0,
+      "upper": 3.25,
+      "documents": 145612,
+      "tokens": 152285490,
+      "capped_tokens": 94097288
+    },
+    {
+      "lower": 3.25,
+      "upper": 3.5,
+      "documents": 98079,
+      "tokens": 104403856,
+      "capped_tokens": 64284433
+    },
+    {
+      "lower": 3.5,
+      "upper": 3.75,
+      "documents": 59769,
+      "tokens": 66864453,
+      "capped_tokens": 39915149
+    },
+    {
+      "lower": 3.75,
+      "upper": 4.0,
+      "documents": 31291,
+      "tokens": 35100381,
+      "capped_tokens": 20907898
+    },
+    {
+      "lower": 4.0,
+      "upper": 4.25,
+      "documents": 12264,
+      "tokens": 13402164,
+      "capped_tokens": 8182642
+    },
+    {
+      "lower": 4.25,
+      "upper": 4.5,
+      "documents": 3516,
+      "tokens": 3405307,
+      "capped_tokens": 2285202
+    },
+    {
+      "lower": 4.5,
+      "upper": 4.75,
+      "documents": 686,
+      "tokens": 606544,
+      "capped_tokens": 431518
+    },
+    {
+      "lower": 4.75,
+      "upper": 5.0,
+      "documents": 79,
+      "tokens": 72629,
+      "capped_tokens": 48760
+    },
+    {
+      "lower": 5.0,
+      "upper": 5.25,
+      "documents": 3,
+      "tokens": 1163,
+      "capped_tokens": 1163
+    },
+    {
+      "lower": 5.25,
+      "upper": 5.5,
+      "documents": 0,
+      "tokens": 0,
+      "capped_tokens": 0
+    }
+  ]
+}

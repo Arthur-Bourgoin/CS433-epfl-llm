@@ -1,0 +1,244 @@
+{
+  "alias": "overnight_codeparrot_2p5",
+  "source": "codeparrot",
+  "label": "2.5",
+  "threshold": 2.5,
+  "spec": {
+    "registry": "codeparrot",
+    "num_shards": 10,
+    "filter": "overnight_filters:selected",
+    "data_flops": 99654113384600290,
+    "notes": {
+      "filter_provenance": {
+        "raw_threshold": 2.5,
+        "implementation_sha256": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+        "dependencies": {
+          "runs/overnight_prepare.py": "aa99e7212568f5528f69dd4f7b61d63561eef17b78ccda1efd5eac074403a325"
+        }
+      },
+      "score_snapshot_hashes": {
+        "/vast/alili/cs433-edu/codeparrot10-p8/part-0.sqlite": "809881a6fd628ae354d43ce972265326d86757fe32e41e62ebbc8e3246e0d112",
+        "/vast/alili/cs433-edu/codeparrot10-p8/part-1.sqlite": "ea0659cffea58769a5ad7ff878db984a1185db8a32d72720106a02266c7266f0",
+        "/vast/alili/cs433-edu/codeparrot10-p8/part-2.sqlite": "d19db5886921f8a6e2faccd2f276c3401e90cea141bcee92767f135a6392d710",
+        "/vast/alili/cs433-edu/codeparrot10-p8/part-3.sqlite": "3a4322fff264533ae0356fcd5230cf1768c07f9a77e976a4b27ff3d28e1408a6",
+        "/vast/alili/cs433-edu/codeparrot10-p8/part-4.sqlite": "9cfd8862dacc538375336d283c83b3d1d14adf823cb4c82dba78c5a809639ac8",
+        "/vast/alili/cs433-edu/codeparrot10-p8/part-5.sqlite": "f958672d26a7f008b52b785a13fc383b234469842ace8f594be1dda2cea441dd",
+        "/vast/alili/cs433-edu/codeparrot10-p8/part-6.sqlite": "8ce1807230c4f1c163668e1bcad99b3bd59f3c5b6df113d78884861ce6886116",
+        "/vast/alili/cs433-edu/codeparrot10-p8/part-7.sqlite": "56eb67d696bc560eacc1bdf24f81f93d1f5a60473cd2a4b32795951c9e8c5397"
+      },
+      "analysis_report_sha256": "9b45d7ffee6659144a144be72ec818afb5a0d849fc3df5cf4bc3d4a4f431807b",
+      "score_origin": "archived classifier raw regression",
+      "requested_retention_label": "2.5"
+    }
+  },
+  "manifest": {
+    "name": "overnight_codeparrot_2p5",
+    "kind": "pretrain",
+    "pipeline_version": "1.1",
+    "spec": {
+      "registry": "codeparrot",
+      "num_shards": 10,
+      "filter": "overnight_filters:selected",
+      "data_flops": 99654113384600290,
+      "notes": {
+        "filter_provenance": {
+          "raw_threshold": 2.5,
+          "implementation_sha256": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+          "dependencies": {
+            "runs/overnight_prepare.py": "aa99e7212568f5528f69dd4f7b61d63561eef17b78ccda1efd5eac074403a325"
+          }
+        },
+        "score_snapshot_hashes": {
+          "/vast/alili/cs433-edu/codeparrot10-p8/part-0.sqlite": "809881a6fd628ae354d43ce972265326d86757fe32e41e62ebbc8e3246e0d112",
+          "/vast/alili/cs433-edu/codeparrot10-p8/part-1.sqlite": "ea0659cffea58769a5ad7ff878db984a1185db8a32d72720106a02266c7266f0",
+          "/vast/alili/cs433-edu/codeparrot10-p8/part-2.sqlite": "d19db5886921f8a6e2faccd2f276c3401e90cea141bcee92767f135a6392d710",
+          "/vast/alili/cs433-edu/codeparrot10-p8/part-3.sqlite": "3a4322fff264533ae0356fcd5230cf1768c07f9a77e976a4b27ff3d28e1408a6",
+          "/vast/alili/cs433-edu/codeparrot10-p8/part-4.sqlite": "9cfd8862dacc538375336d283c83b3d1d14adf823cb4c82dba78c5a809639ac8",
+          "/vast/alili/cs433-edu/codeparrot10-p8/part-5.sqlite": "f958672d26a7f008b52b785a13fc383b234469842ace8f594be1dda2cea441dd",
+          "/vast/alili/cs433-edu/codeparrot10-p8/part-6.sqlite": "8ce1807230c4f1c163668e1bcad99b3bd59f3c5b6df113d78884861ce6886116",
+          "/vast/alili/cs433-edu/codeparrot10-p8/part-7.sqlite": "56eb67d696bc560eacc1bdf24f81f93d1f5a60473cd2a4b32795951c9e8c5397"
+        },
+        "analysis_report_sha256": "9b45d7ffee6659144a144be72ec818afb5a0d849fc3df5cf4bc3d4a4f431807b",
+        "score_origin": "archived classifier raw regression",
+        "requested_retention_label": "2.5"
+      }
+    },
+    "inputs": [
+      {
+        "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/0.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/1.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/2.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/3.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/4.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/5.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/6.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/7.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/8.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/9.parquet",
+        "sha256": null
+      }
+    ],
+    "counts": {
+      "raw": 477028,
+      "empty": 0,
+      "filtered": 338856,
+      "duplicates": 1926,
+      "contaminated": 0,
+      "train": 134754,
+      "val": 1492
+    },
+    "train_chars": 1089842205,
+    "decontamination": {
+      "suites": [
+        {
+          "file": "code_val.jsonl",
+          "dir": "val",
+          "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+        },
+        {
+          "file": "math_val.jsonl",
+          "dir": "val",
+          "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+        }
+      ],
+      "ngram": 13,
+      "ngram_short": 8,
+      "removed": 0,
+      "examples": []
+    },
+    "data_flops": 9.965411338460029e+16,
+    "outputs": [
+      {
+        "file": "train/part_00000.parquet",
+        "bytes": 421870345,
+        "content_sha256": "e5c1db87caf9c014e79681554df907fd34707f850ab5897f5fc62abaf71e6a1f"
+      },
+      {
+        "file": "val/part_00000.parquet",
+        "bytes": 4729227,
+        "content_sha256": "03d3ee2f81ab99c85558c8c59abca8f2ba86b20c988d6d807d058c7281517e9f"
+      }
+    ],
+    "fingerprint": "8e36d157972253717847562183019628c95fab928df9dd54bf1931c300374813",
+    "built_at": "2026-12-15T19:30:56+00:00"
+  },
+  "capacity": {
+    "schema_version": 1,
+    "tokenizer": {
+      "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+      "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+    },
+    "context_length": 1024,
+    "convention": "sum(len(official tokenizer encode(document, prepend=BOS))) over prepared train rows",
+    "sources": {
+      "overnight_codeparrot_2p5": {
+        "fingerprint": "8e36d157972253717847562183019628c95fab928df9dd54bf1931c300374813",
+        "spec": {
+          "registry": "codeparrot",
+          "num_shards": 10,
+          "filter": "overnight_filters:selected",
+          "data_flops": 99654113384600290,
+          "notes": {
+            "filter_provenance": {
+              "raw_threshold": 2.5,
+              "implementation_sha256": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+              "dependencies": {
+                "runs/overnight_prepare.py": "aa99e7212568f5528f69dd4f7b61d63561eef17b78ccda1efd5eac074403a325"
+              }
+            },
+            "score_snapshot_hashes": {
+              "/vast/alili/cs433-edu/codeparrot10-p8/part-0.sqlite": "809881a6fd628ae354d43ce972265326d86757fe32e41e62ebbc8e3246e0d112",
+              "/vast/alili/cs433-edu/codeparrot10-p8/part-1.sqlite": "ea0659cffea58769a5ad7ff878db984a1185db8a32d72720106a02266c7266f0",
+              "/vast/alili/cs433-edu/codeparrot10-p8/part-2.sqlite": "d19db5886921f8a6e2faccd2f276c3401e90cea141bcee92767f135a6392d710",
+              "/vast/alili/cs433-edu/codeparrot10-p8/part-3.sqlite": "3a4322fff264533ae0356fcd5230cf1768c07f9a77e976a4b27ff3d28e1408a6",
+              "/vast/alili/cs433-edu/codeparrot10-p8/part-4.sqlite": "9cfd8862dacc538375336d283c83b3d1d14adf823cb4c82dba78c5a809639ac8",
+              "/vast/alili/cs433-edu/codeparrot10-p8/part-5.sqlite": "f958672d26a7f008b52b785a13fc383b234469842ace8f594be1dda2cea441dd",
+              "/vast/alili/cs433-edu/codeparrot10-p8/part-6.sqlite": "8ce1807230c4f1c163668e1bcad99b3bd59f3c5b6df113d78884861ce6886116",
+              "/vast/alili/cs433-edu/codeparrot10-p8/part-7.sqlite": "56eb67d696bc560eacc1bdf24f81f93d1f5a60473cd2a4b32795951c9e8c5397"
+            },
+            "analysis_report_sha256": "9b45d7ffee6659144a144be72ec818afb5a0d849fc3df5cf4bc3d4a4f431807b",
+            "score_origin": "archived classifier raw regression",
+            "requested_retention_label": "2.5"
+          }
+        },
+        "raw_shards": 10,
+        "document_count": 134754,
+        "val_document_count": 1492,
+        "parquet_parts": 1,
+        "tokens": 523149562,
+        "rank_tokens": [
+          66770863,
+          68005108,
+          68039527,
+          65955466,
+          62481572,
+          64543413,
+          63516195,
+          63837418
+        ],
+        "rank_documents": [
+          17408,
+          17408,
+          17408,
+          16994,
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "files": {
+          "data/overnight_codeparrot_2p5/manifest.json": [
+            4500,
+            1797363056856181578
+          ],
+          "data/overnight_codeparrot_2p5/train/part_00000.parquet": [
+            421870345,
+            1797363051727120815
+          ],
+          "data/overnight_codeparrot_2p5/val/part_00000.parquet": [
+            4729227,
+            1797362971178073241
+          ]
+        },
+        "capped_tokens": 127733529,
+        "rank_capped_tokens": [
+          16503824,
+          16555662,
+          16493558,
+          16082109,
+          15519223,
+          15507268,
+          15558780,
+          15513105
+        ]
+      }
+    }
+  }
+}

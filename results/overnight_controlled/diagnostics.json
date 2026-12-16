@@ -1,0 +1,84 @@
+{
+  "cp_heavy_reproducibility": [
+    {
+      "attempt": "joint_mixture_filtered-ada7989f1c44775fe059-a01",
+      "parent": "joint_mixture_filtered-1756d3c062c6930c72bf-a01",
+      "score": 60.5,
+      "correct": 121,
+      "missing_extraction": 0,
+      "tokens_mean": 73.15,
+      "over_allowance": 0
+    },
+    {
+      "attempt": "joint_mixture_filtered-898ed8198d153989d673-a01",
+      "parent": "joint_mixture_filtered-1756d3c062c6930c72bf-a01",
+      "score": 72.0,
+      "correct": 144,
+      "missing_extraction": 0,
+      "tokens_mean": 57.79,
+      "over_allowance": 0
+    },
+    {
+      "attempt": "joint_mixture_filtered-cee17473a079c69af430-a01",
+      "parent": "joint_mixture_filtered-35ea23a96f4846899f3b-a01",
+      "score": 45.0,
+      "correct": 90,
+      "missing_extraction": 0,
+      "tokens_mean": 141.05,
+      "over_allowance": 0
+    }
+  ],
+  "arithmetic_pair_changes": [
+    {
+      "other": "joint_mixture_filtered-898ed8198d153989d673-a01",
+      "changed_outputs": 75,
+      "changed_correctness": 57,
+      "note": "Distinct SFT weights; this does not isolate parser effects or pretraining variability."
+    },
+    {
+      "other": "joint_mixture_filtered-cee17473a079c69af430-a01",
+      "changed_outputs": 116,
+      "changed_correctness": 81,
+      "note": "Distinct SFT weights; this does not isolate parser effects or pretraining variability."
+    }
+  ],
+  "best_mbpp": {
+    "attempt": "joint_mixture_filtered-3b533e788a3b1b5563e5-a01",
+    "failed": 82,
+    "classification": {
+      "parseable_but_failed_tests_or_runtime": 72,
+      "syntax_error": 10
+    },
+    "limitations": "Static parse of archived extracted answer only. Signature/runtime/algorithm distinctions require evaluator traces; no validation data added to training."
+  },
+  "exact_checkpoint_reevaluations": [
+    {
+      "checkpoint": "joint_mixture_filtered-3b533e788a3b1b5563e5-a01",
+      "identical_correctness": true,
+      "identical_outputs": true,
+      "changed_correctness": [],
+      "changed_extraction": [],
+      "scores": {
+        "mbpp_easy": 0.0989010989010989,
+        "python_math": 0.57,
+        "arithmetic": 0.825,
+        "gsm8k_easy": 0.2857142857142857,
+        "overall": 0.44490384615384615
+      }
+    },
+    {
+      "checkpoint": "joint_mixture_filtered-898ed8198d153989d673-a01",
+      "identical_correctness": true,
+      "identical_outputs": true,
+      "changed_correctness": [],
+      "changed_extraction": [],
+      "scores": {
+        "mbpp_easy": 0.10989010989010989,
+        "python_math": 0.525,
+        "arithmetic": 0.72,
+        "gsm8k_easy": 0.10884353741496598,
+        "overall": 0.36593341182626893
+      }
+    }
+  ]
+}

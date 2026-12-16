@@ -1,0 +1,27 @@
+{
+  "status": "partial; overnight window ended",
+  "new_existing_parent_sft": 96,
+  "screening_new_sft_completed": 421,
+  "screening_reused": 79,
+  "screening_sft_failed": 80,
+  "matched_filter_comparisons": 17,
+  "reference_collection_observations": 920,
+  "best_screening_attempt": "overnight-finemath-75-0-80-20-q03",
+  "best_scores_pp": {
+    "mbpp_easy": 9.89010989010989,
+    "python_math": 61.0,
+    "arithmetic": 85.5,
+    "gsm8k_easy": 29.25170068027211,
+    "overall": 46.4104526425955
+  },
+  "historical_attempt_states": {
+    "pretrain:completed": 23,
+    "sft:completed": 421,
+    "sft:failed": 96
+  },
+  "dataset_collection_frozen": false,
+  "campaign3_launched": false,
+  "bayesian_batches_launched": false,
+  "unresolved_failure": "80 current SFT executions rejected by domain-validation-cache compatibility checks; attempted fix did not resolve it",
+  "selection_note": "FineMath25 promising across shares and an independent pure-FM parent pair, but no final D* selection was made before cutoff."
+}

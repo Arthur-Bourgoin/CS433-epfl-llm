@@ -1,0 +1,297 @@
+{
+  "alias": "overnight_fineweb_3",
+  "source": "fineweb",
+  "label": "3",
+  "threshold": 3.0,
+  "spec": {
+    "registry": "fineweb",
+    "num_shards": 15,
+    "filter": "overnight_filters:selected",
+    "data_flops": 1156178986715775614,
+    "notes": {
+      "filter_provenance": {
+        "raw_threshold": 3.0,
+        "implementation_sha256": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+        "dependencies": {
+          "runs/overnight_prepare.py": "aa99e7212568f5528f69dd4f7b61d63561eef17b78ccda1efd5eac074403a325"
+        }
+      },
+      "score_snapshot_hashes": {
+        "/vast/alili/cs433-edu/joint8-p8/part-0.sqlite": "45a467a7b6d0953bb78c7905337ba01f43176b935c5051cbeae39e3cfe2d7368",
+        "/vast/alili/cs433-edu/joint8-p8/part-1.sqlite": "45c10335b30e5b161e3d73513528d43ffc1ea5b66a1b7a2def159c3d86b5295d",
+        "/vast/alili/cs433-edu/joint8-p8/part-2.sqlite": "886944b3dbd8d2ab67bd2cc6f8cc47935e7238cd757f6dddef9e18f344b08105",
+        "/vast/alili/cs433-edu/joint8-p8/part-3.sqlite": "9314acd14294b4e585ed570b976f7378c5a601eaf2c9c8d344bc7098512d25ff",
+        "/vast/alili/cs433-edu/joint8-p8/part-4.sqlite": "87840d12548119f0aab6e6e141e685313e5117f064c6d47a5e28a03261077163",
+        "/vast/alili/cs433-edu/joint8-p8/part-5.sqlite": "f0abf4b403be05aa1bed299f72dd3153fc6a4d9d13f98169e28b533a1fb83de6",
+        "/vast/alili/cs433-edu/joint8-p8/part-6.sqlite": "432ff9572d3e92a3dfb6e7390e872c3ede3ad43ab2aa0f174f62ace981eabc5c",
+        "/vast/alili/cs433-edu/joint8-p8/part-7.sqlite": "7e55b7b28e2945bd8ef7a7de7475b4e92e0ae32c354e082a2ffb9cf31173ffae",
+        "/vast/alili/cs433-edu/remaining7-p8/part-0.sqlite": "6195efabd9c62b6e46646355d3b9f1f05efac1e3bf425a3ffb55d517bb5917cc",
+        "/vast/alili/cs433-edu/remaining7-p8/part-1.sqlite": "a13ef634bad2cc870dee01a54adfd3d4bca411374f64c52eebbe911cea458829",
+        "/vast/alili/cs433-edu/remaining7-p8/part-2.sqlite": "72f7c2ecc4583b5ddd4dcf67977ac083a3f5535d7f7aca0f86b80109f59563ae",
+        "/vast/alili/cs433-edu/remaining7-p8/part-3.sqlite": "1d734252655a061a7909b79bb0f8fc2fd87fa894f4232bb7c8713da01f9ba28a",
+        "/vast/alili/cs433-edu/remaining7-p8/part-4.sqlite": "c7969c9b8d2401dd131a1e6938ed0bbc2c782db52545c598c7d39f26e41d697d",
+        "/vast/alili/cs433-edu/remaining7-p8/part-5.sqlite": "d8d9e52024b587874c35f9de489d66c2ecb8492644f1209b8d454b6b06ef40dc",
+        "/vast/alili/cs433-edu/remaining7-p8/part-6.sqlite": "ae004e0a25196073e3bd2acf7882a0d91cd2bdad2c050fc07c71146b0350ecfd",
+        "/vast/alili/cs433-edu/remaining7-p8/part-7.sqlite": "2013bb11b12fd935f7a08d3ac5ffa5dc142bfbf97493820c74685f5972dde524"
+      },
+      "analysis_report_sha256": "a0cf2fe8f014fdf2f0f2c1a740329aa250e5e84a43a2d77dabdde4a29aa64b40",
+      "score_origin": "archived classifier raw regression",
+      "requested_retention_label": "3"
+    }
+  },
+  "manifest": {
+    "name": "overnight_fineweb_3",
+    "kind": "pretrain",
+    "pipeline_version": "1.1",
+    "spec": {
+      "registry": "fineweb",
+      "num_shards": 15,
+      "filter": "overnight_filters:selected",
+      "data_flops": 1156178986715775614,
+      "notes": {
+        "filter_provenance": {
+          "raw_threshold": 3.0,
+          "implementation_sha256": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+          "dependencies": {
+            "runs/overnight_prepare.py": "aa99e7212568f5528f69dd4f7b61d63561eef17b78ccda1efd5eac074403a325"
+          }
+        },
+        "score_snapshot_hashes": {
+          "/vast/alili/cs433-edu/joint8-p8/part-0.sqlite": "45a467a7b6d0953bb78c7905337ba01f43176b935c5051cbeae39e3cfe2d7368",
+          "/vast/alili/cs433-edu/joint8-p8/part-1.sqlite": "45c10335b30e5b161e3d73513528d43ffc1ea5b66a1b7a2def159c3d86b5295d",
+          "/vast/alili/cs433-edu/joint8-p8/part-2.sqlite": "886944b3dbd8d2ab67bd2cc6f8cc47935e7238cd757f6dddef9e18f344b08105",
+          "/vast/alili/cs433-edu/joint8-p8/part-3.sqlite": "9314acd14294b4e585ed570b976f7378c5a601eaf2c9c8d344bc7098512d25ff",
+          "/vast/alili/cs433-edu/joint8-p8/part-4.sqlite": "87840d12548119f0aab6e6e141e685313e5117f064c6d47a5e28a03261077163",
+          "/vast/alili/cs433-edu/joint8-p8/part-5.sqlite": "f0abf4b403be05aa1bed299f72dd3153fc6a4d9d13f98169e28b533a1fb83de6",
+          "/vast/alili/cs433-edu/joint8-p8/part-6.sqlite": "432ff9572d3e92a3dfb6e7390e872c3ede3ad43ab2aa0f174f62ace981eabc5c",
+          "/vast/alili/cs433-edu/joint8-p8/part-7.sqlite": "7e55b7b28e2945bd8ef7a7de7475b4e92e0ae32c354e082a2ffb9cf31173ffae",
+          "/vast/alili/cs433-edu/remaining7-p8/part-0.sqlite": "6195efabd9c62b6e46646355d3b9f1f05efac1e3bf425a3ffb55d517bb5917cc",
+          "/vast/alili/cs433-edu/remaining7-p8/part-1.sqlite": "a13ef634bad2cc870dee01a54adfd3d4bca411374f64c52eebbe911cea458829",
+          "/vast/alili/cs433-edu/remaining7-p8/part-2.sqlite": "72f7c2ecc4583b5ddd4dcf67977ac083a3f5535d7f7aca0f86b80109f59563ae",
+          "/vast/alili/cs433-edu/remaining7-p8/part-3.sqlite": "1d734252655a061a7909b79bb0f8fc2fd87fa894f4232bb7c8713da01f9ba28a",
+          "/vast/alili/cs433-edu/remaining7-p8/part-4.sqlite": "c7969c9b8d2401dd131a1e6938ed0bbc2c782db52545c598c7d39f26e41d697d",
+          "/vast/alili/cs433-edu/remaining7-p8/part-5.sqlite": "d8d9e52024b587874c35f9de489d66c2ecb8492644f1209b8d454b6b06ef40dc",
+          "/vast/alili/cs433-edu/remaining7-p8/part-6.sqlite": "ae004e0a25196073e3bd2acf7882a0d91cd2bdad2c050fc07c71146b0350ecfd",
+          "/vast/alili/cs433-edu/remaining7-p8/part-7.sqlite": "2013bb11b12fd935f7a08d3ac5ffa5dc142bfbf97493820c74685f5972dde524"
+        },
+        "analysis_report_sha256": "a0cf2fe8f014fdf2f0f2c1a740329aa250e5e84a43a2d77dabdde4a29aa64b40",
+        "score_origin": "archived classifier raw regression",
+        "requested_retention_label": "3"
+      }
+    },
+    "inputs": [
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/0.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/1.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/2.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/3.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/4.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/5.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/6.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/7.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/8.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/9.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/10.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/11.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/12.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/13.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/14.parquet",
+        "sha256": null
+      }
+    ],
+    "counts": {
+      "raw": 14868862,
+      "empty": 0,
+      "filtered": 14515769,
+      "duplicates": 1419,
+      "contaminated": 0,
+      "train": 349674,
+      "val": 2000
+    },
+    "train_chars": 1701550160,
+    "decontamination": {
+      "suites": [
+        {
+          "file": "code_val.jsonl",
+          "dir": "val",
+          "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+        },
+        {
+          "file": "math_val.jsonl",
+          "dir": "val",
+          "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+        }
+      ],
+      "ngram": 13,
+      "ngram_short": 8,
+      "removed": 0,
+      "examples": []
+    },
+    "data_flops": 1.1561789867157755e+18,
+    "outputs": [
+      {
+        "file": "train/part_00000.parquet",
+        "bytes": 573110188,
+        "content_sha256": "a783b3b063dec4a874b67ea0996725621be00471120718366af16f7c1d396cc4"
+      },
+      {
+        "file": "train/part_00001.parquet",
+        "bytes": 427274142,
+        "content_sha256": "813521b61fe2d336f9fedb4ac2dadaaef5913be9e509c48b947150f51cd5a034"
+      },
+      {
+        "file": "val/part_00000.parquet",
+        "bytes": 5676427,
+        "content_sha256": "12f843d298a3a7e90eba589a41aefb84ea30e82ce95dba15ffc33df631f92a82"
+      }
+    ],
+    "fingerprint": "614b9dcfe453502fa2b194cac2ff8b8d53afb267538baedc36d13dcbfac35c22",
+    "built_at": "2026-12-15T19:43:45+00:00"
+  },
+  "capacity": {
+    "schema_version": 1,
+    "tokenizer": {
+      "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+      "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+    },
+    "context_length": 1024,
+    "convention": "sum(len(official tokenizer encode(document, prepend=BOS))) over prepared train rows",
+    "sources": {
+      "overnight_fineweb_3": {
+        "fingerprint": "614b9dcfe453502fa2b194cac2ff8b8d53afb267538baedc36d13dcbfac35c22",
+        "spec": {
+          "registry": "fineweb",
+          "num_shards": 15,
+          "filter": "overnight_filters:selected",
+          "data_flops": 1156178986715775614,
+          "notes": {
+            "filter_provenance": {
+              "raw_threshold": 3.0,
+              "implementation_sha256": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+              "dependencies": {
+                "runs/overnight_prepare.py": "aa99e7212568f5528f69dd4f7b61d63561eef17b78ccda1efd5eac074403a325"
+              }
+            },
+            "score_snapshot_hashes": {
+              "/vast/alili/cs433-edu/joint8-p8/part-0.sqlite": "45a467a7b6d0953bb78c7905337ba01f43176b935c5051cbeae39e3cfe2d7368",
+              "/vast/alili/cs433-edu/joint8-p8/part-1.sqlite": "45c10335b30e5b161e3d73513528d43ffc1ea5b66a1b7a2def159c3d86b5295d",
+              "/vast/alili/cs433-edu/joint8-p8/part-2.sqlite": "886944b3dbd8d2ab67bd2cc6f8cc47935e7238cd757f6dddef9e18f344b08105",
+              "/vast/alili/cs433-edu/joint8-p8/part-3.sqlite": "9314acd14294b4e585ed570b976f7378c5a601eaf2c9c8d344bc7098512d25ff",
+              "/vast/alili/cs433-edu/joint8-p8/part-4.sqlite": "87840d12548119f0aab6e6e141e685313e5117f064c6d47a5e28a03261077163",
+              "/vast/alili/cs433-edu/joint8-p8/part-5.sqlite": "f0abf4b403be05aa1bed299f72dd3153fc6a4d9d13f98169e28b533a1fb83de6",
+              "/vast/alili/cs433-edu/joint8-p8/part-6.sqlite": "432ff9572d3e92a3dfb6e7390e872c3ede3ad43ab2aa0f174f62ace981eabc5c",
+              "/vast/alili/cs433-edu/joint8-p8/part-7.sqlite": "7e55b7b28e2945bd8ef7a7de7475b4e92e0ae32c354e082a2ffb9cf31173ffae",
+              "/vast/alili/cs433-edu/remaining7-p8/part-0.sqlite": "6195efabd9c62b6e46646355d3b9f1f05efac1e3bf425a3ffb55d517bb5917cc",
+              "/vast/alili/cs433-edu/remaining7-p8/part-1.sqlite": "a13ef634bad2cc870dee01a54adfd3d4bca411374f64c52eebbe911cea458829",
+              "/vast/alili/cs433-edu/remaining7-p8/part-2.sqlite": "72f7c2ecc4583b5ddd4dcf67977ac083a3f5535d7f7aca0f86b80109f59563ae",
+              "/vast/alili/cs433-edu/remaining7-p8/part-3.sqlite": "1d734252655a061a7909b79bb0f8fc2fd87fa894f4232bb7c8713da01f9ba28a",
+              "/vast/alili/cs433-edu/remaining7-p8/part-4.sqlite": "c7969c9b8d2401dd131a1e6938ed0bbc2c782db52545c598c7d39f26e41d697d",
+              "/vast/alili/cs433-edu/remaining7-p8/part-5.sqlite": "d8d9e52024b587874c35f9de489d66c2ecb8492644f1209b8d454b6b06ef40dc",
+              "/vast/alili/cs433-edu/remaining7-p8/part-6.sqlite": "ae004e0a25196073e3bd2acf7882a0d91cd2bdad2c050fc07c71146b0350ecfd",
+              "/vast/alili/cs433-edu/remaining7-p8/part-7.sqlite": "2013bb11b12fd935f7a08d3ac5ffa5dc142bfbf97493820c74685f5972dde524"
+            },
+            "analysis_report_sha256": "a0cf2fe8f014fdf2f0f2c1a740329aa250e5e84a43a2d77dabdde4a29aa64b40",
+            "score_origin": "archived classifier raw regression",
+            "requested_retention_label": "3"
+          }
+        },
+        "raw_shards": 15,
+        "document_count": 349674,
+        "val_document_count": 2000,
+        "parquet_parts": 2,
+        "tokens": 374450794,
+        "rank_tokens": [
+          47840946,
+          48789577,
+          47933743,
+          45856693,
+          45426397,
+          46077502,
+          46344965,
+          46180971
+        ],
+        "rank_documents": [
+          45056,
+          45056,
+          44202,
+          43328,
+          43008,
+          43008,
+          43008,
+          43008
+        ],
+        "files": {
+          "data/overnight_fineweb_3/manifest.json": [
+            6358,
+            1797363825301039824
+          ],
+          "data/overnight_fineweb_3/train/part_00000.parquet": [
+            573110188,
+            1797363655952850597
+          ],
+          "data/overnight_fineweb_3/train/part_00001.parquet": [
+            427274142,
+            1797363817479938473
+          ],
+          "data/overnight_fineweb_3/val/part_00000.parquet": [
+            5676427,
+            1797363420110806933
+          ]
+        },
+        "capped_tokens": 229088145,
+        "rank_capped_tokens": [
+          29438474,
+          29528123,
+          29015330,
+          28308061,
+          28167428,
+          28241911,
+          28248962,
+          28139856
+        ]
+      }
+    }
+  }
+}

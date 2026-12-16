@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="370" viewBox="0 0 1050 370">
+<rect width="1050" height="370" fill="white"/>
+<text x="20" y="25" font-family="sans-serif" font-size="17">Capacity-based exposure E = p*T / capped mass (official tokenizer)</text>
+<text x="40" y="55" font-family="sans-serif">fineweb</text>
+<path d="M40,75 V285 H320" fill="none" stroke="black"/>
+<polyline points="40.00,281.88 86.67,280.50 133.33,278.42 180.00,275.11 226.67,269.41 273.33,258.62 320.00,235.00" fill="none" stroke="#1565c0" stroke-width="2"/>
+<text x="40" y="325" fill="#1565c0" font-family="sans-serif" font-size="11">p=0.05</text>
+<polyline points="40.00,278.75 86.67,276.00 133.33,271.84 180.00,265.22 226.67,253.82 273.33,232.25 320.00,185.00" fill="none" stroke="#ef6c00" stroke-width="2"/>
+<text x="135" y="325" fill="#ef6c00" font-family="sans-serif" font-size="11">p=0.1</text>
+<polyline points="40.00,272.51 86.67,267.00 133.33,258.67 180.00,245.44 226.67,222.63 273.33,179.50 320.00,85.00" fill="none" stroke="#388e3c" stroke-width="2"/>
+<text x="230" y="325" fill="#388e3c" font-family="sans-serif" font-size="11">p=0.2</text>
+<text x="40.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">2.00</text>
+<text x="86.67" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">2.25</text>
+<text x="133.33" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">2.50</text>
+<text x="180.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">2.75</text>
+<text x="226.67" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">3.00</text>
+<text x="273.33" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">3.25</text>
+<text x="320.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">3.50</text>
+<text x="40" y="70" font-family="sans-serif" font-size="10">Y: 0 to 10.6 passes; X: score threshold</text>
+<text x="385" y="55" font-family="sans-serif">finemath</text>
+<path d="M385,75 V285 H665" fill="none" stroke="black"/>
+<polyline points="385.00,252.97 455.00,249.93 525.00,242.76 595.00,221.84 665.00,165.00" fill="none" stroke="#1565c0" stroke-width="2"/>
+<text x="385" y="325" fill="#1565c0" font-family="sans-serif" font-size="11">p=0.6</text>
+<polyline points="385.00,242.30 455.00,238.24 525.00,228.68 595.00,200.79 665.00,125.00" fill="none" stroke="#ef6c00" stroke-width="2"/>
+<text x="480" y="325" fill="#ef6c00" font-family="sans-serif" font-size="11">p=0.8</text>
+<polyline points="385.00,236.96 455.00,232.40 525.00,221.64 595.00,190.26 665.00,105.00" fill="none" stroke="#388e3c" stroke-width="2"/>
+<text x="575" y="325" fill="#388e3c" font-family="sans-serif" font-size="11">p=0.9</text>
+<polyline points="385.00,234.29 455.00,229.47 525.00,218.12 595.00,185.00 665.00,95.00" fill="none" stroke="#8e24aa" stroke-width="2"/>
+<text x="385" y="343" fill="#8e24aa" font-family="sans-serif" font-size="11">p=0.95</text>
+<polyline points="385.00,231.62 455.00,226.55 525.00,214.60 595.00,179.73 665.00,85.00" fill="none" stroke="#c62828" stroke-width="2"/>
+<text x="480" y="343" fill="#c62828" font-family="sans-serif" font-size="11">p=1</text>
+<text x="385.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">ref</text>
+<text x="455.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">3.56</text>
+<text x="525.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">3.69</text>
+<text x="595.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">3.92</text>
+<text x="665.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">4.22</text>
+<text x="385" y="70" font-family="sans-serif" font-size="10">Y: 0 to 2.7 passes; X: score threshold</text>
+<text x="730" y="55" font-family="sans-serif">codeparrot</text>
+<path d="M730,75 V285 H1010" fill="none" stroke="black"/>
+<polyline points="730.00,281.52 770.00,281.39 810.00,281.04 850.00,280.18 890.00,278.05 930.00,272.99 970.00,261.50 1010.00,235.00" fill="none" stroke="#1565c0" stroke-width="2"/>
+<text x="730" y="325" fill="#1565c0" font-family="sans-serif" font-size="11">p=0.1</text>
+<polyline points="730.00,278.03 770.00,277.78 810.00,277.09 850.00,275.36 890.00,271.10 930.00,260.99 970.00,238.00 1010.00,185.00" fill="none" stroke="#ef6c00" stroke-width="2"/>
+<text x="825" y="325" fill="#ef6c00" font-family="sans-serif" font-size="11">p=0.2</text>
+<polyline points="730.00,271.06 770.00,270.56 810.00,269.18 850.00,265.72 890.00,257.19 930.00,236.98 970.00,191.00 1010.00,85.00" fill="none" stroke="#388e3c" stroke-width="2"/>
+<text x="920" y="325" fill="#388e3c" font-family="sans-serif" font-size="11">p=0.4</text>
+<text x="730.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">ref</text>
+<text x="770.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">1.50</text>
+<text x="810.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">1.75</text>
+<text x="850.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">2.00</text>
+<text x="890.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">2.25</text>
+<text x="930.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">2.50</text>
+<text x="970.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">2.75</text>
+<text x="1010.00" y="302" font-family="sans-serif" font-size="9" text-anchor="middle">3.00</text>
+<text x="730" y="70" font-family="sans-serif" font-size="10">Y: 0 to 49.2 passes; X: score threshold</text>
+</svg>

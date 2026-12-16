@@ -1,0 +1,781 @@
+{
+  "alias": "overnight_finemath_75",
+  "source": "finemath",
+  "label": "75",
+  "threshold": 3.6875,
+  "spec": {
+    "registry": "finemath",
+    "num_shards": 64,
+    "filter": "overnight_filters:selected",
+    "data_flops": 0,
+    "notes": {
+      "filter_provenance": {
+        "raw_threshold": 3.6875,
+        "implementation_sha256": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+        "dependencies": {
+          "runs/overnight_prepare.py": "aa99e7212568f5528f69dd4f7b61d63561eef17b78ccda1efd5eac074403a325"
+        }
+      },
+      "score_snapshot_hashes": {},
+      "analysis_report_sha256": "c2e3dde73da3e3567e4125b931a48aaf27292e54fbe7b488bd77970cb45c0484",
+      "score_origin": "native FineMath score (no extra classifier inference)",
+      "requested_retention_label": "75"
+    }
+  },
+  "manifest": {
+    "name": "overnight_finemath_75",
+    "kind": "pretrain",
+    "pipeline_version": "1.1",
+    "spec": {
+      "registry": "finemath",
+      "num_shards": 64,
+      "filter": "overnight_filters:selected",
+      "data_flops": 0,
+      "notes": {
+        "filter_provenance": {
+          "raw_threshold": 3.6875,
+          "implementation_sha256": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+          "dependencies": {
+            "runs/overnight_prepare.py": "aa99e7212568f5528f69dd4f7b61d63561eef17b78ccda1efd5eac074403a325"
+          }
+        },
+        "score_snapshot_hashes": {},
+        "analysis_report_sha256": "c2e3dde73da3e3567e4125b931a48aaf27292e54fbe7b488bd77970cb45c0484",
+        "score_origin": "native FineMath score (no extra classifier inference)",
+        "requested_retention_label": "75"
+      }
+    },
+    "inputs": [
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/0.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/1.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/2.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/3.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/4.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/5.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/6.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/7.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/8.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/9.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/10.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/11.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/12.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/13.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/14.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/15.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/16.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/17.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/18.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/19.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/20.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/21.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/22.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/23.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/24.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/25.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/26.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/27.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/28.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/29.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/30.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/31.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/32.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/33.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/34.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/35.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/36.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/37.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/38.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/39.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/40.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/41.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/42.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/43.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/44.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/45.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/46.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/47.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/48.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/49.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/50.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/51.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/52.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/53.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/54.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/55.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/56.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/57.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/58.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/59.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/60.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/61.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/62.parquet",
+        "sha256": null
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/63.parquet",
+        "sha256": null
+      }
+    ],
+    "counts": {
+      "raw": 6699493,
+      "empty": 0,
+      "filtered": 1643373,
+      "duplicates": 0,
+      "contaminated": 63,
+      "train": 5054057,
+      "val": 2000
+    },
+    "train_chars": 25186691481,
+    "decontamination": {
+      "suites": [
+        {
+          "file": "code_val.jsonl",
+          "dir": "val",
+          "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+        },
+        {
+          "file": "math_val.jsonl",
+          "dir": "val",
+          "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+        }
+      ],
+      "ngram": 13,
+      "ngram_short": 8,
+      "removed": 63,
+      "examples": [
+        {
+          "eval_items": [
+            "arithmetic/1dc-1483"
+          ],
+          "text": "# Visual to text codingLesson 2: Calculator\n\nYears 5-6; 7-8\n\n### Cross-curricular approach...\n\nThis lesson can be used by Mathematics teachers keen to include programming and logical thinking as part "
+        },
+        {
+          "eval_items": [
+            "python_math/5iSfH79XU0fJS5xK"
+          ],
+          "text": "Door #1\nDoor #2\nDoor #3\nDoor #4\nDoor #5\n100\n\nKeith grew 33 pumpkins. Sandy grew 43 pumpkins. How many cantaloupes do they have combined?\n\nWhat is 76 pumpkins.\n\n100\nThere were 135 pencils in the cup at"
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-86"
+          ],
+          "text": "# Adding, subtracting, multiplying, and dividing fractions\n\n## Presentation on theme: \"Adding, subtracting, multiplying, and dividing fractions\"\u2014 Presentation transcript:\n\nAdding, subtracting, multipl"
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-86"
+          ],
+          "text": "100\n\nHow can you write nineteen and eighty-two hundredths\n\n19.82\n\n100\n\nWhich number is in the tenths place value?\n\n2.482\n\n4\n\n100\n\nThe place value position of the 5 in 125,487\n\nThousands place\n\n100\n\nTr"
+        },
+        {
+          "eval_items": [
+            "gsm8k_easy/1091"
+          ],
+          "text": "# Go Math Grade 4 Answer Key Chapter 1 Place Value, Addition, and Subtraction to One Million\n\n### Go Math Grade 4 Answer Key Chapter 1 Place Value, Addition, and Subtraction to One Million\n\nChapter 1 "
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-549"
+          ],
+          "text": "What is 4 7 9 2\n\nOne solution was found :\n\nx = 1/2 = 0.500\n\nRearrange:\n\nRearrange the equation by subtracting what is to the right of the equal sign from both sides of the equation :\n\n2/3*x+4/9-(7/9)="
+        },
+        {
+          "eval_items": [
+            "mbpp_easy/62"
+          ],
+          "text": "# Write a program to get 100 integers from standard input and print the minimum number python\n\nLast update on August 19 2022 21:50:49 (UTC/GMT +8 hours)\n\n## Python Basic: Exercise-148 with Solution\n\nW"
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-523"
+          ],
+          "text": "KS1 Maths Quiz - Year 2 Calculation - Addition (Questions)\n\nThis quiz addresses the requirements of the National Curriculum KS1 Maths and Numeracy for children aged 6 and 7 in year 2. Specifically thi"
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-1483"
+          ],
+          "text": "# Group\n\nGroup of kids wanted to ride. When the children were divided into groups of 3 children 1 remain. When divided into groups of 4 children 1 remain. When divided into groups of 6 children 1 miss"
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-807"
+          ],
+          "text": "Subtracting Fractions\nMultiplying Fractions\nCelebrities\nDividing Fractions\nMixed Numbers\n100\n\nWhen adding fractions, they must have the same ______.\n\nWhat is denominator?\n\n100\n\nWhen subtracting fracti"
+        },
+        {
+          "eval_items": [
+            "gsm8k_easy/1091"
+          ],
+          "text": "Go Math Grade 4 Answer Key Homework Practice FL Chapter 1 Place Value, Addition, and Subtraction to One Million\n\nHere, we have designed a new path for students to solve each and every chapter question"
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-1483"
+          ],
+          "text": "Equivalent Fractions\nSimplify the Fraction\nCompare using equal, greater than, or less than.\nOrdering Fractions\nFractions Word Problems\nMixed Number\nAdd and subtract with like denominators\n100\n\nWrite t"
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-512"
+          ],
+          "text": "\ufeff Classroom Jeopardy!\u00ae\n GAME NAME: BITS AND PIECES III- DECIMALS SINGLE JEOPARDY!\u00ae\n\nCATEGORY 1\n\nCATEGORY 2\n\nCATEGORY 3\n\nCATEGORY 4\n\nCATEGORY 5\n\nCATEGORY 6\n\n FULL SIZECATEGORY ABBREVIATEDCATEGORY Expla"
+        },
+        {
+          "eval_items": [
+            "gsm8k_easy/1232",
+            "gsm8k_easy/1234",
+            "gsm8k_easy/1246"
+          ],
+          "text": "INSTRUCTION\nstringlengths\n51\n1.13k\nRESPONSE\nstringlengths\n34\n1.14k\nSOURCE\nstringclasses\n1 value\nSusan orders 3 magazines that send 12 issues a year. She has 1 magazine that sends 6 issues a year. Her "
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-86"
+          ],
+          "text": "100\n\nHow can you write nineteen and eighty-two hundredths\n\n19.82\n\n100\n\nWhich number is in the tenths place value?\n\n2.482\n\n4\n\n100\n\nThe place value position of the number 5 in 125,487\n\nThousands place\n\n"
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-86"
+          ],
+          "text": "100\n\nHow can you write nineteen and eighty-two hundredths\n\n19.82\n\n100\n\nWhich number is in the tenths place value?\n\n2.482\n\n4\n\n100\n\nThe place value position of the number 5 in 125,487\n\nThousands place\n\n"
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-1483"
+          ],
+          "text": "# What is 5{10[6+2(17-8)+12]} and how do u work it out. Also what is 2{5[7+4(17-9)-22]} and 3{2[6+4(7+3)-2]}\n\n1\nby Star1207\n\n## Answers\n\n2015-01-14T18:07:48-05:00\nFirst 17-8=9 then 2\u20229=18 ,6+18+12=36 "
+        },
+        {
+          "eval_items": [
+            "gsm8k_easy/1143"
+          ],
+          "text": "\u2022 Math Subjects\n\n## Word Problems Calculators: (41) lessons\n\n\u2022 Email: [email\u00a0protected]\n\u2022 Tel: 800-234-2933\n\u2022 OUR SERVICES\n\u2022 Math Anxiety\n\u2022 Biographies of Mathematicians\n\u2022 CPC Podcast\n\u2022 Math Glossary\n"
+        },
+        {
+          "eval_items": [
+            "gsm8k_easy/873"
+          ],
+          "text": "# Practice: Word Problems A Plan for Problem Solving\n\n```NAME ________________________________________ DATE ______________ PERIOD _____\nPractice: Word Problems\nA Plan for Problem Solving\nUse the four-"
+        },
+        {
+          "eval_items": [
+            "arithmetic/1dc-128"
+          ],
+          "text": "Multiply\nREDUCE FRACTIONS\nReciprical\nFractions\nWORD PROBLEMS\n100\nwhat is 2 times 2 times 2\n8\n100\nwhat is 30/90 reduced ?\n1/3\n100\nwhat is 1/1?\n1\n100\nif carlos ate half of the pizza what half is it ?\n1/"
+        }
+      ]
+    },
+    "data_flops": 0.0,
+    "outputs": [
+      {
+        "file": "train/part_00000.parquet",
+        "bytes": 508254272,
+        "content_sha256": "bec67b88ca82f4bc27d0c5f063ed8de3b976eaec75a4a2528a8d7dddd739e3ac"
+      },
+      {
+        "file": "train/part_00001.parquet",
+        "bytes": 506124890,
+        "content_sha256": "63558ff3128b7f092fa78e8b6c7ff8e957db2f6096b6819ba45a3056b6adcc48"
+      },
+      {
+        "file": "train/part_00002.parquet",
+        "bytes": 504427440,
+        "content_sha256": "77304361d12adb10896a3665eb1ea4baa246e0c4c501a675ea685379067c6764"
+      },
+      {
+        "file": "train/part_00003.parquet",
+        "bytes": 512885795,
+        "content_sha256": "4465c633d49edff41369353f50d4ae34bdbd24c81f1e1718079594319a8d9147"
+      },
+      {
+        "file": "train/part_00004.parquet",
+        "bytes": 507239746,
+        "content_sha256": "786b37c61858ba26c69af9b319c999afccc1bc6825600d344e745e45e59f6bd3"
+      },
+      {
+        "file": "train/part_00005.parquet",
+        "bytes": 509431370,
+        "content_sha256": "9585a7040f64d1d6bf5bcbf2661b39354f4954626c2f6d5b60f4a0ef4ce317ca"
+      },
+      {
+        "file": "train/part_00006.parquet",
+        "bytes": 502921431,
+        "content_sha256": "31294889c0587dcca3a97ad3bb52d9ed45f2ba021cd079389985363329313b10"
+      },
+      {
+        "file": "train/part_00007.parquet",
+        "bytes": 506986019,
+        "content_sha256": "3f386850c82d0b08b80a1d5b30620fb271ba070f1ca2da914e1d460b6a58cbfc"
+      },
+      {
+        "file": "train/part_00008.parquet",
+        "bytes": 507522692,
+        "content_sha256": "889ea78e4d79b0ffb5080265a15a551bc6ae9af12a96a6abeaf86a9d858ccd76"
+      },
+      {
+        "file": "train/part_00009.parquet",
+        "bytes": 508219634,
+        "content_sha256": "6de40d4a4d338eddc4ee87c7b82ecfb3d1d9887347d403af4311563e3bbc505c"
+      },
+      {
+        "file": "train/part_00010.parquet",
+        "bytes": 512511038,
+        "content_sha256": "5b17890f9a89e7d47b8c24f6cb97d93f5bed1bb28773f729e4e7222e43031a1f"
+      },
+      {
+        "file": "train/part_00011.parquet",
+        "bytes": 506420042,
+        "content_sha256": "898cc6e4946d7361d8d7cef5c1357cb445ddb9cac6d7f66ee8f25ae0e368eb6d"
+      },
+      {
+        "file": "train/part_00012.parquet",
+        "bytes": 512875959,
+        "content_sha256": "de8fdd8479855c69147d437c9e496627d628a46c31dff97a69fc5dcdacb1cc93"
+      },
+      {
+        "file": "train/part_00013.parquet",
+        "bytes": 509255730,
+        "content_sha256": "1add42264eec765e924a35af24c6c5bc5403deda6a0d72fcb265ceff4a672a7c"
+      },
+      {
+        "file": "train/part_00014.parquet",
+        "bytes": 510652282,
+        "content_sha256": "c3aed3d88b35be6a7b0441a894249f058a0bf5b337590b3f38da7ff9ab7f7a02"
+      },
+      {
+        "file": "train/part_00015.parquet",
+        "bytes": 511804541,
+        "content_sha256": "8c459ef68611e9c491f753980f9ef6607a4a769627419bc69e6539d163d64ae2"
+      },
+      {
+        "file": "train/part_00016.parquet",
+        "bytes": 508909085,
+        "content_sha256": "e6326d7bc12d2e79a3f48a565c74fcf79ea848dfe96f98471a055b000641733b"
+      },
+      {
+        "file": "train/part_00017.parquet",
+        "bytes": 508978698,
+        "content_sha256": "bd97d6eeb43df6f0658e72396cfb3a98bf6422bcae3738d14f572eb5f258a405"
+      },
+      {
+        "file": "train/part_00018.parquet",
+        "bytes": 506040956,
+        "content_sha256": "cafb6bb347fcdf32ba3b051d55d428c36d204971122d6a5734afe96ba9db8b87"
+      },
+      {
+        "file": "train/part_00019.parquet",
+        "bytes": 510155164,
+        "content_sha256": "edde1ba4bf5fa5032230f55e6ec4a0ef96b969eec9bae49a75d738ef85c0bf45"
+      },
+      {
+        "file": "train/part_00020.parquet",
+        "bytes": 512039780,
+        "content_sha256": "f256f62c0d51390aabfbdf25f7e17453b6538978043f9f399b1cfb7e9b437039"
+      },
+      {
+        "file": "train/part_00021.parquet",
+        "bytes": 510603650,
+        "content_sha256": "81ec601e6bab737bfbcbf7846db8c08286e7e13d3ceec551b91178d6a0ec1ba9"
+      },
+      {
+        "file": "train/part_00022.parquet",
+        "bytes": 505715636,
+        "content_sha256": "26209eb37ef99100197fdd7a2d6a5184afda34979b51e1404a73af3dc783bc45"
+      },
+      {
+        "file": "train/part_00023.parquet",
+        "bytes": 506330727,
+        "content_sha256": "85b71045de0531a4a8b58ea7e011c9d227e20450a39eae9d5b0ce11cf42a2f20"
+      },
+      {
+        "file": "train/part_00024.parquet",
+        "bytes": 511638405,
+        "content_sha256": "aa4e6e0cee9e43facfbdfb713f641bee3e8e9c8855e6c28f6ea1e80fbede6579"
+      },
+      {
+        "file": "train/part_00025.parquet",
+        "bytes": 136860425,
+        "content_sha256": "66f5e45ee9a0d41bde7c6498b23b7751c01a7577664b7f99e7e4fbba361aba73"
+      },
+      {
+        "file": "val/part_00000.parquet",
+        "bytes": 5261216,
+        "content_sha256": "511cd677e977f84af129afd6f5511d7604f239f2459bacf53a2a7593caa7b987"
+      }
+    ],
+    "fingerprint": "6eff00972a5e956d12c2d1a0a8fdfb8edf732b53d6e925f7f0f17478af8dd78f",
+    "built_at": "2026-12-15T20:47:53+00:00"
+  },
+  "capacity": {
+    "schema_version": 1,
+    "tokenizer": {
+      "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+      "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+    },
+    "context_length": 1024,
+    "convention": "sum(len(official tokenizer encode(document, prepend=BOS))) over prepared train rows",
+    "sources": {
+      "overnight_finemath_75": {
+        "fingerprint": "6eff00972a5e956d12c2d1a0a8fdfb8edf732b53d6e925f7f0f17478af8dd78f",
+        "spec": {
+          "registry": "finemath",
+          "num_shards": 64,
+          "filter": "overnight_filters:selected",
+          "data_flops": 0,
+          "notes": {
+            "filter_provenance": {
+              "raw_threshold": 3.6875,
+              "implementation_sha256": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+              "dependencies": {
+                "runs/overnight_prepare.py": "aa99e7212568f5528f69dd4f7b61d63561eef17b78ccda1efd5eac074403a325"
+              }
+            },
+            "score_snapshot_hashes": {},
+            "analysis_report_sha256": "c2e3dde73da3e3567e4125b931a48aaf27292e54fbe7b488bd77970cb45c0484",
+            "score_origin": "native FineMath score (no extra classifier inference)",
+            "requested_retention_label": "75"
+          }
+        },
+        "raw_shards": 64,
+        "document_count": 5054057,
+        "val_document_count": 2000,
+        "parquet_parts": 26,
+        "tokens": 8360783930,
+        "rank_tokens": [
+          1067022781,
+          1069562207,
+          1074078344,
+          1040784999,
+          1031869377,
+          1026270348,
+          1021853392,
+          1029342482
+        ],
+        "rank_documents": [
+          647168,
+          647168,
+          647168,
+          629568,
+          621353,
+          620544,
+          620544,
+          620544
+        ],
+        "files": {
+          "data/overnight_finemath_75/manifest.json": [
+            22157,
+            1797367673238239045
+          ],
+          "data/overnight_finemath_75/train/part_00000.parquet": [
+            508254272,
+            1797365459077179434
+          ],
+          "data/overnight_finemath_75/train/part_00001.parquet": [
+            506124890,
+            1797365556915435634
+          ],
+          "data/overnight_finemath_75/train/part_00002.parquet": [
+            504427440,
+            1797365630702383965
+          ],
+          "data/overnight_finemath_75/train/part_00003.parquet": [
+            512885795,
+            1797365730280665362
+          ],
+          "data/overnight_finemath_75/train/part_00004.parquet": [
+            507239746,
+            1797365803430609640
+          ],
+          "data/overnight_finemath_75/train/part_00005.parquet": [
+            509431370,
+            1797365902434890426
+          ],
+          "data/overnight_finemath_75/train/part_00006.parquet": [
+            502921431,
+            1797365974761854744
+          ],
+          "data/overnight_finemath_75/train/part_00007.parquet": [
+            506986019,
+            1797366073689135935
+          ],
+          "data/overnight_finemath_75/train/part_00008.parquet": [
+            507522692,
+            1797366146282078450
+          ],
+          "data/overnight_finemath_75/train/part_00009.parquet": [
+            508219634,
+            1797366245401362575
+          ],
+          "data/overnight_finemath_75/train/part_00010.parquet": [
+            512511038,
+            1797366318356307594
+          ],
+          "data/overnight_finemath_75/train/part_00011.parquet": [
+            506420042,
+            1797366417619593875
+          ],
+          "data/overnight_finemath_75/train/part_00012.parquet": [
+            512875959,
+            1797366491657577991
+          ],
+          "data/overnight_finemath_75/train/part_00013.parquet": [
+            509255730,
+            1797366590547045402
+          ],
+          "data/overnight_finemath_75/train/part_00014.parquet": [
+            510652282,
+            1797366664760029939
+          ],
+          "data/overnight_finemath_75/train/part_00015.parquet": [
+            511804541,
+            1797366764580355205
+          ],
+          "data/overnight_finemath_75/train/part_00016.parquet": [
+            508909085,
+            1797366862906608537
+          ],
+          "data/overnight_finemath_75/train/part_00017.parquet": [
+            508978698,
+            1797366936562551546
+          ],
+          "data/overnight_finemath_75/train/part_00018.parquet": [
+            506040956,
+            1797367035626828705
+          ],
+          "data/overnight_finemath_75/train/part_00019.parquet": [
+            510155164,
+            1797367109884781113
+          ],
+          "data/overnight_finemath_75/train/part_00020.parquet": [
+            512039780,
+            1797367208546057612
+          ],
+          "data/overnight_finemath_75/train/part_00021.parquet": [
+            510603650,
+            1797367281505022732
+          ],
+          "data/overnight_finemath_75/train/part_00022.parquet": [
+            505715636,
+            1797367380757428715
+          ],
+          "data/overnight_finemath_75/train/part_00023.parquet": [
+            506330727,
+            1797367454022436350
+          ],
+          "data/overnight_finemath_75/train/part_00024.parquet": [
+            511638405,
+            1797367553621756211
+          ],
+          "data/overnight_finemath_75/train/part_00025.parquet": [
+            136860425,
+            1797367559550831874
+          ],
+          "data/overnight_finemath_75/val/part_00000.parquet": [
+            5261216,
+            1797365385667239925
+          ]
+        },
+        "capped_tokens": 4002944889,
+        "rank_capped_tokens": [
+          512476359,
+          512536498,
+          512777250,
+          498589548,
+          491821544,
+          491653529,
+          491315881,
+          491774280
+        ]
+      }
+    }
+  }
+}

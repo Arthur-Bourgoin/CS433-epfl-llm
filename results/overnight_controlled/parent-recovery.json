@@ -1,0 +1,194 @@
+{
+  "records": [
+    {
+      "case": "fineweb-3-5-95-0",
+      "original_job": "220261",
+      "original_slurm_state": "FAILED",
+      "reason": "post-verification shell ESTALE; no training rerun",
+      "recovery_job": "220595",
+      "at": "2026-12-16T01:17:18.635740+01:00",
+      "checkpoint": "base:overnight-fineweb-3-5-95-0-parent:7246",
+      "payload_sha256": {
+        "model_007246.pt": "6b2c1aa9820f74c4d0f2cea614cd12e3f8ceaf1e0dff93937808edea7cbc581d",
+        "optim_007246_rank0.pt": "4e714a014b0686da8a8190bef764d7d28b9c39ef5a39addc885cb8c77518200f",
+        "optim_007246_rank1.pt": "614338146212feed9ffcab2e4f60fcb89777c581938ad6829e23f6440186bc2a",
+        "optim_007246_rank2.pt": "05678cd099890d7fcfd0e5f2aca61a332856264ad3d061d08658368a735678b5",
+        "optim_007246_rank3.pt": "c0c9bc4f23f092b3fa7523d293388adcf25f40cd29fb74298c80ae50b946768a",
+        "optim_007246_rank4.pt": "12bd3284e06c9f77f542475a597d18f9b26754b126f569052152e288a7bb3064",
+        "optim_007246_rank5.pt": "3f26a47c07580b32cce715c1f301f221c6c0300f0092daf03ecec714866a75cc",
+        "optim_007246_rank6.pt": "019cc218d796493ef350937628855857012210c5d2ef25a45cc75cb2b98f00f3",
+        "optim_007246_rank7.pt": "67742c5ba23b85cb5ac272fa1d1182deb24460dc6c61ebdf3dd5e1515027f875"
+      },
+      "config_sha256": "3efca68eb83cb16cb43ae9ed853d3555d13821a0d8eca31d5560b880046100cb",
+      "result_sha256": "77032052b4f5e17c32c29da257c09cc3bbe8b6374916a49b38a05c3b65e79c2e",
+      "domain_loss_sources": {
+        "fineweb": "overnight_fineweb_3",
+        "finemath": "finemath_joint64",
+        "codeparrot": "codeparrot_joint10"
+      }
+    },
+    {
+      "case": "fineweb-reference-10-90-0",
+      "original_job": "220197",
+      "original_slurm_state": "FAILED",
+      "reason": "post-verification shell ESTALE; no training rerun",
+      "recovery_job": "220595",
+      "at": "2026-12-16T01:17:23.362241+01:00",
+      "checkpoint": "base:overnight-fineweb-reference-10-90-0-parent:7246",
+      "payload_sha256": {
+        "model_007246.pt": "92e80f845cfb483c8a33416c502fd261bba0be96e1104eacec9709132c4d4e79",
+        "optim_007246_rank0.pt": "ff2149b832d556aef39b9793453734232aa8f2c80520433c7f28d5a4afc3acff",
+        "optim_007246_rank1.pt": "0e2b757953857e38b2fbfa565b950efd384d603351b296d06d2a93b3d390e718",
+        "optim_007246_rank2.pt": "0b13a7d14eeb32c0dc9355a6cec13396577b7ce3c552496aefd1ea87ae5bdac8",
+        "optim_007246_rank3.pt": "595586e989b9481323f68f070a3445b7aeaca6493a088f11f17087f7a155dfea",
+        "optim_007246_rank4.pt": "7c6af6782d236cc50a1860a2883e993b98149c4e9a98961d0d08c238a865db8d",
+        "optim_007246_rank5.pt": "f163679c26ca219a0333760d6efe5191485bcf6a426d73418e81811289a26312",
+        "optim_007246_rank6.pt": "9adcc3809eaf6f8656b6c7171d92f86fbb3eb4537a3df01a70947c5faa6c1c7c",
+        "optim_007246_rank7.pt": "e1a3ce65dff64ef04f6183e9df248c89871d5f5fe7dcefeb46022489732b9fa8"
+      },
+      "config_sha256": "00ab8e0f187279516be4ba410c3ee7d7d14b4f8526c79cd8d286eaca0d775c8d",
+      "result_sha256": "58d11d692de0856c296e829d8458da356acb780f8d0d02fc6003965a0ff64483",
+      "domain_loss_sources": {
+        "fineweb": "fineweb_edu2_joint15",
+        "finemath": "finemath_joint64",
+        "codeparrot": "codeparrot_joint10"
+      }
+    },
+    {
+      "case": "fineweb-3-10-90-0",
+      "original_job": "220262",
+      "original_slurm_state": "FAILED",
+      "reason": "post-verification shell ESTALE; no training rerun",
+      "recovery_job": "220595",
+      "at": "2026-12-16T01:17:27.984755+01:00",
+      "checkpoint": "base:overnight-fineweb-3-10-90-0-parent:7246",
+      "payload_sha256": {
+        "model_007246.pt": "05ed0ced83d15fbf3b1af52a128ba3261333a3d0c8b4f96a69239687f1112ec6",
+        "optim_007246_rank0.pt": "d61123acc18fbf9e27df0bd27432cf8bc7e577f86a1fd3faef0f31197dfc19bc",
+        "optim_007246_rank1.pt": "109346bd0a68045758aa70f897ffb8a73e90a1edaa645dd505fc9aa8982cdbcc",
+        "optim_007246_rank2.pt": "5c478501fcead9961959cb57e1511cf7f92b9d8de38c585bf613979c82b5bbaa",
+        "optim_007246_rank3.pt": "e6b708d74a501fae38a28a43869edf693c82d73fdb8cf4d6a2ea91e542531621",
+        "optim_007246_rank4.pt": "7e2451ab846a10a21022ec8fd25619a0471a540b58a852c8ae052853b25b72f3",
+        "optim_007246_rank5.pt": "2be5b570e17da995ce74e6dafe2c0603834fe2f222578550a29eae17fa6f7586",
+        "optim_007246_rank6.pt": "eaa453ff43620711e3223d8b2b2aa1d2d133c814262533f88da0fcc2d045e5a0",
+        "optim_007246_rank7.pt": "304cfc4897b56f69b79c44d03dc6cf0743829757ab53b8662f804ea2e368f20b"
+      },
+      "config_sha256": "a4a4532380f7a17eaa6e686abbfd23e7f2a8305d473321622958e7453424357a",
+      "result_sha256": "e9075750c6bbaafcf90fb8a299035afd3f95764b2f3de0adbfb69eaf9d15122a",
+      "domain_loss_sources": {
+        "fineweb": "overnight_fineweb_3",
+        "finemath": "finemath_joint64",
+        "codeparrot": "codeparrot_joint10"
+      }
+    },
+    {
+      "case": "codeparrot-1p75-0-90-10",
+      "original_job": "220263",
+      "original_slurm_state": "FAILED",
+      "reason": "post-verification shell ESTALE; no training rerun",
+      "recovery_job": "220595",
+      "at": "2026-12-16T01:17:32.747608+01:00",
+      "checkpoint": "base:overnight-codeparrot-1p75-0-90-10-parent:7246",
+      "payload_sha256": {
+        "model_007246.pt": "93c6358badd7624112e736304d2455f73a330f7751514333bab566748cb9d00a",
+        "optim_007246_rank0.pt": "b9106c9ac1bca75c994c46094ab5fcd2a523b1f92243fb5e39f23eaa254ef43c",
+        "optim_007246_rank1.pt": "79cabadbf0ad7542ef449a9c2248a4439dbf4d8ece9b814972b21b27d91ea3d8",
+        "optim_007246_rank2.pt": "eb6b5c171b41680705589e5bc56fa5f0a9f66dd1a4e9927718210c86f31556e7",
+        "optim_007246_rank3.pt": "f417fe70e9d52554247a1dbaff2b96098c31aabbc45dc54fec54b536b92c024e",
+        "optim_007246_rank4.pt": "1f2ddb272875d4412251296952eb63c575cfa5a9f18f945ca2b33e4125a86727",
+        "optim_007246_rank5.pt": "ff8a67f1280c352e4b08d2976a9d71feeef5f734f0c4e68fa4dd87d495610d5b",
+        "optim_007246_rank6.pt": "e7dbea5f2d5b10fb3c4bef8b23c251c2817285d012106ca4921d87f971043b1c",
+        "optim_007246_rank7.pt": "07b904b325bc21bc97e735acf2a7468c4357499ed7fe7e1f7d1852da207316d9"
+      },
+      "config_sha256": "83d3a595714ba9bacdbf72faab0aec73faf2363a492069d9e2bc590a98da510e",
+      "result_sha256": "196398e3c3067541d250a497562e271bdcafa0a5bedc7cf2f19129c44fcfedb0",
+      "domain_loss_sources": {
+        "fineweb": "fineweb_edu2_joint15",
+        "finemath": "finemath_joint64",
+        "codeparrot": "overnight_codeparrot_1p75"
+      }
+    },
+    {
+      "case": "codeparrot-2-0-90-10",
+      "original_job": "220264",
+      "original_slurm_state": "FAILED",
+      "reason": "post-verification shell ESTALE; no training rerun",
+      "recovery_job": "220595",
+      "at": "2026-12-16T01:17:37.365352+01:00",
+      "checkpoint": "base:overnight-codeparrot-2-0-90-10-parent:7246",
+      "payload_sha256": {
+        "model_007246.pt": "425a3f348b6bf9d8c48de0935a637556dde65deece6b3e28ef6c7772ec58fcb3",
+        "optim_007246_rank0.pt": "2d98b0f03413b2b2265f6982805260c389e447c010ab9a779c8f27e38580038f",
+        "optim_007246_rank1.pt": "6afafbb12d1fd45d1c088a242c0221cca04f218b8b8b33304006858b45f422ef",
+        "optim_007246_rank2.pt": "bb24e0d774bb2d37f28af2a1fac44515c6601bb8501e39be03ed5d3467cdca39",
+        "optim_007246_rank3.pt": "ecdcca06ec32b62f5ac671b4b9c11cfd0e220d0ee9dff460b8477bd9791af0d4",
+        "optim_007246_rank4.pt": "caf314fa364f53e0a30926ce419fb7259f4d09ca88fc6bcc3d490220d80a2042",
+        "optim_007246_rank5.pt": "3098697f35c9667010e171c0f96624be2b892e1d35a502bdb2d98f71cea3e7b2",
+        "optim_007246_rank6.pt": "1e9f168d4754623d78a29507daebd0e3f43285e0ff43475e5222c7ad55929690",
+        "optim_007246_rank7.pt": "c59a89696a39148b77175f8d064980076c935f617a6803f9ed85624b2497f0dd"
+      },
+      "config_sha256": "a52bc4b99d5991fe6704b0928f5d4e67bc20a8458c27b91e9fde3d3bd6836fed",
+      "result_sha256": "4cd249c123e795109e16f47d39718dbac0f568d93509e4cabade6f25ac665352",
+      "domain_loss_sources": {
+        "fineweb": "fineweb_edu2_joint15",
+        "finemath": "finemath_joint64",
+        "codeparrot": "overnight_codeparrot_2"
+      }
+    },
+    {
+      "case": "codeparrot-2p5-0-90-10",
+      "original_job": "220266",
+      "original_slurm_state": "FAILED",
+      "reason": "post-verification shell ESTALE; no training rerun",
+      "recovery_job": "220595",
+      "at": "2026-12-16T01:17:42.004243+01:00",
+      "checkpoint": "base:overnight-codeparrot-2p5-0-90-10-parent:7246",
+      "payload_sha256": {
+        "model_007246.pt": "8015e3763331375f7cd8fa7ffbf349797b03b12793583555c88a649c98621eb1",
+        "optim_007246_rank0.pt": "ece1c58a26aeaaf907c7ffb99fa46c3c0485ae92c86e93ac5e1d55638626483c",
+        "optim_007246_rank1.pt": "70d4238c180dd13122606372427c13c6b7a75f5d1ac199068ba887fe5158c011",
+        "optim_007246_rank2.pt": "7b2a1099e762a16ab271488358a53835dae8191cab2c384163e4dcdb36ed0cb9",
+        "optim_007246_rank3.pt": "0f30b66e34e0bfd260412d2fb716cd9695f5247da0a6af29fddf525d3f9867bf",
+        "optim_007246_rank4.pt": "333c630c379cd266e64ed322db0328fa01d6f233d780c7861b8a8ff93975e150",
+        "optim_007246_rank5.pt": "53d6661c0e709d9c38da99e1547d39638e4376c74f57d8428c62a42b57fbeb3a",
+        "optim_007246_rank6.pt": "a419b67dca9ac53581fb61d58f46cccb82b87747258245a6537ba4c6d5edfb7c",
+        "optim_007246_rank7.pt": "77bf30c1bb9d5f087fa6abeb7ac21ec521c0ac8f59ce5762a73d23bd3f1678a0"
+      },
+      "config_sha256": "fb012740b02a2e61ce6dcb24744bdc99f76c7e44e208d841ed0287732275ad1a",
+      "result_sha256": "e905af643b0b0da921297d54f9db192078b8e47b36db684c32d8bc968966668c",
+      "domain_loss_sources": {
+        "fineweb": "fineweb_edu2_joint15",
+        "finemath": "finemath_joint64",
+        "codeparrot": "codeparrot_joint10"
+      }
+    },
+    {
+      "case": "codeparrot-1p75-0-80-20",
+      "original_job": "220268",
+      "original_slurm_state": "FAILED",
+      "reason": "post-verification shell ESTALE; no training rerun",
+      "recovery_job": "220595",
+      "at": "2026-12-16T01:17:46.693956+01:00",
+      "checkpoint": "base:overnight-codeparrot-1p75-0-80-20-parent:7246",
+      "payload_sha256": {
+        "model_007246.pt": "95fbec951b1cd5ea73c69f40f8dd587ec0b5788c91a18e2c8c42c118c4bb601f",
+        "optim_007246_rank0.pt": "fb2daa7162f6853ecd1b0374d793252e258659977b6e027531bdfa52d720233a",
+        "optim_007246_rank1.pt": "29b420316cf44281db3639f7257a4d085311fb530fc0c82af5e31b30cc2e6fc1",
+        "optim_007246_rank2.pt": "4cb15bfcb5055d5c56dcb733a1e5589f26322e9b7a8ef60ac675df01ef3c6bf2",
+        "optim_007246_rank3.pt": "493c0f11434aab51df70c9a33debcb01f0c200fcdde8093ea8a25f8d4c378207",
+        "optim_007246_rank4.pt": "52d05c09e2ff2209d8a08917c74353ec517b570e672de8b98323e676a94d4ee6",
+        "optim_007246_rank5.pt": "714ffe48cec1f5b3fa10fa727437af6747c3399047cd4388f4ab577f979834a1",
+        "optim_007246_rank6.pt": "7ff969bec7186c2f269198fd0fb597a270f505b25e197b1d81607d58af2db74e",
+        "optim_007246_rank7.pt": "8c889a1c6c0da25f209d96a98f5a29ab0156b077f24a678f1d05f3194790e1aa"
+      },
+      "config_sha256": "343a3de14c0cf98089b0577c3ed9db86062ca746fdd8e9b8f85dd11af8eb1330",
+      "result_sha256": "4b3066816fdd67d60659dc2538eef6d111a6987b8420156dc35aa8363f643d9a",
+      "domain_loss_sources": {
+        "fineweb": "fineweb_edu2_joint15",
+        "finemath": "finemath_joint64",
+        "codeparrot": "codeparrot_joint10"
+      }
+    }
+  ],
+  "backup": "/vast/alili/cs433-overnight-20261215/screening-before-recovery-220595.json"
+}

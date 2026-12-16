@@ -1,0 +1,14 @@
+{
+  "checkpoint": "joint_mixture_filtered-3b533e788a3b1b5563e5-a01",
+  "identical_correctness": true,
+  "identical_outputs": true,
+  "changed_correctness": [],
+  "changed_extraction": [],
+  "scores": {
+    "mbpp_easy": 0.0989010989010989,
+    "python_math": 0.57,
+    "arithmetic": 0.825,
+    "gsm8k_easy": 0.2857142857142857,
+    "overall": 0.44490384615384615
+  }
+}
