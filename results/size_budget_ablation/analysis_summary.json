@@ -1,16 +1,14 @@
 {
-  "snapshot": "20261216T224246Z",
-  "status": "partial",
+  "snapshot": "20261216T225757Z",
+  "status": "finished",
   "parent_states": {
-    "completed": 15,
-    "submitted": 1
+    "completed": 16
   },
   "child_states": {
-    "completed": 17,
-    "submitted": 2
+    "completed": 19
   },
-  "completed_sft": 17,
-  "best_new_completed_score_pp": 44.186616954474104,
+  "completed_sft": 19,
+  "best_new_completed_score_pp": 45.8116169544741,
   "best_reference_score_pp": 48.77675300889587,
   "confirmation_score_pp": 45.291208791208796,
   "confirmation_delta_pp": -3.485544217687071,

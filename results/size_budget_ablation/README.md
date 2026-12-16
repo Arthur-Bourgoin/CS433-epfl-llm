@@ -1,7 +1,7 @@
-# Model scale and budget split — partial snapshot
+# Model scale and budget split — completed
 
-Snapshot UTC: `20261216T224246Z`. **15/16 parents and 17/19 SFT completed** at capture; two SFT await the last parent. No failed experiment in this snapshot.
-**No completed new configuration improves on its historical reference.** Pending values are left blank, never replaced by zero.
+Snapshot UTC: `20261216T225757Z`. **16/16 parents and 19/19 SFT completed** at capture.
+**No completed new configuration improves on its historical reference.**
 
 ## Model size (approximately 98/2 training allocation)
 
@@ -16,8 +16,8 @@ Snapshot UTC: `20261216T224246Z`. **15/16 parents and 17/19 SFT completed** at c
 |---:|---:|---:|---:|---:|
 | Top 1 | 48.7768% | 43.7854% | 44.1866% | 37.3566% |
 | Top 2 | 48.7695% | 42.1357% | 36.8057% | 42.9060% |
-| Top 3 | 48.2259% | 40.0907% | Pending | 43.0718% |
-| Top 4 | 48.2098% | 43.3945% | Pending | 33.4162% |
+| Top 3 | 48.2259% | 40.0907% | 34.9060% | 43.0718% |
+| Top 4 | 48.2098% | 43.3945% | 45.8116% | 33.4162% |
 | Top 5 | 47.8435% | 34.4453% | 39.1866% | 42.7418% |
 
 ## Separate exact best-recipe SFT confirmation
@@ -45,6 +45,6 @@ This drop illustrates execution variability and selection of maxima. Without ind
 - `design.json`: exact configurations and reference recipes; `state.json` and `full-queue.json`: scheduling snapshot; `execution-snapshot.json`: runner results, intermediate scores and artifact hashes.
 - `scores.csv`: final scores, deltas and benchmark columns; `confirmation/`: exact repeat provenance/results and evaluation evidence.
 - Weights, logs and per-problem outputs remain on the cluster. Separate copied winner at `/vast/alili/cs433-size-budget-20261216/protected/reference-best/` is a rollback candidate, not an official submission package.
-- Original source paths and snapshot timestamp are recorded in `snapshot.json`. The campaign can progress beyond this archive.
+- Original source paths and snapshot timestamp are recorded in `snapshot.json`; completion is checked against the captured campaign state and verified runner artifacts.
 
 Reproduce tables: `python runs/report_size_budget.py`.

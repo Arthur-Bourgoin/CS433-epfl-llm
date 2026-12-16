@@ -1,4 +1,4 @@
-"""Validate the partial budget/scale snapshot and report against exact references."""
+"""Validate the budget/scale snapshot and report against exact references."""
 from collections import Counter
 import csv
 import hashlib
@@ -48,7 +48,12 @@ def main():
     assert config['seed']==reference['config']['seed']==42
     assert confirmation['lineage_compute']['total_training_flops']<=3e18
     score=100*confirmation['benchmarks']['overall']
-    summary={'snapshot':snapshot['captured_at_utc'], 'status':'partial',
+    finished = state['status'] == 'finished'
+    if finished:
+        assert all(p['status'] == 'completed' for p in state['parents'])
+        assert all(r['state'] == 'completed' for r in rows)
+    improved = [r for r in rows if r['delta_pp'] is not None and r['delta_pp'] > 0]
+    summary={'snapshot':snapshot['captured_at_utc'], 'status':'finished' if finished else 'partial',
              'parent_states':dict(Counter(p['status'] for p in state['parents'])),
              'child_states':dict(Counter(states.values())),
              'completed_sft':sum(r['state']=='completed' for r in rows),
@@ -57,9 +62,9 @@ def main():
              'confirmation_score_pp':score,'confirmation_delta_pp':score-100*reference['scores']['overall'],
              'confirmation_interpretation':'Same-parent same-seed SFT repeat; not an independent parent or cross-seed replication.'}
     (root/'analysis_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
-    lines=['# Model scale and budget split — partial snapshot', '',
-      f"Snapshot UTC: `{snapshot['captured_at_utc']}`. **15/16 parents and 17/19 SFT completed** at capture; two SFT await the last parent. No failed experiment in this snapshot.",
-      '**No completed new configuration improves on its historical reference.** Pending values are left blank, never replaced by zero.', '',
+    lines=['# Model scale and budget split — ' + ('completed' if finished else 'partial snapshot'), '',
+      f"Snapshot UTC: `{snapshot['captured_at_utc']}`. **{summary['parent_states'].get('completed',0)}/16 parents and {summary['completed_sft']}/19 SFT completed** at capture.",
+      ('**No completed new configuration improves on its historical reference.**' if not improved else f"{len(improved)} completed configurations exceed their historical reference."), '',
       '## Model size (approximately 98/2 training allocation)', '',
       '| Reference recipe | d10 | Historical d12 | d14 |','|---:|---:|---:|---:|']
     def find(rank,depth,fraction):return next(r for r in rows if r['reference_rank']==rank and r['depth']==depth and r['requested_sft_fraction']==fraction)
@@ -85,7 +90,7 @@ def main():
       '- `design.json`: exact configurations and reference recipes; `state.json` and `full-queue.json`: scheduling snapshot; `execution-snapshot.json`: runner results, intermediate scores and artifact hashes.',
       '- `scores.csv`: final scores, deltas and benchmark columns; `confirmation/`: exact repeat provenance/results and evaluation evidence.',
       '- Weights, logs and per-problem outputs remain on the cluster. Separate copied winner at `/vast/alili/cs433-size-budget-20261216/protected/reference-best/` is a rollback candidate, not an official submission package.',
-      '- Original source paths and snapshot timestamp are recorded in `snapshot.json`. The campaign can progress beyond this archive.', '',
+      '- Original source paths and snapshot timestamp are recorded in `snapshot.json`; completion is checked against the captured campaign state and verified runner artifacts.', '',
       'Reproduce tables: `python runs/report_size_budget.py`.', '']
     (root/'README.md').write_text('\n'.join(lines))
     hashes={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob('*'))

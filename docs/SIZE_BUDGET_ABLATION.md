@@ -2,9 +2,9 @@
 
 ## Archived snapshot
 
-See [the partial results and exact SFT confirmation](../results/size_budget_ablation/README.md).
-At December 16 23:42 CET: 15/16 parents and 17/19 SFT completed; two SFT await
-the last parent. No new completed configuration improves on its historical reference.
+See [the completed results and exact SFT confirmation](../results/size_budget_ablation/README.md).
+At December 16 23:57 CET: all 16 parents and 19 SFT completed, with no failed
+experiment. The archive now includes the final two 92/8 results.
 The separately requested same-parent best-recipe SFT repeat (job221959) scored
 45.2912%, versus 48.7768% originally; this is not an independent parent repeat.
 

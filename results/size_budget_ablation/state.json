@@ -3620,10 +3620,21 @@
           }
         }
       },
-      "status": "submitted",
+      "status": "completed",
       "axis": "allocation",
       "job": "221928",
-      "directory": "/vast/alili/cs433-size-budget-20261216/executions/sb-parent-f0e7a7888201458e"
+      "directory": "/vast/alili/cs433-size-budget-20261216/executions/sb-parent-f0e7a7888201458e",
+      "slurm": {
+        "state": "COMPLETED",
+        "node": "g100n068",
+        "exit_code": "0:0",
+        "run_time": "00:39:43",
+        "start_time": "2026-12-16T23:07:12",
+        "end_time": "2026-12-16T23:46:55",
+        "accounting_source": "scontrol",
+        "max_rss": null,
+        "accounting_limitation": "slurmdbd unavailable; controller retention window only"
+      }
     },
     {
       "tag": "sb-parent-7893a76daa7127aa",
@@ -6248,9 +6259,20 @@
         "actual_sft_fraction": 0.07994048424185039
       },
       "reference_tag": "final-fm25-0-85-15-s13",
-      "status": "submitted",
+      "status": "completed",
       "job": "221940",
-      "directory": "/vast/alili/cs433-size-budget-20261216/executions/sb-top3-d12-sft08"
+      "directory": "/vast/alili/cs433-size-budget-20261216/executions/sb-top3-d12-sft08",
+      "slurm": {
+        "state": "COMPLETED",
+        "node": "g100n061",
+        "exit_code": "0:0",
+        "run_time": "00:07:33",
+        "start_time": "2026-12-16T23:46:56",
+        "end_time": "2026-12-16T23:54:29",
+        "accounting_source": "scontrol",
+        "max_rss": null,
+        "accounting_limitation": "slurmdbd unavailable; controller retention window only"
+      }
     },
     {
       "tag": "sb-top3-d12-sft10",
@@ -6594,9 +6616,20 @@
         "actual_sft_fraction": 0.07994048424185039
       },
       "reference_tag": "final-fm25-0-85-15-s77",
-      "status": "submitted",
+      "status": "completed",
       "job": "221943",
-      "directory": "/vast/alili/cs433-size-budget-20261216/executions/sb-top4-d12-sft08"
+      "directory": "/vast/alili/cs433-size-budget-20261216/executions/sb-top4-d12-sft08",
+      "slurm": {
+        "state": "COMPLETED",
+        "node": "g100n062",
+        "exit_code": "0:0",
+        "run_time": "00:07:41",
+        "start_time": "2026-12-16T23:46:56",
+        "end_time": "2026-12-16T23:54:37",
+        "accounting_source": "scontrol",
+        "max_rss": null,
+        "accounting_limitation": "slurmdbd unavailable; controller retention window only"
+      }
     },
     {
       "tag": "sb-top4-d12-sft10",
@@ -7079,7 +7112,7 @@
     "221906",
     "221948"
   ],
-  "status": "ready",
+  "status": "finished",
   "queue_all": {
     "lanes": [
       {
