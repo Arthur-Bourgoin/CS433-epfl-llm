@@ -1,0 +1,73 @@
+test_overlength_document_keeps_its_packing_length (test_capped_crop_compensation.CappedCompensationTests.test_overlength_document_keeps_its_packing_length) ... ok
+test_partial_crop_debits_only_the_credit_that_was_granted (test_capped_crop_compensation.CappedCompensationTests.test_partial_crop_debits_only_the_credit_that_was_granted) ... ok
+test_traces_invariants_and_bound_match_independent_scan (test_capped_crop_compensation.CappedCompensationTests.test_traces_invariants_and_bound_match_independent_scan) ... ok
+test_capped_loader_matches_both_rank_streams (test_crop_compensation.CropCompensationTests.test_capped_loader_matches_both_rank_streams) ... ok
+test_compensation_changes_refills_and_handles_unequal_lengths (test_crop_compensation.CropCompensationTests.test_compensation_changes_refills_and_handles_unequal_lengths) ... ok
+test_order_and_accounting_match_linear_search_reference (test_crop_compensation.CropCompensationTests.test_order_and_accounting_match_linear_search_reference) ... ok
+test_pure_and_zero_weight_exact_cropping (test_crop_compensation.CropCompensationTests.test_pure_and_zero_weight_exact_cropping) ... ok
+test_rank_partition_and_refill_boundaries (test_crop_compensation.CropCompensationTests.test_rank_partition_and_refill_boundaries) ... ok
+test_real_loader_trace_and_shifted_tokens_match_simulator (test_crop_compensation.CropCompensationTests.test_real_loader_trace_and_shifted_tokens_match_simulator) ... ok
+test_resume_rejects_crop_state_in_both_modes (test_crop_compensation.CropCompensationTests.test_resume_rejects_crop_state_in_both_modes) ... ok
+test_trainer_scheduler_defaults_and_overrides (test_crop_compensation.CropCompensationTests.test_trainer_scheduler_defaults_and_overrides) ... ok
+test_pure_and_mixed_loader_regression (test_pretrain_exposure.PretrainExposureTests.test_pure_and_mixed_loader_regression) ... ok
+test_resume_uses_fresh_buffer_and_session_counts (test_pretrain_exposure.PretrainExposureTests.test_resume_uses_fresh_buffer_and_session_counts) ... ok
+test_two_rank_gloo (test_pretrain_exposure.PretrainExposureTests.test_two_rank_gloo) ... /home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=49754) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+[Gloo] Rank 0[Gloo] Rank  is connected to 11 is connected to  peer ranks. Expected number of connected peer ranks is : 1 peer ranks. 1
+Expected number of connected peer ranks is : 1
+[Gloo] Rank 0[Gloo] Rank  is connected to 11 is connected to  peer ranks. Expected number of connected peer ranks is : 1 peer ranks. 1
+Expected number of connected peer ranks is : 1
+ok
+test_cache_validation_and_exact_builder_count (test_sft_calibration.CalibrationTests.test_cache_validation_and_exact_builder_count) ... Saved tokenizer encoding to /tmp/tmptytssqsn/tokenizer/tokenizer.pkl
+ok
+test_exact_fractional_pools_and_tiny_source (test_sft_calibration.CalibrationTests.test_exact_fractional_pools_and_tiny_source) ... ok
+test_invalid_inputs_and_legacy_args (test_sft_calibration.CalibrationTests.test_invalid_inputs_and_legacy_args) ... ok
+test_nominal_target_and_uniform_proportions (test_sft_calibration.CalibrationTests.test_nominal_target_and_uniform_proportions) ... ok
+test_legacy_and_instrumented_loaders_match_on_each_rank (test_sft_exposure.ExposureTests.test_legacy_and_instrumented_loaders_match_on_each_rank) ... Saved tokenizer encoding to /tmp/tmpsnjfs9fn/tokenizer/tokenizer.pkl
+ok
+test_manual_segment_boundaries_and_padding (test_sft_exposure.ExposureTests.test_manual_segment_boundaries_and_padding) ... Saved tokenizer encoding to /tmp/tmpx450rf99/tokenizer/tokenizer.pkl
+ok
+test_reduction_is_cumulative_and_does_not_mutate_local_counts (test_sft_exposure.ExposureTests.test_reduction_is_cumulative_and_does_not_mutate_local_counts) ... Saved tokenizer encoding to /tmp/tmp1_dbk5l2/tokenizer/tokenizer.pkl
+ok
+test_two_rank_cpu_gloo (test_sft_exposure.ExposureTests.test_two_rank_cpu_gloo) ... Saved tokenizer encoding to /tmp/tmpn2034jcn/tokenizer/tokenizer.pkl
+[Gloo] Rank 1[Gloo] Rank  is connected to 10 is connected to  peer ranks. Expected number of connected peer ranks is : 1 peer ranks. 1
+Expected number of connected peer ranks is : 1
+ok
+test_hook_and_per_process_tokenizer_reuse (test_sft_filters.SupervisionFilterTests.test_hook_and_per_process_tokenizer_reuse) ... ok
+test_short_circuits_zero_high_density_and_complete_rows (test_sft_filters.SupervisionFilterTests.test_short_circuits_zero_high_density_and_complete_rows) ... ok
+test_strict_low_density_and_retention_thresholds (test_sft_filters.SupervisionFilterTests.test_strict_low_density_and_retention_thresholds) ... ok
+test_cache_arrays_follow_fractional_prefix_order_and_sum_to_totals (test_sft_token_masses.TokenMassTests.test_cache_arrays_follow_fractional_prefix_order_and_sum_to_totals) ... Saved tokenizer encoding to /tmp/tmpg24o2029/tokenizer/tokenizer.pkl
+ok
+test_cache_reuse_and_invalidation (test_sft_token_masses.TokenMassTests.test_cache_reuse_and_invalidation) ... Saved tokenizer encoding to /tmp/tmpwcotmkwt/tokenizer/tokenizer.pkl
+Saved tokenizer encoding to /tmp/tmpwcotmkwt/tokenizer/tokenizer.pkl
+ok
+test_cli_writes_json_summary_for_all_six_sources (test_sft_token_masses.TokenMassTests.test_cli_writes_json_summary_for_all_six_sources) ... Saved tokenizer encoding to /tmp/tmpllsqdelx/tokenizer/tokenizer.pkl
+ok
+test_counting_version_change_invalidates_cache (test_sft_token_masses.TokenMassTests.test_counting_version_change_invalidates_cache) ... Saved tokenizer encoding to /tmp/tmp8knvc33_/tokenizer/tokenizer.pkl
+ok
+test_counts_match_loader_shift_and_truncation (test_sft_token_masses.TokenMassTests.test_counts_match_loader_shift_and_truncation) ... Saved tokenizer encoding to /tmp/tmpnn6n53q0/tokenizer/tokenizer.pkl
+ok
+test_identity_tracks_reader_and_renderer_but_survives_training_edits (test_sft_token_masses.TokenMassTests.test_identity_tracks_reader_and_renderer_but_survives_training_edits) ... Saved tokenizer encoding to /tmp/tmpjb_xut7b/tokenizer/tokenizer.pkl
+ok
+test_rejects_train_data_changed_without_manifest_update (test_sft_token_masses.TokenMassTests.test_rejects_train_data_changed_without_manifest_update) ... Saved tokenizer encoding to /tmp/tmpe8da03qi/tokenizer/tokenizer.pkl
+ok
+test_tool_call_and_tool_output_masks (test_sft_token_masses.TokenMassTests.test_tool_call_and_tool_output_masks) ... Saved tokenizer encoding to /tmp/tmpv41a45_6/tokenizer/tokenizer.pkl
+ok
+test_cli_checks_archived_score_and_strict_cap (test_submission.SubmissionTests.test_cli_checks_archived_score_and_strict_cap) ... Official validation and strict budget verified: 50.4148%
+ok
+test_cli_packages_synthetic_checkpoint_and_checks_payload (test_submission.SubmissionTests.test_cli_packages_synthetic_checkpoint_and_checks_payload) ... Package structure, weights policy, tokenizer, data and strict budget verified
+ok
+test_fresh_official_preparation_and_fingerprint_verification (test_submission.SubmissionTests.test_fresh_official_preparation_and_fingerprint_verification) ... /home/alili/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=49754) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+[codeparrot_joint10] part 1/1: 20 unique documents, 0 contaminated
+[codeparrot_joint10] built: {'raw': 20, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 0, 'train': 18, 'val': 2} -> /tmp/tmp7c9hjzds/data/codeparrot_joint10 (fingerprint faa33ec7123f)
+ok
+test_native_finemath_selection_preserves_threshold_and_first_occurrence (test_submission.SubmissionTests.test_native_finemath_selection_preserves_threshold_and_first_occurrence) ... ok
+test_native_mixture_reconstructs_archive_and_all_candidate_indices (test_submission.SubmissionTests.test_native_mixture_reconstructs_archive_and_all_candidate_indices) ... ok
+test_reference_hashes_and_ledger (test_submission.SubmissionTests.test_reference_hashes_and_ledger) ... ok
+test_runner_dry_run_orders_stages_and_keeps_batches (test_submission.SubmissionTests.test_runner_dry_run_orders_stages_and_keeps_batches) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 8.890s
+
+OK

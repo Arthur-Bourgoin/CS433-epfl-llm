@@ -1,0 +1,38 @@
+{
+  "same_weight_hashes_verified": true,
+  "h100_correctness_identical": true,
+  "h100_outputs_identical": true,
+  "a100_to_h100_changed_correctness": [
+    {
+      "id": "gsm8k_easy/516",
+      "a100": false,
+      "h100": true
+    },
+    {
+      "id": "gsm8k_easy/196",
+      "a100": false,
+      "h100": true
+    },
+    {
+      "id": "python_math/0UyZ8UNGN2diyrQh",
+      "a100": false,
+      "h100": true
+    },
+    {
+      "id": "python_math/3IdKj64MvinsV3YK",
+      "a100": true,
+      "h100": false
+    },
+    {
+      "id": "python_math/N617dW3zsoOslOr9",
+      "a100": false,
+      "h100": true
+    },
+    {
+      "id": "mbpp_easy/426",
+      "a100": false,
+      "h100": true
+    }
+  ],
+  "note": "Same official solver and package bytes. Hardware differs; backend/numerical cause is plausible, not isolated by this test. Original A100 result preserved."
+}

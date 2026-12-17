@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-17T13:36:01.291338+00:00",
+  "revision": "9c5a863c6675cd86dd8e12c00ba478adb9024f31",
+  "package": "/vast/alili/cs433-final-autonomous-20261217/handoff-finalist-submission-v1/package",
+  "tarball": "/vast/alili/cs433-final-autonomous-20261217/handoff-finalist-submission-v1/submission-package-v1.tar.gz",
+  "tarball_sha256": "19790ac2ba1181d05578acb7557b59ead8ef2e90700fbee83804c8f3484f4ffe",
+  "tarball_bytes": 689607869,
+  "selected_model_sha256": "c4b97dcdab4360c7adc1321449bb4c43b4ae0443d9db87d5447675004fad7f0b",
+  "runner_sha256": "79e4af4ec0b8acdb6333f2cd96c82b3e3bab82250a4379b2f9807ad65698f05e",
+  "official_evaluation_h100_score": 0.5115469649398221,
+  "official_evaluation_a100_score": 0.5041483516483516,
+  "h100_repeat_identical": true,
+  "unresolved": [
+    "Full-context official FLOP checker prefill discrepancy -7.31%; training and decode match.",
+    "No complete fresh-root runner replay under submission revision yet.",
+    "Four-shard FineWeb manifest found, but no independent binding receipt from that build to tokenizer output.",
+    "Original immutable upstream revisions not established from winning preparation receipts."
+  ],
+  "official_submission_sent": false,
+  "tag_created": false
+}

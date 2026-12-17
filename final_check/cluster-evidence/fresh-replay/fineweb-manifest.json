@@ -1,0 +1,170 @@
+{
+  "name": "fineweb",
+  "kind": "pretrain",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "fineweb",
+    "num_shards": 4
+  },
+  "inputs": [
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/0.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/1.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/2.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/3.parquet",
+      "sha256": null
+    }
+  ],
+  "counts": {
+    "raw": 4188430,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 4070,
+    "contaminated": 0,
+    "train": 4182360,
+    "val": 2000
+  },
+  "train_chars": 12798934151,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 0,
+    "examples": []
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train/part_00000.parquet",
+      "bytes": 378905935,
+      "content_sha256": "f68aafe470d472c34f8579f07b67790e2ccc06056c98e4c3ff44a6ddd8c652d4"
+    },
+    {
+      "file": "train/part_00001.parquet",
+      "bytes": 380188472,
+      "content_sha256": "e4c7a2985da3801a4460f87d6782e7619ec87cf2d5d19c1b71aae910c9bb207e"
+    },
+    {
+      "file": "train/part_00002.parquet",
+      "bytes": 381951379,
+      "content_sha256": "e311c2a400b24a0d4b870d001ffc62075b95ce83ea44373c326b35fb604da426"
+    },
+    {
+      "file": "train/part_00003.parquet",
+      "bytes": 379746305,
+      "content_sha256": "e0ce821f63d1d3ebdb88ba285b86aaa3a04ec51d62bd876d6f30f5e0b3b653e8"
+    },
+    {
+      "file": "train/part_00004.parquet",
+      "bytes": 377622462,
+      "content_sha256": "beae9b881185926c9be09daf2d97cdd3fd9974f57c9c5066a9c63aff5894305e"
+    },
+    {
+      "file": "train/part_00005.parquet",
+      "bytes": 379242114,
+      "content_sha256": "91161d713c9fbfca0bc214d2761f66a799c5f6a8b74346e5d640dae89b6920f2"
+    },
+    {
+      "file": "train/part_00006.parquet",
+      "bytes": 378958399,
+      "content_sha256": "1364311fcdbc3c63ed1f665713c6439bcfbd496e1374ca04f955e42e9eaa19d0"
+    },
+    {
+      "file": "train/part_00007.parquet",
+      "bytes": 381014267,
+      "content_sha256": "9d05a39c0b3a081dd655c0eb39e04bba7a2ed6e3d9ee7eb3b4f382f56e3be9ed"
+    },
+    {
+      "file": "train/part_00008.parquet",
+      "bytes": 380643361,
+      "content_sha256": "81d9b2d0242db17650dd95a5cce8cd05b63db31e4669426490eb81476dbcd28d"
+    },
+    {
+      "file": "train/part_00009.parquet",
+      "bytes": 379729499,
+      "content_sha256": "6bce345d5bbc8c4101c98f8b1df1fee75c55de7be18a88303dab22be1b8925cb"
+    },
+    {
+      "file": "train/part_00010.parquet",
+      "bytes": 377968357,
+      "content_sha256": "dcf89d5064f4cfe62402536575d7d163f89e9ead6b84460e006dd12cef7704aa"
+    },
+    {
+      "file": "train/part_00011.parquet",
+      "bytes": 381949307,
+      "content_sha256": "96c3890e8283984f3f61e0df8af991ba8044d7d79a8a3476a7ad2d69a74d68cc"
+    },
+    {
+      "file": "train/part_00012.parquet",
+      "bytes": 379619808,
+      "content_sha256": "ee3aaf231df10f83ec826a73e2d1a52714a296d9b5d82f67b33de7047524311c"
+    },
+    {
+      "file": "train/part_00013.parquet",
+      "bytes": 381666273,
+      "content_sha256": "8159ff432e938e550047a60d66d9c6babec3daab6697dbb0d9c721806945f306"
+    },
+    {
+      "file": "train/part_00014.parquet",
+      "bytes": 380537369,
+      "content_sha256": "99456b53561db32dd8270def44701eaf5c10140702e07eff142462c713163660"
+    },
+    {
+      "file": "train/part_00015.parquet",
+      "bytes": 380650243,
+      "content_sha256": "edb11eebdecee96902d1e2b7b92adb07157549ba6ea1fc6aada9ce0d9d4ba571"
+    },
+    {
+      "file": "train/part_00016.parquet",
+      "bytes": 381404672,
+      "content_sha256": "e9260da40420c44053240d166dbdb527d685682285546e5589e6929d065967c8"
+    },
+    {
+      "file": "train/part_00017.parquet",
+      "bytes": 378410889,
+      "content_sha256": "a7393f42c134883574dc5f7f3710a2039d35677075ad074f1ed92a8de6214d1d"
+    },
+    {
+      "file": "train/part_00018.parquet",
+      "bytes": 378947774,
+      "content_sha256": "d7d55695f7cdf6029d49d8e0f7e15d112324d9abd5dc84631b186b8d4d3af524"
+    },
+    {
+      "file": "train/part_00019.parquet",
+      "bytes": 379401783,
+      "content_sha256": "8e8233a4fb26f56976678d4d39857876b6a8fb70ad245147ce135e29e2ebf6e6"
+    },
+    {
+      "file": "train/part_00020.parquet",
+      "bytes": 346849435,
+      "content_sha256": "475e82a3c4cfe68054d4c074884b7965de99df537c1c4bf903a8038c9c51dabc"
+    },
+    {
+      "file": "val/part_00000.parquet",
+      "bytes": 3660375,
+      "content_sha256": "04b4f327b7f800f6d4e367f3d26306281a73b8b367322a4e2ee76b1c69c1e489"
+    }
+  ],
+  "fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+  "built_at": "2026-12-17T14:08:29+00:00"
+}

@@ -1,0 +1,57 @@
+{
+  "meta_007246.json": {
+    "sha256": "bb5ce93b612d46ca37849178f9a43cdc6c294a80320ce43789c63bfa255a0bab",
+    "bytes": 6929,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/meta_007246.json"
+  },
+  "model_007246.pt": {
+    "sha256": "6632797c468f53e0f54b315bb9e207c419eaab1628fc39ebc8fd75720246d5d3",
+    "bytes": 792761399,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/model_007246.pt"
+  },
+  "optim_007246_rank0.pt": {
+    "sha256": "d700765d0c07f77f371587b87a3a6ffd2b26a60c4349399126c14757807d77c5",
+    "bytes": 165231157,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/optim_007246_rank0.pt"
+  },
+  "optim_007246_rank1.pt": {
+    "sha256": "bc099bd4f7f3fe9226beca12b6270523875c6a7037d07851621af16ef31de72d",
+    "bytes": 165231157,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/optim_007246_rank1.pt"
+  },
+  "optim_007246_rank2.pt": {
+    "sha256": "38cd303ede5238a16027392e2e02617845f7e907e8e44f8ac4999a19ed12784e",
+    "bytes": 165231157,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/optim_007246_rank2.pt"
+  },
+  "optim_007246_rank3.pt": {
+    "sha256": "bdc45a578e87de3f7d555aa1107d82aa44175f3f1e70938ef449e5f45393596a",
+    "bytes": 165231157,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/optim_007246_rank3.pt"
+  },
+  "optim_007246_rank4.pt": {
+    "sha256": "d18bf9cc91e7870912b124a6db8894a4780433b5973c567852f69aefedcaceda",
+    "bytes": 165231157,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/optim_007246_rank4.pt"
+  },
+  "optim_007246_rank5.pt": {
+    "sha256": "9fda3075cf40ec6d8d281d9bcc32323fdb0925af399a0ad8f9c158ad719783a8",
+    "bytes": 165231157,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/optim_007246_rank5.pt"
+  },
+  "optim_007246_rank6.pt": {
+    "sha256": "85352e1b85a7f68126f82365e3e1b3757545f765f04ff9206878a276ae6854e2",
+    "bytes": 165231157,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/optim_007246_rank6.pt"
+  },
+  "optim_007246_rank7.pt": {
+    "sha256": "0c48b27ff5b143d3e038d588c2d7c0e8dd984a0ea88cc8211c1ec97ea8861134",
+    "bytes": 165231157,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/optim_007246_rank7.pt"
+  },
+  "runner_007246.json": {
+    "sha256": "9fc9ba1bcd5c9dea54a953c6aaa833d0bc946b54061694e08c0f7e534293c7a8",
+    "bytes": 1470,
+    "source": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent/runner_007246.json"
+  }
+}

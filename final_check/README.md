@@ -1,5 +1,15 @@
 # Cluster handoff for the CS-433 final submission
 
+**Cluster update:** packaging and two official H100 evaluations are complete.
+See [CLUSTER_VERIFICATION.md](CLUSTER_VERIFICATION.md) for verified hashes, the
+downloadable archive, the A100/H100 score discrepancy and remaining replay/FLOP
+check requirements. Job222864 was cancelled while pending; jobs222865–222867
+produced the new evidence. The checklist below describes the original handoff.
+
+**Fresh replay:** job222869 is running from an empty base. FineWeb and the tokenizer
+have been rebuilt with matching identities; FineMath preparation is in progress.
+See [FRESH_REPLAY.md](FRESH_REPLAY.md). Full end-to-end completion is not yet claimed.
+
 This temporary folder contains the handoff, the [model reference](FINAL_MODEL.md), the [verification record](SUBMISSION_AUDIT.md) and archived metadata. After collecting the final evidence, remove `final_check/` before tagging the official code. The runner, official packager, data card and tests have no dependency on this folder.
 
 Package the **existing SFT checkpoint** `sft:fp-o-a-60-q13-lr40-b256:296`. Its archived official validation score is **50.41483516483516%**. The intended package uses that exact model and the `submission` branch's current runner. A fresh replay is a separate verification step. Keep its artifacts in a different directory.

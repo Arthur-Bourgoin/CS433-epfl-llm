@@ -1,0 +1,58 @@
+{
+  "name": "magicoder_filtered",
+  "kind": "sft",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "magicoder",
+    "filter": "sft_filters:keep_supervision_1024_005_010"
+  },
+  "inputs": [
+    {
+      "registry": "magicoder",
+      "desc": "Magicoder OSS-Instruct, Python subset (~38K problems with solutions; LLM-generated)"
+    }
+  ],
+  "counts": {
+    "raw": 38284,
+    "empty": 0,
+    "filtered": 136,
+    "duplicates": 0,
+    "contaminated": 0,
+    "train": 37648,
+    "val": 500
+  },
+  "train_chars": 82999141,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 0,
+    "examples": []
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train.jsonl",
+      "bytes": 88063700,
+      "content_sha256": "12b61846b8f7da7f82b231546b0bed511efa005dcde9444d12661ad0a99a0dfc"
+    },
+    {
+      "file": "val.jsonl",
+      "bytes": 1165429,
+      "content_sha256": "b4bc5e4e9a3291d4783f6e35d1bcee8ac11fded113f91b23f9aca79386177acb"
+    }
+  ],
+  "fingerprint": "8cae9c5628d222335e04700719c8a900a6cca19b46b513801fec6f9ac8f203db",
+  "built_at": "2026-12-12T14:19:03+00:00"
+}
