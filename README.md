@@ -1,5 +1,15 @@
 # CS-433 compute-limited language model for math and code
 
+## Submission archive
+
+The final submission archive is included in this Git repository on the **`submission`** branch: **[`submission-package.tar.gz`](submission-package.tar.gz)** (approximately 690 MB, stored with **Git LFS**). It contains the selected model checkpoint (pretraining + SFT, no RL), its tokenizer and compute ledger, the data manifest and card, and the experiment runner. After cloning the `submission` branch, run `git lfs pull` with Git LFS installed to download the archive.
+
+## Branch overview
+
+**`submission`** contains the final model package and reproducible recipe; **`main`** is the base code branch. Data-filtering studies are on `fineweb-filtering`, `rayane_filtering`, `rayane_fineweb_edu` (FineWeb-Edu scoring), `rayane_stack_edu` (CodeParrot quality scoring), and `rayane_kimi_selection` (selection experiments). Mixture optimization is on `rayane_mixture`, `adaptive-mixture-optimization`, and `filtered-mixture-campaign`; `crop-compensation` implements the pretraining sampling correction. Variance studies are on `arthur_variance` and `rayane_mixture_variance`. Later experiments and results are archived on `overnight-controlled-filtering`, `final-sft-exploration`, and `size-budget-ablation`. Finally, `codex/final-autonomous-campaign` contains the autonomous campaign implementation, and `final-autonomous-results` preserves its results and selected-model handoff.
+
+## Selected model
+
 We selected `sft:fp-o-a-60-q13-lr40-b256:296`, a 12-layer causal Transformer with width 768, six attention heads, a 1,024-token context and the fixed 32,768-token course tokenizer. It was pretrained from random initialization, then fine-tuned with supervised learning. The selected model used no reinforcement learning.
 
 | Released validation subset | Correct | Accuracy |
