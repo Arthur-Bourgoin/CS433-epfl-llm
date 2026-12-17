@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 wandb/
 results/*
+!results/final_autonomous_campaign/
+results/final_autonomous_campaign/**/*.pt
 !results/*.csv
 !results/*_summary.md
 !results/*_summary.json

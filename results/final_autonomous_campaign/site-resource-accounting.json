@@ -1,0 +1,15 @@
+{
+  "allocated_gpu_hours": {
+    "train": 198.08666666666656,
+    "evaluate": 54.382222222222076
+  },
+  "allocated_node_hours": {
+    "train": 24.76083333333332,
+    "evaluate": 6.7977777777777595
+  },
+  "worker_rank_gpu_hours": {
+    "train": 186.6222222222221,
+    "evaluate": 6.7977777777777595
+  },
+  "policy": "One full eight-GPU node allocated per job; ranks are scientific parallelism, not reservation size."
+}
