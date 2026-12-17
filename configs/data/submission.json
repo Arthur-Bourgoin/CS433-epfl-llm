@@ -1,0 +1,53 @@
+{
+  "pretrain": {
+    "fineweb": {
+      "registry": "fineweb",
+      "num_shards": 4
+    },
+    "overnight_finemath_25": {
+      "registry": "finemath",
+      "num_shards": 64,
+      "filter": "overnight_filters:selected",
+      "data_flops": 0,
+      "notes": {
+        "filter_provenance": {
+          "raw_threshold": 4.21875,
+          "implementation_sha256": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+          "dependencies": {
+            "runs/overnight_prepare.py": "aa99e7212568f5528f69dd4f7b61d63561eef17b78ccda1efd5eac074403a325"
+          }
+        },
+        "score_snapshot_hashes": {},
+        "analysis_report_sha256": "c2e3dde73da3e3567e4125b931a48aaf27292e54fbe7b488bd77970cb45c0484",
+        "score_origin": "native FineMath score (no extra classifier inference)",
+        "requested_retention_label": "25"
+      }
+    },
+    "codeparrot_joint10": {
+      "registry": "codeparrot",
+      "num_shards": 10
+    }
+  },
+  "sft": {
+    "gsm8k": {
+      "registry": "gsm8k"
+    },
+    "tinygsm": {
+      "registry": "tinygsm"
+    },
+    "metamathqa": {
+      "registry": "metamathqa"
+    },
+    "mbpp": {
+      "registry": "mbpp"
+    },
+    "magicoder_filtered": {
+      "registry": "magicoder",
+      "filter": "sft_filters:keep_supervision_1024_005_010"
+    },
+    "smoltalk_filtered": {
+      "registry": "smoltalk",
+      "filter": "sft_filters:keep_supervision_1024_005_010"
+    }
+  }
+}

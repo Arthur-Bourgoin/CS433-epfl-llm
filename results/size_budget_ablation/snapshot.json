@@ -1,6 +1,0 @@
-{
-  "captured_at_utc": "20261216T225757Z",
-  "state_sha256": "2208a76d6c40b3b75b8b2757476fd811f6da045352a0e49ecee4e921ab43e836",
-  "cluster_root": "/vast/alili/cs433-size-budget-20261216",
-  "note": "Campaign state captured first; live runner artifacts can be later. Completed comparisons require completed state and verified artifacts."
-}

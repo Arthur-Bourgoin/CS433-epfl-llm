@@ -1,0 +1,38 @@
+{
+  "team": "CS433-epfl-llm project team",
+  "notes": "Fixed official tokenizer from four unfiltered FineWeb shards. No FineWeb in model pretraining. All model inputs use the official catalog preparation and decontamination. Filters select existing inputs without rewriting them. Applicable model-based selection compute is zero: native dataset scores and a tokenizer-based rule were used. Exploratory classifier and training costs are outside this model lineage. d12, 7246 PT updates, 296 SFT updates, no RL. Checkpoint selected on the released validation suite.",
+  "sources": [
+    {
+      "name": "overnight_finemath_25",
+      "how_used": "60% requested PT positions. Native FineMath-4+ score >= 4.21875 computed by the upstream dataset. The selection hook preserves existing catalog text. No new classifier inference."
+    },
+    {
+      "name": "codeparrot_joint10",
+      "how_used": "40% requested PT positions. First ten official CodeParrot-clean shards with no custom filter."
+    },
+    {
+      "name": "gsm8k",
+      "how_used": "Official GSM8K train conversations, using the calibrated SFT mixture."
+    },
+    {
+      "name": "tinygsm",
+      "how_used": "Official first-shard TinyGSM Python Math conversations, using the calibrated SFT mixture."
+    },
+    {
+      "name": "metamathqa",
+      "how_used": "Official GSM8K-derived MetaMathQA with the original tiny positive repetition weight."
+    },
+    {
+      "name": "mbpp",
+      "how_used": "Official train, prompt and validation splits used by the catalog, with its normal decontamination. Requested 40% of SFT content."
+    },
+    {
+      "name": "magicoder_filtered",
+      "how_used": "Official Python Magicoder conversations selected by the T=1024 supervision predicate."
+    },
+    {
+      "name": "smoltalk_filtered",
+      "how_used": "Official SmolTalk conversations selected by the same T=1024 supervision predicate."
+    }
+  ]
+}

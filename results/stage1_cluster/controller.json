@@ -1,7 +1,0 @@
-{
-  "pid": 986871,
-  "log": "/vast/alili/cs433-stage1/git-reference/results/stage1_cluster/pilot-controller.log",
-  "capacity_job": "218022",
-  "node_probe_job": "218024",
-  "scope": "smoke then production-pilot only"
-}

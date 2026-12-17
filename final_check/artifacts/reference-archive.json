@@ -1,0 +1,471 @@
+{
+  "research_commit": "1dd0db95cfe6b395ec9a21bdefd297205e07a56c",
+  "upstream_commit": "a5c7c4a7b1d650e1f2e990788f28ffd1d75088e0",
+  "protected_sha256": {
+    "nanochat/compute.py": "78d9b0f3847a9da5f4eea6c803e35ea03d1878aa47aada6230a8df40b65079c2",
+    "nanochat/inference.py": "c1538db859e3aae6cd469e5286380c7df06dc72ff0e86f7d1af9d2bb0d47961d",
+    "nanochat/execution.py": "b082f2f8acaa59a2b5fb8f287822b3e256bc1f1bd6d5674dff65fee16d1629fb",
+    "nanochat/datapipe.py": "3fedf0bf9115bf53bd1131bcf17ec4dafa80bde3c5d633f710855f142d9761f2",
+    "nanochat/engine.py": "c1b8d13dbc6f2a305ec3cd1941462846be41c3ccba7b9052ffecc5fb4fcbbe01",
+    "nanochat/rl.py": "4faf0c607e48ffa9bf0018d6217a0994fd478ec711c228341a3429ddb2e2d79f",
+    "nanochat/optim.py": "0628e7c5e6edc8896240752c68d40f271184e00bfe44c846f51b3d2573882b8b",
+    "nanochat/tokenizer.py": "28a5daae4093d4e37bb23411c52872d21a5536da33ec265fb3182522f5e10a75",
+    "scripts/prepare_data.py": "ac6fbde5bd036f5f4717bc308e4ebb699a348cf5a00bee705160efce12b044ae",
+    "scripts/chat_rl.py": "04631564490ed70077c56ad12d6eaac7bbd47834d8bb66d02264768adf8fe7f2",
+    "scripts/tok_train.py": "8ede1172e6c94677038a1d96aa7f2d9bd3a581d52e6557b8b3548e72678bc543",
+    "scripts/evaluate.py": "64d3586e44c0359567092f17886f46c3a2cb32216da6aef93fc4e7e4f3b06911",
+    "tasks/gsm8k.py": "d69f4085f38d61d17dfc4a7f1420a373b07b07f533ecd1d6b4aa60570bfa6f8f",
+    "tasks/mbpp.py": "865c91789ba39f2209fe795f1b46fefa0434d0c83e14e20fed5eb36e045ef717",
+    "tasks/metamath.py": "049d5625f9d8ff3bb19f45456a7bb31e64d61093e8a834f5efe8e8c0654d5977",
+    "tasks/tinygsm.py": "f97ab8a651048f4b672c829c6c690f6d8bb95ba91af1d65a2aeb641580b13cb8",
+    "tasks/smoltalk.py": "40da624a289377a4c705e123fe9767f43f6f19f27aebbeaec85166d48aa09241",
+    "tasks/magicoder.py": "8bf3df029db462afcd868fa2e5a623d1f4acda0dd4f2a7aee3ceba568da73e28",
+    "tasks/eval_suite.py": "028358822d2c2f29fb6a0ea6ebee1d42291087e2baf809d87766de1871f30bd3",
+    "nanochat/rl_exclude.json": "478e9e3a078e4f6704ece46b0f610b260972acf589f596548167e8d09d32cc75",
+    "solvers/default.py": "5720273a0da2e736f9a32362e537a78f2acd71e3fb10def4acdb7c1d47d89c60",
+    "data/val/code_val.jsonl": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1",
+    "data/val/math_val.jsonl": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+  },
+  "model": {
+    "spec": "sft:fp-o-a-60-q13-lr40-b256:296",
+    "checkpoint_path": "/vast/alili/cs433-stage1/data/chatsft_checkpoints/fp-o-a-60-q13-lr40-b256/model_000296.pt",
+    "model_sha256": "c4b97dcdab4360c7adc1321449bb4c43b4ae0443d9db87d5447675004fad7f0b",
+    "metadata_sha256": "ea365721467dc6ebe4cb763224050c5b53a3a5dd2abad0f485f46611e709560c",
+    "overall_pp": 50.41483516483516,
+    "subsets_pp": {
+      "code/mbpp_easy": 12.087912087912088,
+      "code/python_math": 65.5,
+      "math/arithmetic": 95.5,
+      "math/gsm8k_easy": 28.57142857142857
+    },
+    "archived_evaluation_path": "/vast/alili/cs433-final-autonomous-20261217/runs/fp-o-a-60-q13-lr40-b256/eval-000296",
+    "training_job": 222322,
+    "evaluation_job": "222341",
+    "training_receipt_path": "/vast/alili/cs433-final-autonomous-20261217/runs/fp-o-a-60-q13-lr40-b256/training.json"
+  },
+  "parent": {
+    "spec": "base:overnight-finemath-25-0-60-40-parent:7246",
+    "path": "/vast/alili/cs433-stage1/data/base_checkpoints/overnight-finemath-25-0-60-40-parent",
+    "metadata_sha256": "bb5ce93b612d46ca37849178f9a43cdc6c294a80320ce43789c63bfa255a0bab",
+    "optimizer_ranks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ledger": {
+      "stages": [
+        {
+          "uid": "dbf99242e18d4a37bae444cf51683304",
+          "stage": "base_train",
+          "flops": 2.939855997084107e+18,
+          "finished_at": "2026-12-16T01:28:25+00:00",
+          "run": "dummy",
+          "model_tag": "overnight-finemath-25-0-60-40-parent",
+          "step": 7246,
+          "tokens": 3798990848,
+          "mixture": {
+            "overnight_finemath_25": 0.6,
+            "codeparrot_joint10": 0.4
+          },
+          "init_from": null,
+          "data": {
+            "pretrain": {
+              "overnight_finemath_25": "dcef4f98d69744fa75fbb20a88bfa5cf56181c452fdb21a59c805d075902d6dc",
+              "codeparrot_joint10": "e67c4bd81119e01576468f54c20847cb4e98ffe19672b1924d3a625809b7f2ec"
+            }
+          }
+        }
+      ],
+      "train_flops": 2.939855997084107e+18
+    },
+    "model_identity": {
+      "size": 792761399,
+      "mtime_ns": 1797384506514635580
+    },
+    "verification": "archive-bound metadata and complete ZIP"
+  },
+  "tokenizer_sha256": {
+    "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+    "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996"
+  },
+  "source_order": [
+    "gsm8k",
+    "tinygsm",
+    "metamathqa",
+    "mbpp",
+    "magicoder_filtered",
+    "smoltalk_filtered"
+  ],
+  "raw_shards": {
+    "fineweb": [
+      {
+        "file": "00000.parquet",
+        "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+      },
+      {
+        "file": "00001.parquet",
+        "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08"
+      },
+      {
+        "file": "00002.parquet",
+        "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac"
+      },
+      {
+        "file": "00003.parquet",
+        "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f"
+      }
+    ],
+    "overnight_finemath_25": [
+      {
+        "file": "00000.parquet",
+        "sha256": "5d0b26114b4cf309c82a4ba8f6f45857480b27812e23a46b61b45e8bbed61fe5"
+      },
+      {
+        "file": "00001.parquet",
+        "sha256": "4f38efdb251638c1a71be4ed380119bdd9966b1d6f200f6ff637e4768cc3930c"
+      },
+      {
+        "file": "00002.parquet",
+        "sha256": "aed5a2aed72e2683c6c967f669b12214c3a2370738a75b83fb92f6194217ab04"
+      },
+      {
+        "file": "00003.parquet",
+        "sha256": "b20b6da635493e3c7e151880db612bdf1bab2e6bc2fe87ed5cd21910f590aada"
+      },
+      {
+        "file": "00004.parquet",
+        "sha256": "9644be6589159f9ab85a147f71a48b4ea40ed712cb7c7b5b42bf91b1bb844973"
+      },
+      {
+        "file": "00005.parquet",
+        "sha256": "bc0e109357245f5bf91c956ec98e7d8f88e6356c08b25196e8760fe5839b2f99"
+      },
+      {
+        "file": "00006.parquet",
+        "sha256": "7afa1e173e27a492e0527fc82eb8859ff0040b79eae9aa39851c9b57aad0c95d"
+      },
+      {
+        "file": "00007.parquet",
+        "sha256": "b63045b1d32f7b10664e5e8cea9a4dfcd972cbc92e3d6eb9aa56c677ea9863b7"
+      },
+      {
+        "file": "00008.parquet",
+        "sha256": "39224cfcc751afbc04671bc9491266a90d58c30c27fd58f93551db8766ca96c6"
+      },
+      {
+        "file": "00009.parquet",
+        "sha256": "5e2b8db60462621ac0e45dd9865103f685915b09eee577f505b35f95ff601ea5"
+      },
+      {
+        "file": "00010.parquet",
+        "sha256": "9d9b4481659d3b24cc9913f2025f323bafb0d19c0e2f33f6eeb0fd82a230a018"
+      },
+      {
+        "file": "00011.parquet",
+        "sha256": "cc1f03a25f744f3595bc808a93b40ed5aa0f2b4976c0eebbadf693fe1ae9f7c9"
+      },
+      {
+        "file": "00012.parquet",
+        "sha256": "8357ab429ac19c08290ae78ee8280d75140a3d82c4f18b1e747607b70eeece93"
+      },
+      {
+        "file": "00013.parquet",
+        "sha256": "2188e377ec460f443a169d22cd44672282e5a5ea10b70ef67b66733d3e897ff2"
+      },
+      {
+        "file": "00014.parquet",
+        "sha256": "7418045311f2bac739b79175654fa97b394645d42548d7cf52ed7787ffd9883f"
+      },
+      {
+        "file": "00015.parquet",
+        "sha256": "7af8c5bcd8728514ec8bb4dd4aeeeec3cc0778818b8be6878d6a84e6b0c2c6eb"
+      },
+      {
+        "file": "00016.parquet",
+        "sha256": "4d086cac2cd42a82979903d532d39c7e87ad0088f86409f6a7c2f9e8e290e3af"
+      },
+      {
+        "file": "00017.parquet",
+        "sha256": "7188aa08c9a3a9e6f217fad9bd752a170282a3b029c158eab0e68df1927b83f1"
+      },
+      {
+        "file": "00018.parquet",
+        "sha256": "6234f2ef80ca281d8b3818e22269ab5b5a0cc72c38083b608d115d807440e2ff"
+      },
+      {
+        "file": "00019.parquet",
+        "sha256": "a6f24a84c01f792ca02c5bdbc2eff17749331be49b442a9428b916860ae8b60a"
+      },
+      {
+        "file": "00020.parquet",
+        "sha256": "938e6ffcf290d7925df11239d67fc953791c361f1d3db37527fcb5468a371a95"
+      },
+      {
+        "file": "00021.parquet",
+        "sha256": "38a5262c389a1b04cdebe2eaf7654c2c0a03e894e2a0b35e26a450682cf3651b"
+      },
+      {
+        "file": "00022.parquet",
+        "sha256": "d8f0548f5e73166ff60535ba2f219d85ab96eba23dff659411ea2876a66bd058"
+      },
+      {
+        "file": "00023.parquet",
+        "sha256": "661164ca586963621968df1ed20bb2f103ab4c5c4bd32c9a53ea020694b92ed3"
+      },
+      {
+        "file": "00024.parquet",
+        "sha256": "d1042d40e62790e2e265e9986ee2e88359e2e294d0e3e7b31fa2b1562edc3cb4"
+      },
+      {
+        "file": "00025.parquet",
+        "sha256": "d50e43d1c4523c72a1e578c0b5aeb0a52ad7da2fa2cca6184da9c359a68bbae8"
+      },
+      {
+        "file": "00026.parquet",
+        "sha256": "993f12c563bb3ad4eb6c7313434227a6df316ebb763c56e242000613316b71f3"
+      },
+      {
+        "file": "00027.parquet",
+        "sha256": "52df8a5db9e19df1b66c4db22bcffa27976c896db7f599a595e28359833bcd16"
+      },
+      {
+        "file": "00028.parquet",
+        "sha256": "e2fcc0241110c215bb69291d5acc3a36cb963a4421547065341372989196d87e"
+      },
+      {
+        "file": "00029.parquet",
+        "sha256": "33af174dbce679c11a11210e314c1da8bb0c905f352173d7a4f9c1e253752792"
+      },
+      {
+        "file": "00030.parquet",
+        "sha256": "eebf8fa736b3d01a39ffdc527f237b97515508d1d0f891c37b4b7b66e881f8ad"
+      },
+      {
+        "file": "00031.parquet",
+        "sha256": "173378335be37fecc53badf18b8d9e3751b36deca83192d656e46d283a0b790b"
+      },
+      {
+        "file": "00032.parquet",
+        "sha256": "3908b3a7770116230dc9b33fb8cdedf7e2e201bddf91c85dd67d604ef042cbeb"
+      },
+      {
+        "file": "00033.parquet",
+        "sha256": "59c396794e2a3beaf424cd38a300054f70e81f5241dabca1833d0ae8774a94bf"
+      },
+      {
+        "file": "00034.parquet",
+        "sha256": "82b84eec9e9ef34dce9161c0309038b26ed44269a8bd1d0e0b03702cccfbbbe5"
+      },
+      {
+        "file": "00035.parquet",
+        "sha256": "460fb500ce95a04c649a5defa26465fd202dac8be102c93ad008a4ff413c9125"
+      },
+      {
+        "file": "00036.parquet",
+        "sha256": "210ed04eef3f67f69e8b33af70169ffa675ead7040fda5ff752dcfd53cb3f3c0"
+      },
+      {
+        "file": "00037.parquet",
+        "sha256": "3f1f800ad82dbd58f76d8bf614132e021c0966cd474563458758f4f4ff8ef431"
+      },
+      {
+        "file": "00038.parquet",
+        "sha256": "79ec06e3c4178bbe530bcf513787cf983c8194cd71ef68a059190d1e88cd09d8"
+      },
+      {
+        "file": "00039.parquet",
+        "sha256": "2b893fdc56c818f601f100d4e7b4ee5183ab337b97e041f870ede9ff434b0d91"
+      },
+      {
+        "file": "00040.parquet",
+        "sha256": "84eef483837d4d4cdf68512eac5b18eb8f2b19dc98c9518c31454fc96daa48a0"
+      },
+      {
+        "file": "00041.parquet",
+        "sha256": "a80a637295c6ca4084d508615f68e40fa7d5d99653014a049132a4067b96a17f"
+      },
+      {
+        "file": "00042.parquet",
+        "sha256": "209b4839e8324cd849e58355092d12884a32f049201aaa1fb5072d6ea8232afe"
+      },
+      {
+        "file": "00043.parquet",
+        "sha256": "d6e5706cc53f79015065308877cedf33e82c17197cbf1be0b937c3a47270d391"
+      },
+      {
+        "file": "00044.parquet",
+        "sha256": "aeb894d1d5c9fe7b7f92bc3a90d0bade32987846ec56ffccedf1588f8634f0b5"
+      },
+      {
+        "file": "00045.parquet",
+        "sha256": "2c3e25eccc80c71af05c1c27a260fb25d5743169dbace5e3ecdd18e6b96c277e"
+      },
+      {
+        "file": "00046.parquet",
+        "sha256": "2d0803166fa42fbe1237bbc36d7348c6ab210a2958684b6ad2b1a1e2fffb0960"
+      },
+      {
+        "file": "00047.parquet",
+        "sha256": "072dd4aee4e5f09e647109b0155edeed9364417f891f64b60ae9453a8f57543f"
+      },
+      {
+        "file": "00048.parquet",
+        "sha256": "d30c8f3681b94bb799d4c64feea211ef2e85a398f3cd0d7ae2802468653d0231"
+      },
+      {
+        "file": "00049.parquet",
+        "sha256": "844b6c543e8493b8570fc83f5f152ebaa4a324f36f86ded5c8b22158242f5976"
+      },
+      {
+        "file": "00050.parquet",
+        "sha256": "493e3155e54f0b43e350cbd732f2733949d9237b6e65025f473d8aec81bb631b"
+      },
+      {
+        "file": "00051.parquet",
+        "sha256": "79e67c3d2bea7331f5c0d0def3aded21a2101852e26feddcda2f87491119e6d8"
+      },
+      {
+        "file": "00052.parquet",
+        "sha256": "f43826fecf00f41cdf78f3c4d1b17bd80b8c816f5b53414ee2bf0fd51c55a0f0"
+      },
+      {
+        "file": "00053.parquet",
+        "sha256": "e91ed59b94cab8cd1a763c6e768eca1fe52183c4029a9f81896836cf8df8332c"
+      },
+      {
+        "file": "00054.parquet",
+        "sha256": "fbe428def745237f8c4d7c175ed07700bfd043018b4ffb72f52f6308e737b3e9"
+      },
+      {
+        "file": "00055.parquet",
+        "sha256": "a097663e3e928e36c2713aedfa1b48c6784e6874ebd57570c1b591c9cf2a4247"
+      },
+      {
+        "file": "00056.parquet",
+        "sha256": "e06d3ada6b375560cff610049221a23df5cd881cd8463d5b18841d09daf420c3"
+      },
+      {
+        "file": "00057.parquet",
+        "sha256": "2c4652d889bfb0ae24464c05c9d77cd2cff4e69f8f6ade0062acc67eac35ab2f"
+      },
+      {
+        "file": "00058.parquet",
+        "sha256": "2a66a63e3f1a431bc08b67cdd3a4e3bf74c21efadf5632df8a0179968bedc8cd"
+      },
+      {
+        "file": "00059.parquet",
+        "sha256": "db590431963f0915340b87a00ef011e0c837b088b7b15e992bc22fb7c3b85c95"
+      },
+      {
+        "file": "00060.parquet",
+        "sha256": "d8ee743cf9f6eaa336b99c50b556c6aea1fa34a8209bbd3220716444485aa27f"
+      },
+      {
+        "file": "00061.parquet",
+        "sha256": "c78473e2f04cefe953ebe26c8d5fdee1b1a4b70c4b95a0210314304a9ba175e7"
+      },
+      {
+        "file": "00062.parquet",
+        "sha256": "0ac3a1f547029023ddc36661cc334fd67c220b0863808d589f23bd9b724fefd3"
+      },
+      {
+        "file": "00063.parquet",
+        "sha256": "ca21ff1b4127b1da10243f7e675f752c5c6cb9b6f7e57448ba01bb1a1824dfee"
+      }
+    ],
+    "codeparrot_joint10": [
+      {
+        "file": "00000.parquet",
+        "sha256": "bf0d419ec61bdf697fb44130dc610bba907be6ee0281fe296df67c2c2eb29ccc"
+      },
+      {
+        "file": "00001.parquet",
+        "sha256": "831dbe2e7b1726bd8c545ad154bb8761cf5d4343ca34343bbb51cea955aebed6"
+      },
+      {
+        "file": "00002.parquet",
+        "sha256": "c73b48bf8ebdf11a0d41cc9f2192d9550375af6afdb43b0d294fa514ab55772a"
+      },
+      {
+        "file": "00003.parquet",
+        "sha256": "9b437e0b1aa9cf091cf9d5a0017ef625ecb33b0745dbb940effe45ef8058cd46"
+      },
+      {
+        "file": "00004.parquet",
+        "sha256": "a0e6ce7a4c071165c1a99130ad881cbfa3fd3edd61c2fce8124ebce2eef9e4cb"
+      },
+      {
+        "file": "00005.parquet",
+        "sha256": "946398ef85c0b6cb670533f8a578a26cad2ffddfd35c178867187c4f98ae9086"
+      },
+      {
+        "file": "00006.parquet",
+        "sha256": "8c95758a1d3c2d8b5c71e1ff9807b875826f33e7e431e4b50db76e03887543a0"
+      },
+      {
+        "file": "00007.parquet",
+        "sha256": "786186e89038fb904493fb816b9472d2eba01522f4025382907873a7bddb468e"
+      },
+      {
+        "file": "00008.parquet",
+        "sha256": "bfaa205cd0f5067e4ca5290155a38d31579ea81cc8e80ae1e56d9a8afa51ce1c"
+      },
+      {
+        "file": "00009.parquet",
+        "sha256": "17add5db0fef7de957696caaa6154e12a72cda7a5a8cf76dac3be95852f53836"
+      }
+    ]
+  },
+  "sft_training_files": {
+    "gsm8k": "7ff2337ba0f8be1bf39b094031250468a7850dcf8ca030a04e5e2b53ceb8bf78",
+    "tinygsm": "12872c5e40092ebaf5453f8e36d6a3a96c00ee7920d53a9a7dba3c40f535412a",
+    "metamathqa": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202",
+    "mbpp": "957ca1bd5c80aba6d56c7d413de8cd86c2ed11bf78cec74676ac80b4112a127f",
+    "magicoder_filtered": "12b61846b8f7da7f82b231546b0bed511efa005dcde9444d12661ad0a99a0dfc",
+    "smoltalk_filtered": "559331c4038da0e7226180b4ac85bccb3227d4c62433d05c063df5b9b4280019"
+  },
+  "runtime": {
+    "python": "3.12.13 (main, Mar 24 2026, 22:49:22) [Clang 22.1.1 ]",
+    "software": {
+      "torch": "2.9.1+cu128",
+      "triton": "3.5.1",
+      "flash-attn": null,
+      "numpy": "2.5.4",
+      "tiktoken": "0.14.0"
+    },
+    "cuda": "12.8",
+    "nccl": [
+      2,
+      27,
+      5
+    ]
+  },
+  "sft_weights": "gsm8k:1.7489464303703997,tinygsm:0.16481834860639236,metamathqa:5.7807940887431493e-08,mbpp:478.90941704035873,magicoder_filtered:0.8529799988786078,smoltalk_filtered:0.00010855981250630393",
+  "sft_proportions": "gsm8k:0.025813147094202044,tinygsm:0.31772025327432046,metamathqa:3.575930791908017e-08,mbpp:0.4,magicoder_filtered:0.2560572527870568,smoltalk_filtered:0.00040931108511269037",
+  "packaging_job": 222864,
+  "campaign_code_sha256": {
+    "nanochat/dataloader.py": "934d749c5dd62e50c4d8a49634bd40d50079c7c1db2a15112e4e96709a46e4ea",
+    "scripts/base_train.py": "074d5eda3d5cfdcd849a6d607e2569fb3be017c31205f384187e85b0d13a5dcc",
+    "scripts/chat_sft.py": "135e9c3456ceb26f357a0f1e3d189cea21b2b5fb3b656338a9d318ee23c93ce6",
+    "scripts/compute_sft_token_masses.py": "252bc4e2768cbe988bef1dd81950555cd01c5b48dd06bb19313239c044856a32",
+    "nanochat/pretrain_exposure.py": "981ef10296ab631a9ea0e13e3587a4b35b29849cebc0e52274a27e94465233bd",
+    "nanochat/sft_exposure.py": "6d006c2b55b8739466a3c931c0867afe1ac2e22c11f751ef12a1e2bcb0bbdb9a",
+    "nanochat/sft_calibration.py": "0b6c4cf5c1f5a951396c26ca91130622ae94fd8ccd2f028542956ba973658060",
+    "sft_filters.py": "fbdddc80b76c35fa403438d9821aa3481cc607609992ea4613884e2174143aed",
+    "overnight_filters.py": "17e538bd39834c63a697d92eedd7d42b16871fe4c4fd5d7b445fdfe852c9c97f",
+    "nanochat/gpt.py": "41f0629bf1e628a048d8fa534c2333a48bc793195e13441873b5a16f6f1930f5",
+    "nanochat/common.py": "c5a8ffdb62a0c931aa3a1b841f815f53488d8d481c1f2a76174cc055577d9734",
+    "nanochat/dataset.py": "5cb514f8c21df4430b780258e1a8337a7378f016213a07612ac942ee00606be2",
+    "nanochat/flash_attention.py": "9a2d247f6f43846f76b35d3d354ba57c2c6cc25867d60a22d4324051baff5f02",
+    "tasks/common.py": "1e2202bc2ad1804e5505529a1429ed2159e02c2f719aa37075aa226cca549a4b",
+    "tasks/registry.py": "e08dfaa8189bfd509bf4973c7a06abc01595f9e554ed078dcc8145d6a78b3877",
+    "tasks/customjson.py": "9710cadfc5a7753343af7b6264132c2aa4593924cbc4b1e5b9fd9a8b1f74b408",
+    "pyproject.toml": "d8cc5fcab9c99ae5ca9d6a24a0e7ca67d2debd34cf783949ef8dcff550923a41",
+    "uv.lock": "435c2b48601b75ffe33ce2d38a9df395e0a21ef5e6dcf479fa80c8d6aa7f7511"
+  }
+}
