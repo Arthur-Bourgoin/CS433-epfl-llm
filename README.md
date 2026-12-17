@@ -1,57 +1,70 @@
-# CS-433 compute-limited language model for math and code
+# CS-433 Project 2 — Compute-limited language model for math and code
 
-## Submission archive
+We trained a 12-layer causal Transformer from random initialization, then fine-tuned it with supervision. The model has width 768, six attention heads, a context length of 1,024 and a vocabulary of 32,768. Total training compute was **2.999902738399101 × 10¹⁸ FLOPs**, under the **3 × 10¹⁸** cap.
 
-The final submission archive is included in this Git repository on the **`submission`** branch: **[`submission-package.tar.gz`](submission-package.tar.gz)** (approximately 690 MB, stored with **Git LFS**). It contains the selected model checkpoint (pretraining + SFT, no RL), its tokenizer and compute ledger, the data manifest and card, and the experiment runner. After cloning the `submission` branch, run `git lfs pull` with Git LFS installed to download the archive.
+## Evaluate the submitted model
 
-## Branch overview
+From the repository root, with Git LFS, `uv` and one CUDA GPU available:
 
-**`submission`** contains the final model package and reproducible recipe; **`main`** is the base code branch. Data-filtering studies are on `fineweb-filtering`, `rayane_filtering`, `rayane_fineweb_edu` (FineWeb-Edu scoring), `rayane_stack_edu` (CodeParrot quality scoring), and `rayane_kimi_selection` (selection experiments). Mixture optimization is on `rayane_mixture`, `adaptive-mixture-optimization`, and `filtered-mixture-campaign`; `crop-compensation` implements the pretraining sampling correction. Variance studies are on `arthur_variance` and `rayane_mixture_variance`. Later experiments and results are archived on `overnight-controlled-filtering`, `final-sft-exploration`, and `size-budget-ablation`. Finally, `codex/final-autonomous-campaign` contains the autonomous campaign implementation, and `final-autonomous-results` preserves its results and selected-model handoff.
+```bash
+git lfs pull --include="submission-package.tar.gz"
+PACKAGE_ROOT=$(mktemp -d)
+tar -xzf submission-package.tar.gz -C "$PACKAGE_ROOT"
+PACKAGE_DIR=$(find "$PACKAGE_ROOT" -type f -name submission.json -printf '%h\n' -quit)
 
-## Selected model
+uv sync --locked --extra gpu --python 3.12.13
+.venv/bin/python -m runs.submission_inputs check-package "$PACKAGE_DIR" --selected
+.venv/bin/python -m scripts.evaluate --submission "$PACKAGE_DIR" --batch-size 256 --output validation.json
+```
 
-We selected `sft:fp-o-a-60-q13-lr40-b256:296`, a 12-layer causal Transformer with width 768, six attention heads, a 1,024-token context and the fixed 32,768-token course tokenizer. It was pretrained from random initialization, then fine-tuned with supervised learning. The selected model used no reinforcement learning.
-
-| Released validation subset | Correct | Accuracy |
+| Validation subset | Correct | Accuracy |
 |---|---:|---:|
 | Arithmetic | 191 / 200 | 95.50% |
 | GSM8K Easy | 42 / 147 | 28.57% |
 | Python Math | 131 / 200 | 65.50% |
 | MBPP Easy | 11 / 91 | 12.09% |
-| **Official macro score** | | **50.4148%** |
+| **Overall (A100)** | | **50.41%** |
 
-The checkpoint's ledger records **2.999902738399101 × 10¹⁸ FLOPs**, below the **3 × 10¹⁸** cap. The published validation score is for the selected checkpoint and the fixed greedy evaluator. The course evaluates the packaged model on a hidden suite.
+## Reproduce the training
 
-## Training recipe
-
-| Stage | Configuration | Positions | FLOPs |
-|---|---|---:|---:|
-| Pretraining | FineMath-4+ 60%, CodeParrot-clean 40%. Capped crop-compensated sampling. 7,246 updates, global batch 512, microbatch 16 per rank. | 3,798,990,848 | 2.939855997084107 × 10¹⁸ |
-| SFT | Six catalog sources. 296 updates, global batch 256, microbatch 8 per rank. Inherited Muon/AdamW state and initial LR fraction 0.4. | 77,594,624 | 6.004674131499418 × 10¹⁶ |
-| RL | None | 0 | 0 |
-
-FineMath uses the native quality score threshold ≥ 4.21875. CodeParrot uses ten unfiltered catalog shards. The tokenizer uses four standard FineWeb shards. Magicoder and SmolTalk are selected by assistant-target density and retention at context length 1,024. The official pipeline handles deduplication, decontamination and validation splits. The [data configuration](configs/data/submission.json) and [recipe reference](configs/submission/reference.json) record the exact SFT weights and data fingerprints.
-
-## Reproduce from scratch
-
-Use Linux with `uv`, network access to the course-catalog endpoints and Python 3.12.13 through the pinned dependency environment. The reference topology is **eight A100 80 GB GPUs on one node**. Use shared or local scratch with room for raw and prepared shards, tokenizer output, compilation caches, the pretrained optimizer shards and two checkpoint copies. As a provisioning estimate, reserve 100 GiB pending a site-specific quota check. The original replay peak is unavailable.
-
-From the repository root:
+Use an empty scratch directory, network access to the dataset catalog, and eight A100 80 GB GPUs for the reference run. Allow about 100 GiB for data, checkpoints and compiler caches.
 
 ```bash
-NPROC=8 bash runs/experiment.sh --dry-run
-NANOCHAT_BASE_DIR=/path/to/empty/replay-scratch NPROC=8 bash runs/experiment.sh
+NANOCHAT_BASE_DIR=/path/to/empty/scratch NPROC=8 bash runs/experiment.sh
 ```
 
-The runner installs the locked GPU environment, rebuilds the tokenizer and data, checks their identities, trains both stages, scores the checkpoint and creates and evaluates `$NANOCHAT_BASE_DIR/submission-replay`. The output package path can be set with `SUBMISSION_OUT`. The global batches and training FLOPs are fixed for supported values of `NPROC` (1, 2, 4 and 8). Changing the number of ranks changes data partitioning, gradient accumulation and optimizer sharding. Selected checkpoint hashes cover the original saved model. A fresh replay may yield different weights and validation scores.
+The runner builds the tokenizer and datasets, checks their fingerprints, trains both stages, and writes the package and validation results under `NANOCHAT_BASE_DIR`. The package defaults to `submission-replay/`. `NPROC` accepts 1, 2, 4 or 8 with the same global batch sizes. Changes in rank count can change the packing order and training outcome.
 
-The runner stops at any data or tokenizer identity mismatch. The handout's `scripts.check_flops --depth 12` passes at its default check length. At T=1024, the CPU checker matches training and decode, with a −7.31% prefill estimate discrepancy against dense attention.
+| Stage | Global batch | Microbatch per GPU | Updates | Training FLOPs | Budget share |
+|---|---:|---:|---:|---:|---:|
+| Pretraining | 512 | 16 | 7,246 | 2.93986 × 10¹⁸ | 97.9952% |
+| SFT | 256 | 8 | 296 | 6.00467 × 10¹⁶ | 2.0016% |
+| RL | — | — | 0 | 0 | 0% |
+| **Total** | | | | **2.99990 × 10¹⁸** | **99.9968%** |
 
-## Evaluate a package
+Pretraining uses **60% FineMath-4+ and 40% CodeParrot-clean** with capped crop-compensated sampling. The FineMath filter keeps documents with a native score of at least 4.21875. CodeParrot uses ten unfiltered catalog shards. The tokenizer uses four standard FineWeb shards.
+
+SFT inherits the pretrained Muon and AdamW optimizer state and starts at an LR fraction of 0.4. The requested content shares are 2.5813% GSM8K, 31.7720% TinyGSM, a small positive MetaMathQA share, 40% MBPP, 25.6057% filtered Magicoder and 0.0409% filtered SmolTalk. The exact repetition weights are in the [recipe reference](configs/submission/reference.json).
+
+Magicoder and SmolTalk retain conversations with a positive number of supervised targets and either at least 5% supervision density or at least 10% retention of the original supervised targets after truncation. Official deduplication and decontamination run before the train/validation split. The dataset manifests record 40 removals for validation overlap. Native scores and token counts drive selection, with zero model-based data-selection FLOPs. [Dataset config](configs/data/submission.json) · [Data card](configs/submission/data_card.json) · [Preparation manifests](https://github.com/Arthur-Bourgoin/CS433-epfl-llm/tree/a7e8ed648481216c4ac34d2d19dc5ef2a01fef83/final_check/cluster-evidence/provenance/source-manifests)
+
+For CPU checks of the code and architecture:
 
 ```bash
-uv sync --locked --extra gpu --python 3.12.13
-.venv/bin/python -m scripts.evaluate --submission /path/to/package --batch-size 256
+uv sync --locked --extra cpu --python 3.12.13
+.venv/bin/python -m runs.submission_inputs check-code
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python -m scripts.check_flops --depth 12
 ```
 
-The official kit contains one policy, its tokenizer and compute ledger, the data manifest and card, and the runner. Full campaign code and results are preserved on `final-autonomous-results` at commit `1dd0db95cfe6b395ec9a21bdefd297205e07a56c`. See the [official assignment](project_description_BuildYourOwnLLM.pdf) for grading and delivery requirements.
+## Experiments behind the recipe
+
+| Comparison | Released validation result |
+|---|---|
+| FineMath quality filter at 60/40 FineMath–CodeParrot | **+3.03 points overall** against unfiltered FineMath, averaged across 18 matched SFT recipes. [Results](https://github.com/Arthur-Bourgoin/CS433-epfl-llm/blob/a8cac552e9da86160ca52eaa24d26594a8c3d6c8/results/overnight_controlled/paired_comparisons.csv) |
+| Replace half of a fixed SFT background with MBPP | **+12.07 points overall** and **+39.82 points on arithmetic** across 11 matched parents. [Results](https://github.com/Arthur-Bourgoin/CS433-epfl-llm/blob/93116d639b0a3151fb274ee6aa02baf14d4b816f/results/final_sft_exploration/mbpp_sweep.csv) |
+| Repeat the selected recipe | **50.41%** and **48.65%** across two runs. [Results](https://github.com/Arthur-Bourgoin/CS433-epfl-llm/blob/1dd0db95cfe6b395ec9a21bdefd297205e07a56c/results/final_autonomous_campaign/leaderboards.json) |
+
+The [final campaign archive](https://github.com/Arthur-Bourgoin/CS433-epfl-llm/tree/1dd0db95cfe6b395ec9a21bdefd297205e07a56c/results/final_autonomous_campaign) contains the run configurations, validation results, and batch-size and learning-rate comparisons.
+
+The accompanying [project report](report.pdf) provides a detailed description of our scientific methodology, mathematical models, experimental design, and analysis of the results.
