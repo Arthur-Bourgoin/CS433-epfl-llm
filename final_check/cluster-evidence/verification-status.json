@@ -1,9 +1,0 @@
-{
-  "package_and_official_evaluation_verified": true,
-  "archived_score_match": false,
-  "flops_default_exit": 0,
-  "flops_context1024_exit": 1,
-  "hardware": "H100, Jakku",
-  "fresh_root_replay_performed": false,
-  "official_submission_sent": false
-}
